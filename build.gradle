@@ -95,7 +95,7 @@ allprojects {
         options.encoding = 'UTF-8'
         options.incremental = true
         options.release = project_jdk
-        options.compilerArgs << '-Xlint:-options'
+        options.compilerArgs << '-Xlint:-options' << "-Xmaxerrs" << "1000"
     }
 
     tasks.withType(AbstractTestTask).configureEach {
