@@ -22,6 +22,7 @@ import discord4j.rest.http.client.ClientRequest;
 import discord4j.rest.http.client.ClientResponse;
 import discord4j.rest.http.client.DiscordWebClient;
 import discord4j.rest.response.ResponseFunction;
+import discord4j.rest.util.MultipartRequest;
 import org.reactivestreams.Subscription;
 import reactor.core.publisher.BaseSubscriber;
 import reactor.core.publisher.Mono;
@@ -103,6 +104,16 @@ class RequestStream {
                                 retrySignal.failure().toString());
                     }
                 });
+    }
+
+    /**
+     * Returns whether the given request carries file uploads as part of a multipart body. Retrying such requests is
+     * unsafe: the supplied {@link java.io.InputStream} instances are consumed while sending the first attempt, so any
+     * retry would upload incomplete files. See <a href="https://github.com/Discord4J/Discord4J/issues/1211">#1211</a>.
+     */
+    static boolean isFileUpload(DiscordWebRequest request) {
+        return request.getBody() instanceof MultipartRequest
+                && !((MultipartRequest<?>) request.getBody()).getFiles().isEmpty();
     }
 
     boolean push(RequestCorrelation<ClientResponse> request) {
@@ -215,9 +226,7 @@ class RequestStream {
                     .contextWrite(ctx -> ctx.putAll(correlation.getContext())
                             .put(LogUtil.KEY_REQUEST_ID, clientRequest.getId())
                             .put(LogUtil.KEY_BUCKET_ID, id.toString()))
-                    .retryWhen(Retry.withThrowable(rateLimitRetryOperator::apply))
-                    .transform(getResponseTransformers(request))
-                    .retryWhen(serverErrorRetryFactory())
+                    .transform(applyRetries(request))
                     .takeUntilOther(correlation.onCancel())
                     .doFinally(this::next)
                     .checkpoint("Request to " + clientRequest.getDescription() + " [RequestStream]")
@@ -228,6 +237,22 @@ class RequestStream {
                                 callback.emitError(t, FAIL_FAST);
                             },
                             () -> callback.emitEmpty(FAIL_FAST));
+        }
+
+        /**
+         * Applies the retry strategies to the request pipeline, except when the request carries file uploads: retrying
+         * would resend the multipart body whose {@link java.io.InputStream} parts were already consumed by the first
+         * attempt, producing incomplete or empty files. Response transformers are always applied. See
+         * <a href="https://github.com/Discord4J/Discord4J/issues/1211">#1211</a>.
+         */
+        private Function<Mono<ClientResponse>, Mono<ClientResponse>> applyRetries(DiscordWebRequest request) {
+            if (isFileUpload(request)) {
+                return getResponseTransformers(request);
+            }
+            return mono -> mono
+                    .retryWhen(Retry.withThrowable(rateLimitRetryOperator::apply))
+                    .transform(getResponseTransformers(request))
+                    .retryWhen(serverErrorRetryFactory());
         }
 
         private Function<Mono<ClientResponse>, Mono<ClientResponse>> getResponseTransformers(DiscordWebRequest discordRequest) {
