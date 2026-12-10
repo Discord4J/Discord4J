@@ -16,11 +16,10 @@
  */
 package discord4j.core.object.component.attribute;
 
-import discord4j.core.object.component.Component;
-import discord4j.discordjson.json.ComponentData;
+import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.discordjson.json.component.attribute.ICanHaveRangedValueCount;
 
-public interface ICanHaveRangedValueCountComponent<D extends ComponentData, T extends Component<D>> {
+public interface ICanHaveRangedValueCountComponent {
 
     ICanHaveRangedValueCount getData();
 
@@ -30,7 +29,7 @@ public interface ICanHaveRangedValueCountComponent<D extends ComponentData, T ex
      * @return The minimum number of options that must be chosen.
      */
     default int getMinValues() {
-        return getData().minValues().toOptional().orElse(1);
+        return this.getData().minValues().toOptional().orElse(1);
     }
 
     /**
@@ -39,11 +38,11 @@ public interface ICanHaveRangedValueCountComponent<D extends ComponentData, T ex
      * @return The maximum number of options that must be chosen.
      */
     default int getMaxValues() {
-        return getData().maxValues().toOptional().orElse(1);
+        return this.getData().maxValues().toOptional().orElse(1);
     }
 
-    T withMinValues(int minValues);
+    BaseComponent withMinValues(int minValues);
 
-    T withMaxValues(int maxValues);
+    BaseComponent withMaxValues(int maxValues);
 
 }

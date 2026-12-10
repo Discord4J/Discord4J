@@ -19,11 +19,11 @@ package discord4j.core.object.component.impl.layout;
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.impl.Button;
+import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.component.usage.ICanBeUsedAsAccessoryComponent;
 import discord4j.core.object.component.kind.LayoutComponent;
 import discord4j.core.object.component.impl.TextDisplay;
 import discord4j.core.object.component.impl.Thumbnail;
-import discord4j.core.object.component.kind.TopLevelComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInSectionComponent;
 import discord4j.discordjson.json.component.SectionComponentData;
@@ -46,7 +46,7 @@ import java.util.stream.Stream;
  * @apiNote This component require {@link discord4j.core.object.entity.Message.Flag#IS_COMPONENTS_V2}
  * @see <a href="https://discord.com/developers/docs/components/reference#section">Section</a>
  */
-public class Section extends LayoutComponent<SectionComponentData> implements TopLevelComponent,
+public class Section extends LayoutComponent<SectionComponentData> implements TopLevelMessageComponent,
         ICanBeUsedInContainerComponent {
 
     /**

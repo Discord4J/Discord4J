@@ -65,11 +65,11 @@ public class ExampleButtonAttachment {
                     String toggleFirstSpoiler = "toggle-first-spoiler";
                     String clear = "clear";
                     ActionRow row = ActionRow.of(
-                            Button.success(append, "Append attachment"),
-                            Button.success(replace, "Replace all attachments"),
-                            Button.success(replaceFirst, "Replace 1st attachment"),
-                            Button.success(toggleFirstSpoiler, "Toggle spoiler tag 1st attachment"),
-                            Button.danger(clear, "Clear attachments"));
+                            Button.success(append).withLabel("Append attachment"),
+                            Button.success(replace).withLabel("Replace all attachments"),
+                            Button.success(replaceFirst).withLabel("Replace 1st attachment"),
+                            Button.success(toggleFirstSpoiler).withLabel("Toggle spoiler tag 1st attachment"),
+                            Button.danger(clear).withLabel("Clear attachments"));
 
                     // a listener that captures our slash command interactions
                     // replies with content and a button

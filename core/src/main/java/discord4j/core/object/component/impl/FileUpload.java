@@ -127,6 +127,6 @@ public class FileUpload extends Component<FileUploadComponentData> implements IC
      * @return A new file upload with the given allowed file types.
      */
     public FileUpload withFileTypes(final List<String> fileTypes) {
-        return new FileUpload(ComponentData.builder().from(this.getData()).fileTypes(fileTypes).build());
+        return new FileUpload(FileUploadComponentData.builder().from(this.getData()).fileTypes(fileTypes).build());
     }
 }

@@ -34,7 +34,7 @@ import java.util.stream.Collectors;
  *
  * @see <a href="https://docs.discord.com/developers/components/reference#channel-select">Discord documentation</a>
  */
-public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData, ChannelSelectMenu> {
+public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData> {
 
     public static final String DEFAULT_VALUE_DATA_TYPE = "channel";
 
@@ -295,6 +295,11 @@ public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData
         return this.create(builder -> builder.customId(customId));
     }
 
+    @Override
+    public ChannelSelectMenu withDisabled() {
+        return this.withDisabled(true);
+    }
+
     /**
      * Create a new {@link ChannelSelectMenu} with the provided disabled state
      *
@@ -337,6 +342,11 @@ public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData
     @Override
     public ChannelSelectMenu withMaxValues(int maxValues) {
         return this.create(builder -> builder.maxValues(maxValues));
+    }
+
+    @Override
+    public ChannelSelectMenu withRequired() {
+        return this.withRequired(true);
     }
 
     /**

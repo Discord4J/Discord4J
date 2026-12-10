@@ -17,13 +17,14 @@
 package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.attribute.ICanBeRequiredComponent;
-import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.core.object.component.attribute.ICanHavePlaceholderComponent;
 import discord4j.core.object.component.attribute.ICanHaveValueComponent;
+import discord4j.core.object.component.impl.data.TextInputStyle;
 import discord4j.core.object.component.kind.ActionComponent;
+import discord4j.core.object.component.kind.BaseComponent;
+import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.discordjson.json.component.ImmutableTextInputComponentData;
 import discord4j.discordjson.json.component.TextInputComponentData;
-import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
@@ -35,22 +36,22 @@ import java.util.function.Consumer;
  */
 public class TextInput
         extends ActionComponent<TextInputComponentData>
-        implements ICanBeUsedInLabelComponent, ICanBeRequiredComponent<TextInputComponentData, TextInput>,
-        ICanHavePlaceholderComponent<TextInputComponentData, TextInput>,
+        implements ICanBeUsedInLabelComponent, ICanBeRequiredComponent,
+        ICanHavePlaceholderComponent,
         ICanHaveValueComponent {
 
     /**
-     * Creates a {@link TextInput.Style#SHORT short} text input.
+     * Creates a {@link TextInputStyle#SHORT short} text input.
      *
      * @param customId A developer-defined identifier for the text input.
      * @return A text input with the given data.
      */
     public static TextInput small(String customId) {
-        return of(Style.SHORT, customId, null, null, null, null);
+        return TextInput.of(TextInputStyle.SHORT, customId, null, null, null, null);
     }
 
     /**
-     * Creates a {@link TextInput.Style#SHORT short} text input.
+     * Creates a {@link TextInputStyle#SHORT short} text input.
      *
      * @param customId  A developer-defined identifier for the text input.
      * @param minLength The minimum length the user is required to input
@@ -58,32 +59,32 @@ public class TextInput
      * @return A text input with the given data.
      */
     public static TextInput small(String customId, int minLength, int maxLength) {
-        return of(Style.SHORT, customId, minLength, maxLength, null, null);
+        return TextInput.of(TextInputStyle.SHORT, customId, minLength, maxLength, null, null);
     }
 
     /**
-     * Creates a {@link TextInput.Style#SHORT short} text input.
+     * Creates a {@link TextInputStyle#SHORT short} text input.
      *
      * @param id       the component id
      * @param customId A developer-defined identifier for the text input.
      * @return A text input with the given data.
      */
     public static TextInput small(int id, String customId) {
-        return of(id, Style.SHORT, customId, null, null, null, null);
+        return TextInput.of(id, TextInputStyle.SHORT, customId, null, null, null, null);
     }
 
     /**
-     * Creates a {@link TextInput.Style#PARAGRAPH paragraph} text input.
+     * Creates a {@link TextInputStyle#PARAGRAPH paragraph} text input.
      *
      * @param customId A developer-defined identifier for the text input.
      * @return A text input with the given data.
      */
     public static TextInput paragraph(String customId) {
-        return of(Style.PARAGRAPH, customId, null, null, null, null);
+        return TextInput.of(TextInputStyle.PARAGRAPH, customId, null, null, null, null);
     }
 
     /**
-     * Creates a {@link TextInput.Style#PARAGRAPH paragraph} text input.
+     * Creates a {@link TextInputStyle#PARAGRAPH paragraph} text input.
      *
      * @param customId  A developer-defined identifier for the text input.
      * @param minLength The minimum length the user is required to input
@@ -91,23 +92,23 @@ public class TextInput
      * @return A text input with the given data.
      */
     public static TextInput paragraph(String customId, int minLength, int maxLength) {
-        return of(Style.PARAGRAPH, customId, minLength, maxLength, null, null);
+        return TextInput.of(TextInputStyle.PARAGRAPH, customId, minLength, maxLength, null, null);
     }
 
     /**
-     * Creates a {@link TextInput.Style#PARAGRAPH paragraph} text input.
+     * Creates a {@link TextInputStyle#PARAGRAPH paragraph} text input.
      *
      * @param id       the component id
      * @param customId A developer-defined identifier for the text input.
      * @return A text input with the given data.
      */
     public static TextInput paragraph(int id, String customId) {
-        return of(id, Style.PARAGRAPH, customId, null, null, null, null);
+        return TextInput.of(id, TextInputStyle.PARAGRAPH, customId, null, null, null, null);
     }
 
-    private static TextInput of(int id, Style style, String customId,
-                                @Nullable Integer minLength,
-                                @Nullable Integer maxLength, @Nullable String value, @Nullable String placeholder) {
+    public static TextInput of(int id, TextInputStyle style, String customId,
+                               @Nullable Integer minLength,
+                               @Nullable Integer maxLength, @Nullable String value, @Nullable String placeholder) {
         ImmutableTextInputComponentData.Builder builder = TextInputComponentData.builder()
                 .id(id)
                 .style(style.getValue())
@@ -132,7 +133,7 @@ public class TextInput
         return new TextInput(builder.build());
     }
 
-    public static TextInput of(Style style, String customId, @Nullable Integer minLength,
+    public static TextInput of(TextInputStyle style, String customId, @Nullable Integer minLength,
                                @Nullable Integer maxLength, @Nullable String value, @Nullable String placeholder) {
         ImmutableTextInputComponentData.Builder builder = TextInputComponentData.builder()
                 .style(style.getValue())
@@ -161,19 +162,6 @@ public class TextInput
         return new TextInput(data);
     }
 
-    protected TextInput(Integer id, Style style, String customId, @Nullable Integer minLength,
-                        @Nullable Integer maxLength, @Nullable String value, @Nullable String placeholder) {
-        this(TextInputComponentData.builder()
-                .id(Possible.ofNullable(id))
-                .style(style.getValue())
-                .customId(customId)
-                .minLength(Possible.ofNullable(minLength))
-                .maxLength(Possible.ofNullable(maxLength))
-                .value(Possible.ofNullable(value))
-                .placeholder(Possible.ofNullable(placeholder))
-                .build());
-    }
-
     private TextInput(TextInputComponentData data) {
         super(data);
     }
@@ -183,8 +171,8 @@ public class TextInput
      *
      * @return the style of the text input
      */
-    public Style getStyle() {
-        return Style.of(this.getData().style());
+    public TextInputStyle getStyle() {
+        return TextInputStyle.of(this.getData().style());
     }
 
     /**
@@ -209,7 +197,7 @@ public class TextInput
         return this.create(builder -> builder.id(id));
     }
 
-    public TextInput withStyle(Style style) {
+    public TextInput withStyle(TextInputStyle style) {
         return this.create(builder -> builder.style(style.getValue()));
     }
 
@@ -224,6 +212,11 @@ public class TextInput
     @Override
     public TextInput withPlaceholder(String placeholder) {
         return this.create(builder -> builder.placeholder(placeholder));
+    }
+
+    @Override
+    public TextInput withRequired() {
+        return this.withRequired(true);
     }
 
     @Override
@@ -245,38 +238,5 @@ public class TextInput
         ImmutableTextInputComponentData.Builder dataBuilder = TextInputComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new TextInput(dataBuilder.build());
-    }
-
-    /**
-     * A text input's style is what determines its size and behavior
-     *
-     * @see
-     * <a href="https://discord.com/developers/docs/interactions/message-components#text-inputs-text-input-styles">Text Input Styles</a>
-     */
-    public enum Style {
-        UNKNOWN(-1),
-        SHORT(1),
-        PARAGRAPH(2);
-
-        private final int value;
-
-        Style(int value) {
-            this.value = value;
-        }
-
-        public int getValue() {
-            return value;
-        }
-
-        public static Style of(int value) {
-            switch (value) {
-                case 1:
-                    return SHORT;
-                case 2:
-                    return PARAGRAPH;
-                default:
-                    return UNKNOWN;
-            }
-        }
     }
 }

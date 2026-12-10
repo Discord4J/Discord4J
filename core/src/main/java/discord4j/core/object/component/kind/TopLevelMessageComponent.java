@@ -19,6 +19,6 @@ package discord4j.core.object.component.kind;
 /**
  * Represents a component valid for the Top in the components of a Message
  */
-public interface TopLevelComponent extends BaseComponent {
+public interface TopLevelMessageComponent extends BaseComponent {
 
 }

@@ -30,18 +30,17 @@ import discord4j.discordjson.json.component.type.SelectComponentDataBase;
  * The base class for all select menu components.
  *
  * @param <D> The type of the select menu data
- * @param <T> The type of the select menu component
  * @see discord4j.core.object.component.impl.selectmenu.StringSelectMenu
  * @see discord4j.core.object.component.impl.selectmenu.UserSelectMenu
  * @see discord4j.core.object.component.impl.selectmenu.RoleSelectMenu
  * @see discord4j.core.object.component.impl.selectmenu.ChannelSelectMenu
  * @see discord4j.core.object.component.impl.selectmenu.MentionableSelectMenu
  */
-public abstract class BaseSelectMenu<D extends SelectComponentDataBase, T extends BaseSelectMenu<D, T>>
+public abstract class BaseSelectMenu<D extends SelectComponentDataBase>
         extends ActionComponent<D>
-        implements ICanBeUsedInLabelComponent, ICanBeUsedInActionRowComponent, ICanHavePlaceholderComponent<D, T>,
-        ICanHaveRangedValueCountComponent<D, T>, ICanBeDisabledComponent<D, T>,
-        ICanBeRequiredComponent<D, T>, IHaveValuesComponent {
+        implements ICanBeUsedInLabelComponent, ICanBeUsedInActionRowComponent, ICanHavePlaceholderComponent,
+        ICanHaveRangedValueCountComponent, ICanBeDisabledComponent,
+        ICanBeRequiredComponent, IHaveValuesComponent {
 
     protected BaseSelectMenu(D data) {
         super(data);

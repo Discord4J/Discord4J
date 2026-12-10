@@ -80,8 +80,7 @@ public class ExampleForum {
                                     .reason("Creating a test thread")
                                     .message(ForumThreadMessageCreateSpec.builder()
                                             .content("Message content")
-                                            .addComponent(ActionRow.of(Button.primary("test",
-                                                    "Test button (does nothing)")))
+                                            .addComponent(ActionRow.of(Button.primary("test").withLabel("Test button (does nothing)")))
                                             .addEmbed(EmbedCreateSpec.builder()
                                                     .title("Test embed")
                                                     .color(Color.ORANGE)

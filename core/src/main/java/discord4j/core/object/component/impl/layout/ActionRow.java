@@ -17,6 +17,7 @@
 package discord4j.core.object.component.impl.layout;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.kind.TopLevelModalComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInActionRowComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.impl.Label;
@@ -24,7 +25,7 @@ import discord4j.core.object.component.impl.TextInput;
 import discord4j.core.object.component.kind.ActionComponent;
 import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.kind.LayoutComponent;
-import discord4j.core.object.component.kind.TopLevelComponent;
+import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.discordjson.json.component.ActionRowComponentData;
 import discord4j.discordjson.possible.Possible;
 
@@ -42,7 +43,7 @@ import java.util.stream.Collectors;
  */
 public class ActionRow
         extends LayoutComponent<ActionRowComponentData>
-        implements TopLevelComponent, ICanBeUsedInContainerComponent {
+        implements TopLevelMessageComponent, TopLevelModalComponent, ICanBeUsedInContainerComponent {
 
     /**
      * Creates an {@code ActionRow} with the given components.
@@ -64,7 +65,7 @@ public class ActionRow
      * @apiNote Discord doesn't recommend use {@link TextInput} in {@code ActionRow}, for that you can use
      * {@link Label}.
      */
-    public static ActionRow of(List<ICanBeUsedInActionRowComponent> components) {
+    public static ActionRow of(List<? extends ICanBeUsedInActionRowComponent> components) {
         return new ActionRow(ActionRowComponentData.builder()
                 .components(components.stream().map(BaseComponent::getData).collect(Collectors.toList()))
                 .build());
@@ -92,14 +93,14 @@ public class ActionRow
      * @apiNote Discord doesn't recommend use {@link TextInput} in {@code ActionRow}, for that you can use
      * {@link Label}.
      */
-    public static ActionRow of(int id, List<ICanBeUsedInActionRowComponent> components) {
+    public static ActionRow of(int id, List<? extends ICanBeUsedInActionRowComponent> components) {
         return new ActionRow(ActionRowComponentData.builder()
                 .id(id)
                 .components(components.stream().map(BaseComponent::getData).collect(Collectors.toList()))
                 .build());
     }
 
-    protected ActionRow(Integer id, List<ICanBeUsedInActionRowComponent> components) {
+    protected ActionRow(Integer id, List<? extends ICanBeUsedInActionRowComponent> components) {
         this(ActionRowComponentData.builder()
                 .id(Possible.ofNullable(id))
                 .components(components.stream().map(BaseComponent::getData).collect(Collectors.toList()))

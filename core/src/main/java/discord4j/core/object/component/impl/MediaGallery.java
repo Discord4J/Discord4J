@@ -19,7 +19,7 @@ package discord4j.core.object.component.impl;
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.impl.item.MediaGalleryItem;
-import discord4j.core.object.component.kind.TopLevelComponent;
+import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.discordjson.json.component.MediaGalleryComponentData;
 import discord4j.discordjson.possible.Possible;
 
@@ -33,7 +33,7 @@ import java.util.stream.Collectors;
  * @apiNote This component require {@link discord4j.core.object.entity.Message.Flag#IS_COMPONENTS_V2}
  * @see <a href="https://discord.com/developers/docs/components/reference#media-gallery">Media Gallery</a>
  */
-public class MediaGallery extends Component<MediaGalleryComponentData> implements TopLevelComponent,
+public class MediaGallery extends Component<MediaGalleryComponentData> implements TopLevelMessageComponent,
         ICanBeUsedInContainerComponent {
 
     /**

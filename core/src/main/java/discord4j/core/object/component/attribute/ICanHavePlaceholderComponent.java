@@ -16,20 +16,19 @@
  */
 package discord4j.core.object.component.attribute;
 
-import discord4j.core.object.component.Component;
-import discord4j.discordjson.json.ComponentData;
+import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.discordjson.json.component.attribute.ICanHavePlaceholder;
 
 import java.util.Optional;
 
-public interface ICanHavePlaceholderComponent<D extends ComponentData, T extends Component<D>> {
+public interface ICanHavePlaceholderComponent {
 
     ICanHavePlaceholder getData();
 
     default Optional<String> getPlaceholder() {
-        return getData().placeholder().toOptional();
+        return this.getData().placeholder().toOptional();
     }
 
-    T withPlaceholder(String placeholder);
+    BaseComponent withPlaceholder(String placeholder);
 
 }

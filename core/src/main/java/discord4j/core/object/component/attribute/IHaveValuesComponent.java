@@ -25,7 +25,7 @@ public interface IHaveValuesComponent {
     IHaveValues getData();
 
     default List<String> getValues() {
-        return getData().values();
+        return this.getData().values();
     }
 
 }

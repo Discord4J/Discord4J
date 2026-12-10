@@ -26,7 +26,7 @@ public interface ICanHaveValuesComponent {
     ICanHaveValues getData();
 
     default List<String> getValues() {
-        return getData().values().toOptional().orElse(Collections.emptyList());
+        return this.getData().values().toOptional().orElse(Collections.emptyList());
     }
 
 }

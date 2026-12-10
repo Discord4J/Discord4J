@@ -38,7 +38,7 @@ public abstract class ActionComponent<D extends ComponentData> extends Component
      * @return An {@link Optional} containing the custom id if present
      */
     public Optional<String> getCustomId() {
-        D data = getData();
+        D data = this.getData();
 
         if (data instanceof ICanHaveCustomId) {
             return ((ICanHaveCustomId) data).customId().toOptional();

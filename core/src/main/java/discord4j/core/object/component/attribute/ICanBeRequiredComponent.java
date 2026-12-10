@@ -16,11 +16,10 @@
  */
 package discord4j.core.object.component.attribute;
 
-import discord4j.core.object.component.Component;
-import discord4j.discordjson.json.ComponentData;
+import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.discordjson.json.component.attribute.ICanBeRequired;
 
-public interface ICanBeRequiredComponent<D extends ComponentData, T extends Component<D>> {
+public interface ICanBeRequiredComponent {
 
     ICanBeRequired getData();
 
@@ -30,13 +29,11 @@ public interface ICanBeRequiredComponent<D extends ComponentData, T extends Comp
      * @return Whether the component input is required
      */
     default boolean isRequired() {
-        return getData().required().toOptional().orElse(false);
+        return this.getData().required().toOptional().orElse(false);
     }
 
-    default T required() {
-        return withRequired(true);
-    }
+    BaseComponent withRequired();
 
-    T withRequired(boolean required);
+    BaseComponent withRequired(boolean required);
 
 }

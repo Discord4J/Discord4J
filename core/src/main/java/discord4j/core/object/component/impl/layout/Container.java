@@ -23,7 +23,7 @@ import discord4j.core.object.component.impl.MediaGallery;
 import discord4j.core.object.component.impl.TextDisplay;
 import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.kind.LayoutComponent;
-import discord4j.core.object.component.kind.TopLevelComponent;
+import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.discordjson.json.component.ContainerComponentData;
 import discord4j.discordjson.possible.Possible;
 import discord4j.rest.util.Color;
@@ -52,7 +52,7 @@ import java.util.stream.Stream;
  * @apiNote This component require {@link discord4j.core.object.entity.Message.Flag#IS_COMPONENTS_V2}
  * @see <a href="https://discord.com/developers/docs/components/reference#container">Containers</a>
  */
-public class Container extends LayoutComponent<ContainerComponentData> implements TopLevelComponent {
+public class Container extends LayoutComponent<ContainerComponentData> implements TopLevelMessageComponent {
 
     /**
      * Creates a {@link Container} with the given components.

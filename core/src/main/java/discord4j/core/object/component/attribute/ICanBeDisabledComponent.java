@@ -16,11 +16,10 @@
  */
 package discord4j.core.object.component.attribute;
 
-import discord4j.core.object.component.Component;
-import discord4j.discordjson.json.ComponentData;
+import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.discordjson.json.component.attribute.ICanBeDisabled;
 
-public interface ICanBeDisabledComponent<D extends ComponentData, T extends Component<D>> {
+public interface ICanBeDisabledComponent {
 
     ICanBeDisabled getData();
 
@@ -30,13 +29,11 @@ public interface ICanBeDisabledComponent<D extends ComponentData, T extends Comp
      * @return Whether the component is disabled.
      */
     default boolean isDisabled() {
-        return getData().disabled().toOptional().orElse(false);
+        return this.getData().disabled().toOptional().orElse(false);
     }
 
-    default T disabled() {
-        return withDisabled(true);
-    }
+    BaseComponent withDisabled();
 
-    T withDisabled(boolean disabled);
+    BaseComponent withDisabled(boolean disabled);
 
 }

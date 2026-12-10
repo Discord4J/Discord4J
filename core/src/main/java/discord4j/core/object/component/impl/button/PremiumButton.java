@@ -18,6 +18,7 @@ package discord4j.core.object.component.impl.button;
 
 import discord4j.common.util.Snowflake;
 import discord4j.core.object.component.impl.Button;
+import discord4j.core.object.component.impl.data.ButtonStyle;
 import discord4j.discordjson.json.component.ButtonComponentData;
 import discord4j.discordjson.json.component.ImmutableButtonComponentData;
 
@@ -34,12 +35,12 @@ public class PremiumButton extends Button {
 
     private PremiumButton(Snowflake skuId) {
         this(ButtonComponentData.builder()
-                .style(Style.PREMIUM.getValue())
+                .style(ButtonStyle.PREMIUM.getValue())
                 .skuId(skuId.asString())
                 .build());
     }
 
-    protected PremiumButton(ButtonComponentData data) {
+    public PremiumButton(ButtonComponentData data) {
         super(data);
     }
 
@@ -49,6 +50,16 @@ public class PremiumButton extends Button {
 
     public PremiumButton withSkuId(String skuId) {
         return this.create(builder -> builder.skuId(skuId));
+    }
+
+    @Override
+    public PremiumButton withDisabled() {
+        return this.withDisabled(true);
+    }
+
+    @Override
+    public PremiumButton withDisabled(boolean disabled) {
+        return this.create(builder -> builder.disabled(disabled));
     }
 
     private PremiumButton create(Consumer<ImmutableButtonComponentData.Builder> builderConsumer) {

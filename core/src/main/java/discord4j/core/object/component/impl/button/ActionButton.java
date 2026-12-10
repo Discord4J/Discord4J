@@ -17,6 +17,7 @@
 package discord4j.core.object.component.impl.button;
 
 import discord4j.core.object.component.impl.Button;
+import discord4j.core.object.component.impl.data.ButtonStyle;
 import discord4j.core.object.emoji.Emoji;
 import discord4j.discordjson.json.component.ButtonComponentData;
 import discord4j.discordjson.json.component.ImmutableButtonComponentData;
@@ -30,33 +31,33 @@ import java.util.function.Consumer;
 public class ActionButton extends Button {
 
     public static ActionButton primary(String customId) {
-        return new ActionButton(Style.PRIMARY, customId);
+        return new ActionButton(ButtonStyle.PRIMARY, customId);
     }
 
     public static ActionButton secondary(String customId) {
-        return new ActionButton(Style.SECONDARY, customId);
+        return new ActionButton(ButtonStyle.SECONDARY, customId);
     }
 
     public static ActionButton success(String customId) {
-        return new ActionButton(Style.SUCCESS, customId);
+        return new ActionButton(ButtonStyle.SUCCESS, customId);
     }
 
     public static ActionButton danger(String customId) {
-        return new ActionButton(Style.DANGER, customId);
+        return new ActionButton(ButtonStyle.DANGER, customId);
     }
 
-    private ActionButton(Style style, String customId) {
+    private ActionButton(ButtonStyle style, String customId) {
         this(ButtonComponentData.builder()
                 .style(style.getValue())
                 .customId(customId)
                 .build());
     }
 
-    protected ActionButton(ButtonComponentData data) {
+    public ActionButton(ButtonComponentData data) {
         super(data);
     }
 
-    public ActionButton withStyle(Style style) {
+    public ActionButton withStyle(ButtonStyle style) {
         return this.create(builder -> builder.style(style.getValue()));
     }
 
@@ -74,6 +75,16 @@ public class ActionButton extends Button {
 
     public ActionButton withLabel(String label) {
         return this.create(builder -> builder.label(label));
+    }
+
+    @Override
+    public ActionButton withDisabled() {
+        return this.withDisabled(true);
+    }
+
+    @Override
+    public ActionButton withDisabled(boolean disabled) {
+        return this.create(builder -> builder.disabled(disabled));
     }
 
     private ActionButton create(Consumer<ImmutableButtonComponentData.Builder> builderConsumer) {

@@ -17,6 +17,7 @@
 package discord4j.core.object.component.impl.selectmenu;
 
 import discord4j.common.util.Snowflake;
+import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.discordjson.Id;
 import discord4j.discordjson.json.SelectDefaultValueData;
 import discord4j.discordjson.json.component.ImmutableRoleSelectComponentData;
@@ -33,7 +34,7 @@ import java.util.stream.Collectors;
  *
  * @see <a href="https://docs.discord.com/developers/components/reference#role-select">Discord documentation</a>
  */
-public class RoleSelectMenu extends BaseSelectMenu<RoleSelectComponentData, RoleSelectMenu> {
+public class RoleSelectMenu extends BaseSelectMenu<RoleSelectComponentData> {
 
     public static final String DEFAULT_VALUE_DATA_TYPE = "role";
 
@@ -213,6 +214,11 @@ public class RoleSelectMenu extends BaseSelectMenu<RoleSelectComponentData, Role
         return this.create(builder -> builder.customId(customId));
     }
 
+    @Override
+    public RoleSelectMenu withDisabled() {
+        return this.withDisabled(true);
+    }
+
     /**
      * Create a new {@link RoleSelectMenu} with the provided disabled state
      *
@@ -255,6 +261,11 @@ public class RoleSelectMenu extends BaseSelectMenu<RoleSelectComponentData, Role
     @Override
     public RoleSelectMenu withMaxValues(int maxValues) {
         return this.create(builder -> builder.maxValues(maxValues));
+    }
+
+    @Override
+    public RoleSelectMenu withRequired() {
+        return this.withRequired(true);
     }
 
     /**

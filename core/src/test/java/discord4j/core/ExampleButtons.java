@@ -43,39 +43,39 @@ public class ExampleButtons {
                             		.withComponents(
                                         ActionRow.of(
                                                 //              ID,  label
-                                                Button.primary("1", "1"),
-                                                Button.primary("2", "2"),
-                                                Button.primary("3", "3"),
-                                                Button.primary("4", "4"),
-                                                Button.primary("5", "5")
+                                                Button.primary("1").withLabel("1"),
+                                                Button.primary("2").withLabel("2"),
+                                                Button.primary("3").withLabel("3"),
+                                                Button.primary("4").withLabel("4"),
+                                                Button.primary("5").withLabel("5")
                                         ),
                                         ActionRow.of(
-                                                Button.primary("6", "6"),
-                                                Button.primary("7", "7"),
-                                                Button.primary("8", "8"),
-                                                Button.primary("9", "9"),
-                                                Button.primary("10", "10")
+                                                Button.primary("6").withLabel("6"),
+                                                Button.primary("7").withLabel("7"),
+                                                Button.primary("8").withLabel("8"),
+                                                Button.primary("9").withLabel("9"),
+                                                Button.primary("10").withLabel("10")
                                         ),
                                         ActionRow.of(
-                                                Button.primary("11", "11"),
-                                                Button.primary("12", "12"),
-                                                Button.primary("13", "13"),
-                                                Button.primary("14", "14"),
-                                                Button.primary("15", "15")
+                                                Button.primary("11").withLabel("11"),
+                                                Button.primary("12").withLabel("12"),
+                                                Button.primary("13").withLabel("13"),
+                                                Button.primary("14").withLabel("14"),
+                                                Button.primary("15").withLabel("15")
                                         ),
                                         ActionRow.of(
-                                                Button.primary("16", "16"),
-                                                Button.primary("17", "17"),
-                                                Button.primary("18", "18"),
-                                                Button.primary("19", "19"),
-                                                Button.primary("20", "20")
+                                                Button.primary("16").withLabel("16"),
+                                                Button.primary("17").withLabel("17"),
+                                                Button.primary("18").withLabel("18"),
+                                                Button.primary("19").withLabel("19"),
+                                                Button.primary("20").withLabel("20")
                                         ),
                                         ActionRow.of(
-                                                Button.primary("21", "21"),
-                                                Button.primary("22", "22"),
-                                                Button.primary("23", "23"),
-                                                Button.primary("24", "24"),
-                                                Button.primary("25", "25")
+                                                Button.primary("21").withLabel("21"),
+                                                Button.primary("22").withLabel("22"),
+                                                Button.primary("23").withLabel("23"),
+                                                Button.primary("24").withLabel("24"),
+                                                Button.primary("25").withLabel("25")
                                         )
                             	)
                             );
