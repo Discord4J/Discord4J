@@ -20,7 +20,7 @@ package discord4j.core.spec;
 import discord4j.common.util.Snowflake;
 import discord4j.core.event.domain.interaction.DeferrableInteractionEvent;
 import discord4j.core.object.component.kind.BaseComponent;
-import discord4j.core.object.component.kind.TopLevelComponent;
+import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.entity.Attachment;
 import discord4j.core.object.entity.Message;
 import discord4j.discordjson.Id;
@@ -71,7 +71,7 @@ interface InteractionReplyEditSpecGenerator extends Spec<MultipartRequest<Webhoo
 
     Possible<Optional<AllowedMentions>> allowedMentions();
 
-    Possible<Optional<List<TopLevelComponent>>> components();
+    Possible<Optional<List<TopLevelMessageComponent>>> components();
 
     Possible<PollCreateData> poll();
 

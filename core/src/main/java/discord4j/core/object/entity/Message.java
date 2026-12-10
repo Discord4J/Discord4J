@@ -28,7 +28,7 @@ import discord4j.core.object.component.Component;
 import discord4j.core.object.component.kind.ActionComponent;
 import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.kind.LayoutComponent;
-import discord4j.core.object.component.kind.TopLevelComponent;
+import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.entity.channel.GuildChannel;
 import discord4j.core.object.entity.channel.MessageChannel;
 import discord4j.core.object.entity.channel.ThreadChannel;
@@ -86,7 +86,7 @@ public final class Message implements Entity {
     public static final int MAX_TOTAL_EMBEDS_CHARACTER_LENGTH = 6000;
 
     /**
-     * The maximum amount of {@link TopLevelComponent} that can be added to a message's
+     * The maximum amount of {@link TopLevelMessageComponent} that can be added to a message's
      * {@link #getComponents() root component list} when using the V2 component system ({@link Flag#IS_COMPONENTS_V2}
      * ). ({@value})
      */
@@ -654,13 +654,13 @@ public final class Message implements Entity {
      * @throws java.lang.UnsupportedOperationException if the {@link Intent#MESSAGE_CONTENT} intent is not enabled and
      * the content cannot be accessed
      */
-    public List<TopLevelComponent> getComponents() {
-        List<TopLevelComponent> components = data.components().toOptional()
+    public List<TopLevelMessageComponent> getComponents() {
+        List<TopLevelMessageComponent> components = data.components().toOptional()
                 .map(componentList -> componentList.stream()
                         .map(Component::fromData)
                         // top level message components should only be TopLevelMessageComponent
-                        .filter(component -> component instanceof TopLevelComponent)
-                        .map(component -> (TopLevelComponent) component)
+                        .filter(component -> component instanceof TopLevelMessageComponent)
+                        .map(component -> (TopLevelMessageComponent) component)
                         .collect(Collectors.toList()))
                 .orElse(Collections.emptyList());
 

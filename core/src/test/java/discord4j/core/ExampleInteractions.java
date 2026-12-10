@@ -33,7 +33,7 @@ import discord4j.core.object.component.impl.TextInput;
 import discord4j.core.object.component.impl.layout.ActionRow;
 import discord4j.core.object.component.impl.option.StringSelectOption;
 import discord4j.core.object.component.impl.selectmenu.StringSelectMenu;
-import discord4j.core.object.component.kind.TopLevelComponent;
+import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.component.kind.TopLevelModalComponent;
 import discord4j.core.object.emoji.Emoji;
 import discord4j.core.spec.EmbedCreateFields;
@@ -234,7 +234,7 @@ public class ExampleInteractions {
                 .block();
     }
 
-    private static Iterable<TopLevelComponent> getComponents(boolean disabled) {
+    private static Iterable<TopLevelMessageComponent> getComponents(boolean disabled) {
         return Arrays.asList(ActionRow.of(StringSelectMenu.of(REPLY_MODE_SELECT)
                         .withOptions(
                                 StringSelectOption.ofDefault("Deferred reply", DEFER_REPLY),
@@ -244,10 +244,10 @@ public class ExampleInteractions {
                                 StringSelectOption.of("Modal", MODAL))
                         .withMaxValues(1)
                         .withDisabled(disabled)),
-                ActionRow.of(Button.primary(ACTION_BUTTON, "Click me!").disabled(disabled)));
+                ActionRow.of(Button.primary(ACTION_BUTTON).withLabel("Click me!").withDisabled(disabled)));
     }
 
     private static TopLevelModalComponent getModalComponent() {
-        return Label.of("What should happen next?", TextInput.small(REPLY_MODE_SELECT, 4, 10).required());
+        return Label.of("What should happen next?", TextInput.small(REPLY_MODE_SELECT, 4, 10).withRequired());
     }
 }

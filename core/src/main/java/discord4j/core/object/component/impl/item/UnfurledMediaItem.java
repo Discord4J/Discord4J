@@ -16,6 +16,9 @@
  */
 package discord4j.core.object.component.impl.item;
 
+import discord4j.core.object.component.impl.data.ContentScanMetadataFlag;
+import discord4j.core.object.component.impl.data.UnfurledMediaItemFlag;
+import discord4j.core.object.component.impl.data.UnfurledMediaItemLoadingState;
 import discord4j.core.object.entity.Attachment;
 import discord4j.core.spec.MessageCreateFields;
 import discord4j.discordjson.json.ContentScanMetadata;
@@ -137,8 +140,8 @@ public class UnfurledMediaItem {
      *
      * @return the loading state of this item
      */
-    public Optional<LoadingState> getLoadingState() {
-        return Possible.flatOpt(this.getData().loadingState()).map(LoadingState::of);
+    public Optional<UnfurledMediaItemLoadingState> getLoadingState() {
+        return Possible.flatOpt(this.getData().loadingState()).map(UnfurledMediaItemLoadingState::of);
     }
 
     /**
@@ -146,10 +149,10 @@ public class UnfurledMediaItem {
      *
      * @return A {@code EnumSet} with the flags
      */
-    public Set<Flag> getFlags() {
+    public Set<UnfurledMediaItemFlag> getFlags() {
         return Possible.flatOpt(this.getData().flags())
-                .map(UnfurledMediaItem.Flag::of)
-                .orElse(EnumSet.noneOf(UnfurledMediaItem.Flag.class));
+                .map(UnfurledMediaItemFlag::of)
+                .orElse(EnumSet.noneOf(UnfurledMediaItemFlag.class));
     }
 
     /**
@@ -160,177 +163,7 @@ public class UnfurledMediaItem {
     public Set<ContentScanMetadataFlag> getContentScanMetadataFlags() {
         return Possible.flatOpt(this.getData().contentScanMetadata())
                 .map(ContentScanMetadata::flags)
-                .map(UnfurledMediaItem.ContentScanMetadataFlag::of)
-                .orElse(EnumSet.noneOf(UnfurledMediaItem.ContentScanMetadataFlag.class));
+                .map(ContentScanMetadataFlag::of)
+                .orElse(EnumSet.noneOf(ContentScanMetadataFlag.class));
     }
-
-    public enum LoadingState {
-        UNKNOWN(0),
-        LOADING(1),
-        LOADED_SUCCESS(2),
-        LOADED_NOT_FOUND(3);
-
-        private final int value;
-
-        LoadingState(int value) {
-            this.value = value;
-        }
-
-        public int getValue() {
-            return this.value;
-        }
-
-        public static LoadingState of(int value) {
-            switch (value) {
-                case 1: return LOADING;
-                case 2: return LOADED_SUCCESS;
-                case 3: return LOADED_NOT_FOUND;
-
-                case 0:
-                default: return UNKNOWN;
-            }
-        }
-    }
-
-    /**
-     * Represent the {@link UnfurledMediaItem} flags.
-     *
-     * @see <a href="https://docs.discord.com/developers/components/reference#unfurled-media-item-unfurled-media-item-flags">https://docs.discord.com/developers/components/reference#unfurled-media-item-unfurled-media-item-flags</a>
-     */
-    public enum Flag {
-        /**
-         * This image is animated.
-         */
-        IS_ANIMATED(0);
-
-        /**
-         * The underlying value as represented by Discord.
-         */
-        private final int value;
-
-        /**
-         * The flag value as represented by Discord.
-         */
-        private final int flag;
-
-        /**
-         * Constructs a {@code UnfurledMediaItem.Flag}.
-         */
-        Flag(final int value) {
-            this.value = value;
-            this.flag = 1 << value;
-        }
-
-        /**
-         * Gets the underlying value as represented by Discord.
-         *
-         * @return The underlying value as represented by Discord
-         */
-        public int getValue() {
-            return this.value;
-        }
-
-        /**
-         * Gets the flag value as represented by Discord.
-         *
-         * @return The flag value as represented by Discord
-         */
-        public int getFlag() {
-            return this.flag;
-        }
-
-        /**
-         * Gets the flags of {@link UnfurledMediaItem}. It is guaranteed that invoking {@link #getValue()} from the returned enum will be
-         * equal ({@code ==}) to the supplied {@code value}.
-         *
-         * @param value The flags value as represented by Discord
-         * @return The {@link EnumSet} of flags
-         */
-        public static Set<Flag> of(final int value) {
-            final EnumSet<Flag> flags = EnumSet.noneOf(Flag.class);
-            for (final Flag flag : Flag.values()) {
-                final long flagValue = flag.getFlag();
-                if ((flagValue & value) == flagValue) {
-                    flags.add(flag);
-                }
-            }
-            return flags;
-        }
-
-    }
-
-    /**
-     * Represent the content scan metadata flags of {@link UnfurledMediaItem}.
-     *
-     * @see <a href="https://docs.discord.com/developers/components/reference#unfurled-media-item-content-scan-metadata-structure">https://docs.discord.com/developers/components/reference#unfurled-media-item-content-scan-metadata-structure</a>
-     */
-    public enum ContentScanMetadataFlag {
-        /**
-         * This media was flagged as explicit by Discord’s content scanning.
-         */
-        IS_EXPLICIT_CONTENT(0),
-        /**
-         * This media was flagged as gore by Discord’s content scanning.
-         */
-        IS_GORE_CONTENT(1),
-        /**
-         * This media was flagged as self-harm by Discord’s content scanning.
-         */
-        IS_SELF_HARM_CONTENT(2);
-
-        /**
-         * The underlying value as represented by Discord.
-         */
-        private final int value;
-
-        /**
-         * The flag value as represented by Discord.
-         */
-        private final int flag;
-
-        /**
-         * Constructs a {@code ContentScanMetadataFlag}.
-         */
-        ContentScanMetadataFlag(final int value) {
-            this.value = value;
-            this.flag = 1 << value;
-        }
-
-        /**
-         * Gets the underlying value as represented by Discord.
-         *
-         * @return The underlying value as represented by Discord
-         */
-        public int getValue() {
-            return this.value;
-        }
-
-        /**
-         * Gets the flag value as represented by Discord.
-         *
-         * @return The flag value as represented by Discord
-         */
-        public int getFlag() {
-            return this.flag;
-        }
-
-        /**
-         * Gets the flags of {@link ContentScanMetadata}. It is guaranteed that invoking {@link #getValue()} from the returned enum will be
-         * equal ({@code ==}) to the supplied {@code value}.
-         *
-         * @param value The flags value as represented by Discord
-         * @return The {@link EnumSet} of flags
-         */
-        public static Set<ContentScanMetadataFlag> of(final int value) {
-            final EnumSet<ContentScanMetadataFlag> flags = EnumSet.noneOf(ContentScanMetadataFlag.class);
-            for (final ContentScanMetadataFlag flag : ContentScanMetadataFlag.values()) {
-                final long flagValue = flag.getFlag();
-                if ((flagValue & value) == flagValue) {
-                    flags.add(flag);
-                }
-            }
-            return flags;
-        }
-    }
-
 }

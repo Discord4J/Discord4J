@@ -18,7 +18,7 @@
 package discord4j.core.spec;
 
 import discord4j.core.object.component.kind.BaseComponent;
-import discord4j.core.object.component.kind.TopLevelComponent;
+import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.entity.Attachment;
 import discord4j.core.object.entity.Message;
 import discord4j.discordjson.Id;
@@ -67,7 +67,7 @@ interface MessageEditSpecGenerator extends Spec<MultipartRequest<MessageEditRequ
 
     Possible<Optional<List<Message.Flag>>> flags();
 
-    Possible<Optional<List<TopLevelComponent>>> components();
+    Possible<Optional<List<TopLevelMessageComponent>>> components();
 
     Possible<Optional<List<Attachment>>> attachments();
 

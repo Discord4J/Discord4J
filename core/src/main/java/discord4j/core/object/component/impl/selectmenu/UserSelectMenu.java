@@ -17,6 +17,7 @@
 package discord4j.core.object.component.impl.selectmenu;
 
 import discord4j.common.util.Snowflake;
+import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.discordjson.Id;
 import discord4j.discordjson.json.SelectDefaultValueData;
 import discord4j.discordjson.json.component.ImmutableUserSelectComponentData;
@@ -33,7 +34,7 @@ import java.util.stream.Collectors;
  *
  * @see <a href="https://docs.discord.com/developers/components/reference#user-select">Discord documentation</a>
  */
-public class UserSelectMenu extends BaseSelectMenu<UserSelectComponentData, UserSelectMenu> {
+public class UserSelectMenu extends BaseSelectMenu<UserSelectComponentData> {
 
     public static final String DEFAULT_VALUE_DATA_TYPE = "user";
 
@@ -213,6 +214,11 @@ public class UserSelectMenu extends BaseSelectMenu<UserSelectComponentData, User
         return this.create(builder -> builder.customId(customId));
     }
 
+    @Override
+    public UserSelectMenu withDisabled() {
+        return this.withDisabled(true);
+    }
+
     /**
      * Create a new {@link UserSelectMenu} with the provided disabled state
      *
@@ -255,6 +261,11 @@ public class UserSelectMenu extends BaseSelectMenu<UserSelectComponentData, User
     @Override
     public UserSelectMenu withMaxValues(int maxValues) {
         return this.create(builder -> builder.maxValues(maxValues));
+    }
+
+    @Override
+    public UserSelectMenu withRequired() {
+        return this.withRequired(true);
     }
 
     /**

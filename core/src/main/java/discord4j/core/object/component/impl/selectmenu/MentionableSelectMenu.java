@@ -33,7 +33,7 @@ import java.util.stream.Collectors;
  *
  * @see <a href="https://docs.discord.com/developers/components/reference#mentionable-select">Discord documentation</a>
  */
-public class MentionableSelectMenu extends BaseSelectMenu<MentionableSelectComponentData, MentionableSelectMenu> {
+public class MentionableSelectMenu extends BaseSelectMenu<MentionableSelectComponentData> {
 
     /**
      * Construct a new {@link MentionableSelectMenu} with the provided custom id
@@ -412,6 +412,11 @@ public class MentionableSelectMenu extends BaseSelectMenu<MentionableSelectCompo
         return this.create(builder -> builder.customId(customId));
     }
 
+    @Override
+    public MentionableSelectMenu withDisabled() {
+        return this.withDisabled(true);
+    }
+
     /**
      * Create a new {@link MentionableSelectMenu} with the provided disabled state
      *
@@ -454,6 +459,11 @@ public class MentionableSelectMenu extends BaseSelectMenu<MentionableSelectCompo
     @Override
     public MentionableSelectMenu withMaxValues(int maxValues) {
         return this.create(builder -> builder.maxValues(maxValues));
+    }
+
+    @Override
+    public MentionableSelectMenu withRequired() {
+        return this.withRequired(true);
     }
 
     /**

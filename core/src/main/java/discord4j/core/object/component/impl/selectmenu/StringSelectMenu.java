@@ -17,6 +17,7 @@
 package discord4j.core.object.component.impl.selectmenu;
 
 import discord4j.core.object.component.impl.option.StringSelectOption;
+import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.discordjson.json.component.ImmutableStringSelectComponentData;
 import discord4j.discordjson.json.component.StringSelectComponentData;
 
@@ -30,7 +31,7 @@ import java.util.stream.Collectors;
  *
  * @see <a href="https://docs.discord.com/developers/components/reference#string-select">Discord documentation</a>
  */
-public class StringSelectMenu extends BaseSelectMenu<StringSelectComponentData, StringSelectMenu> {
+public class StringSelectMenu extends BaseSelectMenu<StringSelectComponentData> {
 
     /**
      * Construct a new {@link StringSelectMenu} with the provided custom id
@@ -160,6 +161,11 @@ public class StringSelectMenu extends BaseSelectMenu<StringSelectComponentData, 
         return this.create(builder -> builder.customId(customId));
     }
 
+    @Override
+    public StringSelectMenu withDisabled() {
+        return this.withDisabled(true);
+    }
+
     /**
      * Create a new {@link StringSelectMenu} with the provided disabled state
      *
@@ -202,6 +208,11 @@ public class StringSelectMenu extends BaseSelectMenu<StringSelectComponentData, 
     @Override
     public StringSelectMenu withMaxValues(int maxValues) {
         return this.create(builder -> builder.maxValues(maxValues));
+    }
+
+    @Override
+    public StringSelectMenu withRequired() {
+        return this.withRequired(true);
     }
 
     /**

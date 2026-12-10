@@ -46,7 +46,7 @@ public class MediaGalleryItem {
     public static MediaGalleryItem of(UnfurledMediaItem mediaItem, String description) {
         return new MediaGalleryItem(MediaGalleryItemData.builder()
                 .media(mediaItem.getData())
-                .description(Possible.ofNullable(description))
+                .description(Possible.of(Optional.ofNullable(description)))
                 .build());
     }
 
@@ -75,7 +75,7 @@ public class MediaGalleryItem {
     public static MediaGalleryItem of(UnfurledMediaItem mediaItem, String description, boolean spoiler) {
         return new MediaGalleryItem(MediaGalleryItemData.builder()
                 .media(mediaItem.getData())
-                .description(Possible.ofNullable(description))
+                .description(Possible.of(Optional.ofNullable(description)))
                 .spoiler(spoiler)
                 .build());
     }
@@ -85,7 +85,7 @@ public class MediaGalleryItem {
     protected MediaGalleryItem(UnfurledMediaItem mediaItem, String description, boolean spoiler) {
         this(MediaGalleryItemData.builder()
                 .media(mediaItem.getData())
-                .description(Possible.ofNullable(description))
+                .description(Possible.of(Optional.ofNullable(description)))
                 .spoiler(spoiler)
                 .build());
     }
@@ -107,7 +107,7 @@ public class MediaGalleryItem {
     }
 
     public Optional<String> getDescription() {
-        return this.getData().description().toOptional();
+        return Possible.flatOpt(this.getData().description());
     }
 
     /**

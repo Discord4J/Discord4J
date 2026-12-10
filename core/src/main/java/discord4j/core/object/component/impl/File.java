@@ -17,9 +17,9 @@
 package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.impl.item.UnfurledMediaItem;
-import discord4j.core.object.component.kind.TopLevelComponent;
 import discord4j.discordjson.json.component.FileComponentData;
 import discord4j.discordjson.possible.Possible;
 
@@ -29,7 +29,7 @@ import discord4j.discordjson.possible.Possible;
  * @apiNote This component require {@link discord4j.core.object.entity.Message.Flag#IS_COMPONENTS_V2}
  * @see <a href="https://discord.com/developers/docs/components/reference#file">File</a>
  */
-public class File extends Component<FileComponentData> implements TopLevelComponent,
+public class File extends Component<FileComponentData> implements TopLevelMessageComponent,
         ICanBeUsedInContainerComponent {
 
     /**

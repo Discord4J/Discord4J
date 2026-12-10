@@ -20,7 +20,7 @@ package discord4j.core.spec;
 import discord4j.core.event.domain.interaction.ComponentInteractionEvent;
 import discord4j.core.event.domain.interaction.DeferrableInteractionEvent;
 import discord4j.core.object.component.kind.BaseComponent;
-import discord4j.core.object.component.kind.TopLevelComponent;
+import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.entity.Message;
 import discord4j.discordjson.json.InteractionApplicationCommandCallbackData;
 import discord4j.discordjson.possible.Possible;
@@ -65,7 +65,7 @@ interface InteractionApplicationCommandCallbackSpecGenerator extends Spec<Multip
 
     Possible<AllowedMentions> allowedMentions();
 
-    Possible<List<TopLevelComponent>> components();
+    Possible<List<TopLevelMessageComponent>> components();
 
     @Override
     default MultipartRequest<InteractionApplicationCommandCallbackData> asRequest() {

@@ -25,7 +25,7 @@ public interface ICanHaveValueComponent {
     ICanHaveValue getData();
 
     default Optional<String> getValue() {
-        return getData().value().toOptional();
+        return this.getData().value().toOptional();
     }
 
 }

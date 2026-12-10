@@ -17,9 +17,9 @@
 package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInSectionComponent;
-import discord4j.core.object.component.kind.TopLevelComponent;
 import discord4j.core.object.component.kind.TopLevelModalComponent;
 import discord4j.discordjson.json.component.TextDisplayComponentData;
 import discord4j.discordjson.possible.Possible;
@@ -41,7 +41,7 @@ import discord4j.discordjson.possible.Possible;
  * messages
  * @see <a href="https://discord.com/developers/docs/components/reference#text-display">Text Display</a>
  */
-public class TextDisplay extends Component<TextDisplayComponentData> implements TopLevelComponent,
+public class TextDisplay extends Component<TextDisplayComponentData> implements TopLevelMessageComponent,
         TopLevelModalComponent, ICanBeUsedInContainerComponent, ICanBeUsedInSectionComponent {
 
     /**

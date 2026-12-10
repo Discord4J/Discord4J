@@ -17,6 +17,8 @@
 package discord4j.core.object.component.impl.button;
 
 import discord4j.core.object.component.impl.Button;
+import discord4j.core.object.component.impl.data.ButtonStyle;
+import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.emoji.Emoji;
 import discord4j.discordjson.json.component.ButtonComponentData;
 import discord4j.discordjson.json.component.ImmutableButtonComponentData;
@@ -34,12 +36,12 @@ public class LinkButton extends Button {
 
     private LinkButton(String url) {
         this(ButtonComponentData.builder()
-                .style(Style.LINK.getValue())
+                .style(ButtonStyle.LINK.getValue())
                 .url(url)
                 .build());
     }
 
-    protected LinkButton(ButtonComponentData data) {
+    public LinkButton(ButtonComponentData data) {
         super(data);
     }
 
@@ -57,6 +59,16 @@ public class LinkButton extends Button {
 
     public LinkButton withLabel(String label) {
         return this.create(builder -> builder.label(label));
+    }
+
+    @Override
+    public LinkButton withDisabled() {
+        return this.withDisabled(true);
+    }
+
+    @Override
+    public LinkButton withDisabled(boolean disabled) {
+        return this.create(builder -> builder.disabled(disabled));
     }
 
     private LinkButton create(Consumer<ImmutableButtonComponentData.Builder> builderConsumer) {
