@@ -17,8 +17,8 @@
 
 package discord4j.core.spec;
 
-import discord4j.core.object.component.BaseMessageComponent;
-import discord4j.core.object.component.TopLevelMessageComponent;
+import discord4j.core.object.component.kind.BaseComponent;
+import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.entity.Attachment;
 import discord4j.core.object.entity.Message;
 import discord4j.discordjson.Id;
@@ -90,7 +90,7 @@ interface MessageEditSpecGenerator extends Spec<MultipartRequest<MessageEditRequ
                         .mapToInt(Message.Flag::getFlag)
                         .reduce(0, (left, right) -> left | right)))
                 .components(mapPossibleOptional(components(), components -> components.stream()
-                        .map(BaseMessageComponent::getData)
+                        .map(BaseComponent::getData)
                         .collect(Collectors.toList())))
                 .attachments(mapPossibleOptional(attachments(), attachments -> attachments.stream()
                         .map(Attachment::getData)

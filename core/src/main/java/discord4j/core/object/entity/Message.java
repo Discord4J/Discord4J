@@ -24,11 +24,11 @@ import discord4j.core.object.Embed;
 import discord4j.core.object.MessageInteraction;
 import discord4j.core.object.MessageReference;
 import discord4j.core.object.MessageSnapshot;
-import discord4j.core.object.component.ActionComponent;
-import discord4j.core.object.component.BaseMessageComponent;
-import discord4j.core.object.component.LayoutComponent;
-import discord4j.core.object.component.MessageComponent;
-import discord4j.core.object.component.TopLevelMessageComponent;
+import discord4j.core.object.component.Component;
+import discord4j.core.object.component.kind.ActionComponent;
+import discord4j.core.object.component.kind.BaseComponent;
+import discord4j.core.object.component.kind.LayoutComponent;
+import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.entity.channel.GuildChannel;
 import discord4j.core.object.entity.channel.MessageChannel;
 import discord4j.core.object.entity.channel.ThreadChannel;
@@ -93,7 +93,7 @@ public final class Message implements Entity {
     public static final int MAX_COMPONENT_COUNT_COMPONENTS_V2 = 10;
 
     /**
-     * The maximum amount of {@link BaseMessageComponent components} that can be added to a message including nested
+     * The maximum amount of {@link BaseComponent components} that can be added to a message including nested
      * components. ({@value})
      */
     public static final int MAX_COMPONENT_COUNT_NESTED = 30;
@@ -657,7 +657,7 @@ public final class Message implements Entity {
     public List<TopLevelMessageComponent> getComponents() {
         List<TopLevelMessageComponent> components = data.components().toOptional()
                 .map(componentList -> componentList.stream()
-                        .map(MessageComponent::fromData)
+                        .map(Component::fromData)
                         // top level message components should only be TopLevelMessageComponent
                         .filter(component -> component instanceof TopLevelMessageComponent)
                         .map(component -> (TopLevelMessageComponent) component)
@@ -686,37 +686,38 @@ public final class Message implements Entity {
      * @param customId The custom id to search
      * @return An {@link Optional} containing the component if found
      */
-    public Optional<ActionComponent> getActionComponentById(String customId) {
+    public Optional<BaseComponent> getActionComponentById(String customId) {
         return getComponents()
                 .stream()
                 .filter(component -> component instanceof LayoutComponent)
                 .map(LayoutComponent.class::cast)
-                .flatMap(layoutComponent -> layoutComponent.getAllChildren().stream())
+                .flatMap(layoutComponent -> ((LayoutComponent<?>) layoutComponent).getAllChildren().stream())
                 .filter(component -> component instanceof ActionComponent)
                 .map(ActionComponent.class::cast)
-                .filter(actionComponent -> customId.equalsIgnoreCase(actionComponent.getCustomId()))
+                .filter(actionComponent -> customId.equalsIgnoreCase(((ActionComponent<?>)actionComponent).getCustomId().orElse("")))
+            .map(BaseComponent.class::cast)
                 .findFirst();
     }
 
     /**
-     * Get a {@link BaseMessageComponent} from its id
+     * Get a {@link BaseComponent} from its id
      *
      * @param componentId the component id to search
      * @return An {@link Optional} containing the component if found
      */
-    public Optional<BaseMessageComponent> getComponentById(int componentId) {
+    public Optional<BaseComponent> getComponentById(int componentId) {
         return getComponents()
                 .stream()
                 .flatMap(component -> {
-                    Stream<TopLevelMessageComponent> selfStream = Stream.of(component);
+                    Stream<BaseComponent> selfStream = Stream.of(component);
 
                     if (component instanceof LayoutComponent) {
-                        return Stream.concat(selfStream, ((LayoutComponent) component).getAllChildren().stream());
+                        return Stream.concat(selfStream, ((LayoutComponent<?>) component).getAllChildren().stream());
                     } else {
                         return selfStream;
                     }
                 })
-                .filter(component -> componentId == component.getId())
+                .filter(component -> componentId == component.getComponentId())
                 .findFirst();
     }
 
