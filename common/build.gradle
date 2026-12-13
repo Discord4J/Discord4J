@@ -6,7 +6,6 @@ dependencies {
     api libs.reactor.netty.http
     api libs.reactor.extra
     api libs.jackson.databind
-    api libs.jackson.datatype.jdk8
     api libs.caffeine
 
     api libs.discord4j.stores.api

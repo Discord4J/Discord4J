@@ -20,76 +20,45 @@ package discord4j.common;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.PropertyAccessor;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import discord4j.common.jackson.UnknownPropertyHandler;
 import discord4j.discordjson.possible.PossibleFilter;
 import discord4j.discordjson.possible.PossibleModule;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.util.function.Function;
 
 /**
- * Provides a centralized Jackson 2.10 {@link ObjectMapper} allowing customization and
+ * Provides a centralized Jackson 3 {@link ObjectMapper} allowing customization and
  * reuse across the application.
+ * <p>
+ * Jackson 3 mappers are immutable, so customizations are expressed as functions over a
+ * {@link JsonMapper.Builder} and applied while the mapper is built.
  */
 public class JacksonResources {
 
     /**
-     * A mapper of {@link ObjectMapper} with all the required options for Discord4J operations.
+     * A function over {@link JsonMapper.Builder} applying all the required options for Discord4J operations.
      */
-    public static final Function<ObjectMapper, ObjectMapper> INITIALIZER = mapper -> mapper
-            .registerModule(new PossibleModule())
-            .registerModule(new JavaTimeModule())
-            .configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false)
-            .registerModule(new Jdk8Module())
-            .setVisibility(PropertyAccessor.ALL, JsonAutoDetect.Visibility.NONE)
-            .setVisibility(PropertyAccessor.GETTER, JsonAutoDetect.Visibility.PUBLIC_ONLY)
-            .setVisibility(PropertyAccessor.CREATOR, JsonAutoDetect.Visibility.ANY)
-            .setDefaultPropertyInclusion(JsonInclude.Value.construct(JsonInclude.Include.CUSTOM,
+    public static final Function<JsonMapper.Builder, JsonMapper.Builder> INITIALIZER = builder -> builder
+            .addModule(new PossibleModule())
+            .changeDefaultVisibility(visibility -> visibility
+                    .withVisibility(PropertyAccessor.ALL, JsonAutoDetect.Visibility.NONE)
+                    .withVisibility(PropertyAccessor.GETTER, JsonAutoDetect.Visibility.PUBLIC_ONLY)
+                    .withVisibility(PropertyAccessor.CREATOR, JsonAutoDetect.Visibility.ANY)
+                    .withScalarConstructorVisibility(JsonAutoDetect.Visibility.ANY))
+            .changeDefaultPropertyInclusion(inclusion -> JsonInclude.Value.construct(JsonInclude.Include.CUSTOM,
                     JsonInclude.Include.ALWAYS, PossibleFilter.class, null));
 
     /**
-     * A mapper of {@link ObjectMapper} to handle unknown properties without throwing errors.
+     * A function over {@link JsonMapper.Builder} to handle unknown properties without throwing errors.
      */
-    public static final Function<ObjectMapper, ObjectMapper> HANDLE_UNKNOWN_PROPERTIES =
-            mapper -> mapper.addHandler(new UnknownPropertyHandler(true));
+    public static final Function<JsonMapper.Builder, JsonMapper.Builder> HANDLE_UNKNOWN_PROPERTIES =
+            builder -> builder.addHandler(new UnknownPropertyHandler(true));
 
     private final ObjectMapper objectMapper;
 
-    /**
-     * Create a default {@link ObjectMapper} that allows any field visibility,
-     * registers modules to handle Discord4J specific mappings and ignores unknown properties.
-     *
-     * @deprecated use {@link #create()}
-     */
-    @Deprecated
-    public JacksonResources() {
-        this(HANDLE_UNKNOWN_PROPERTIES);
-    }
-
-    /**
-     * Create a custom {@link ObjectMapper}, based on the defaults given by {@link #JacksonResources()}.
-     *
-     * @param mapper a Function to customize the ObjectMapper to be created
-     * @deprecated use one of the static factories and then call {@link #withMapperFunction(Function)}
-     */
-    @Deprecated
-    public JacksonResources(Function<ObjectMapper, ObjectMapper> mapper) {
-        this.objectMapper = INITIALIZER.andThen(mapper).apply(new ObjectMapper());
-    }
-
-    /**
-     * Create with a pre-configured {@link ObjectMapper}. Using this will replace the
-     * recommended default and can lead to unexpected behavior and errors.
-     *
-     * @param objectMapper a pre-configured ObjectMapper to use
-     * @deprecated use {@link #createFromObjectMapper(ObjectMapper)} instead, but consider all Discord4J-related
-     * transformations are applied on the given {@code ObjectMapper}
-     */
-    @Deprecated
-    public JacksonResources(ObjectMapper objectMapper) {
+    private JacksonResources(ObjectMapper objectMapper) {
         this.objectMapper = objectMapper;
     }
 
@@ -97,24 +66,27 @@ public class JacksonResources {
      * Create with a pre-configured {@link ObjectMapper} for all Discord4J related operations.
      */
     public static JacksonResources create() {
-        return new JacksonResources(HANDLE_UNKNOWN_PROPERTIES);
+        return new JacksonResources(INITIALIZER.andThen(HANDLE_UNKNOWN_PROPERTIES).apply(JsonMapper.builder()).build());
     }
 
     /**
-     * Create based on {@link ObjectMapper} applying on it all changes required for Discord4J related operations.
+     * Create based on the given {@link JsonMapper} applying on it all changes required for Discord4J related
+     * operations.
      */
-    public static JacksonResources createFromObjectMapper(ObjectMapper objectMapper) {
-        return new JacksonResources(INITIALIZER.andThen(HANDLE_UNKNOWN_PROPERTIES).apply(objectMapper));
+    public static JacksonResources createFromObjectMapper(JsonMapper objectMapper) {
+        return new JacksonResources(INITIALIZER.andThen(HANDLE_UNKNOWN_PROPERTIES).apply(objectMapper.rebuild()).build());
     }
 
     /**
-     * Return a new {@link JacksonResources} based on this current {@link ObjectMapper} but applying the given function.
+     * Return a new {@link JacksonResources} based on the current mapper but applying the given function to a
+     * builder derived from it.
      *
-     * @param transformer a mapper to enrich the current {@link ObjectMapper}
+     * @param transformer a function to customize the builder of the current mapper
      * @return a new instance with the {@code transformer} applied
      */
-    public JacksonResources withMapperFunction(Function<ObjectMapper, ObjectMapper> transformer) {
-        return new JacksonResources(transformer.apply(objectMapper));
+    public JacksonResources withMapperFunction(Function<JsonMapper.Builder, JsonMapper.Builder> transformer) {
+        JsonMapper.Builder builder = ((JsonMapper) objectMapper).rebuild();
+        return new JacksonResources(transformer.apply(builder).build());
     }
 
     /**

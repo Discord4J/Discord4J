@@ -16,12 +16,10 @@
  */
 package discord4j.common.jackson;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.deser.DeserializationProblemHandler;
-
-import java.io.IOException;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.deser.DeserializationProblemHandler;
 
 public class UnknownPropertyHandler extends DeserializationProblemHandler {
 
@@ -32,8 +30,8 @@ public class UnknownPropertyHandler extends DeserializationProblemHandler {
     }
 
     @Override
-    public boolean handleUnknownProperty(DeserializationContext ctx, JsonParser parser, JsonDeserializer<?> deser,
-                                         Object beanOrClass, String propertyName) throws IOException {
+    public boolean handleUnknownProperty(DeserializationContext ctx, JsonParser parser, ValueDeserializer<?> deser,
+                                         Object beanOrClass, String propertyName) {
         if (!ignoreUnknown) {
             return false;
         }

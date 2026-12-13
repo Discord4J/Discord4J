@@ -17,8 +17,8 @@
 
 package discord4j.oauth2;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import discord4j.discordjson.json.ClientCredentialsGrantRequest;
 import discord4j.rest.RestClient;
 import discord4j.rest.http.client.ClientException;
@@ -78,7 +78,7 @@ public class ExampleOAuth2ClientCredentials {
                 .doOnNext(it -> {
                     try {
                         log.info("{}", mapper.writeValueAsString(it));
-                    } catch (JsonProcessingException e) {
+                    } catch (JacksonException e) {
                         throw new RuntimeException(e);
                     }
                 })

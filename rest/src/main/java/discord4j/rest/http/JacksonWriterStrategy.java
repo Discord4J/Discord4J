@@ -16,10 +16,10 @@
  */
 package discord4j.rest.http;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.type.TypeFactory;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.type.TypeFactory;
 import io.netty.buffer.ByteBufAllocator;
 import org.jspecify.annotations.Nullable;
 import reactor.core.Exceptions;
@@ -52,8 +52,7 @@ public class JacksonWriterStrategy implements WriterStrategy<Object> {
         }
         Class<?> rawClass = getJavaType(type).getRawClass();
 
-        return (Object.class == rawClass)
-                || !String.class.isAssignableFrom(rawClass) && objectMapper.canSerialize(rawClass);
+        return !String.class.isAssignableFrom(rawClass);
     }
 
     @Override
@@ -74,7 +73,7 @@ public class JacksonWriterStrategy implements WriterStrategy<Object> {
     private String mapToString(Object value) {
         try {
             return objectMapper.writeValueAsString(value);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw Exceptions.propagate(e);
         }
     }

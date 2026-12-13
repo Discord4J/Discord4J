@@ -16,8 +16,8 @@
  */
 package discord4j.gateway.payload;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import discord4j.gateway.json.GatewayPayload;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
@@ -37,7 +37,7 @@ public class JacksonPayloadWriter implements PayloadWriter {
         return Mono.create(sink -> sink.onRequest(__ -> {
             try {
                 sink.success(Unpooled.wrappedBuffer(mapper.writeValueAsBytes(payload)));
-            } catch (JsonProcessingException e) {
+            } catch (JacksonException e) {
                 sink.error(Exceptions.propagate(e));
             }
         }));

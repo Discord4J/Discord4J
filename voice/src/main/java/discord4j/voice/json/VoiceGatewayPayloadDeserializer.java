@@ -16,17 +16,15 @@
  */
 package discord4j.voice.json;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.core.ObjectCodec;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
-import com.fasterxml.jackson.databind.node.ArrayNode;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.deser.std.StdDeserializer;
+import tools.jackson.databind.node.ArrayNode;
 import org.jspecify.annotations.Nullable;
 import reactor.util.Logger;
 import reactor.util.Loggers;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,13 +38,12 @@ public class VoiceGatewayPayloadDeserializer extends StdDeserializer<VoiceGatewa
 
     @Nullable
     @Override
-    public VoiceGatewayPayload<?> deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
-        ObjectCodec codec = p.getCodec();
-        JsonNode json = codec.readTree(p);
-        return deserialize(json, codec);
+    public VoiceGatewayPayload<?> deserialize(JsonParser p, DeserializationContext ctxt) {
+        JsonNode json = ctxt.readTree(p);
+        return deserialize(json);
     }
 
-    public static VoiceGatewayPayload<?> deserialize(JsonNode json, ObjectCodec codec) throws IOException {
+    public static VoiceGatewayPayload<?> deserialize(JsonNode json) {
         int op = json.get("op").asInt();
         JsonNode d = json.get("d");
         switch (op) {
@@ -56,32 +53,35 @@ public class VoiceGatewayPayloadDeserializer extends StdDeserializer<VoiceGatewa
                 List<String> modes = new ArrayList<>();
                 if (d.has("modes")) {
                     for (JsonNode mode : d.get("modes")) {
-                        modes.add(mode.asText());
+                        modes.add(mode.asString());
                     }
                 }
-                return new Ready(d.get("ssrc").asInt(), d.get("ip").asText(), d.get("port").asInt(), modes,
+                return new Ready(d.get("ssrc").asInt(), d.get("ip").asString(), d.get("port").asInt(), modes,
                         d.has("auth_session_id") && !d.get("auth_session_id").isNull()
-                                ? d.get("auth_session_id").asText()
+                                ? d.get("auth_session_id").asString()
                                 : null);
             case HeartbeatAck.OP:
                 return new HeartbeatAck(d.asLong());
             case SessionDescription.OP:
                 ArrayNode arrayNode = ((ArrayNode) d.get("secret_key"));
-                byte[] secret_key = codec.readValue(arrayNode.traverse(codec), byte[].class);
-                return new SessionDescription(d.get("mode").asText(), secret_key,
+                byte[] secret_key = new byte[arrayNode.size()];
+                for (int i = 0; i < secret_key.length; i++) {
+                    secret_key[i] = (byte) arrayNode.get(i).asInt();
+                }
+                return new SessionDescription(d.get("mode").asString(), secret_key,
                         d.has("dave_protocol_version") ? d.get("dave_protocol_version").asInt() : 0);
             case Speaking.OP:
-                return new Speaking(d.get("user_id").asText(), d.get("ssrc").asInt(), d.get("speaking").asBoolean());
+                return new Speaking(d.get("user_id").asString(), d.get("ssrc").asInt(), d.get("speaking").asBoolean());
             case ClientsConnect.OP:
                 List<String> userIds = new ArrayList<>();
                 if (d.has("user_ids")) {
                     for (JsonNode userId : d.get("user_ids")) {
-                        userIds.add(userId.asText());
+                        userIds.add(userId.asString());
                     }
                 }
                 return new ClientsConnect(userIds);
             case VoiceDisconnect.OP:
-                return new VoiceDisconnect(d.get("user_id").asText());
+                return new VoiceDisconnect(d.get("user_id").asString());
             case DaveProtocolPrepareTransition.OP:
                 return new DaveProtocolPrepareTransition(d.get("transition_id").asInt(),
                         d.get("protocol_version").asInt());
@@ -93,7 +93,7 @@ public class VoiceGatewayPayloadDeserializer extends StdDeserializer<VoiceGatewa
             case MlsInvalidCommitWelcome.OP:
                 return new MlsInvalidCommitWelcome(d.get("transition_id").asInt());
             case Resumed.OP:
-                return new Resumed(d.asText()); // actually "d": null
+                return new Resumed(d.asString()); // actually "d": null
             default:
                 LOG.debug("Received voice gateway payload with unhandled OP: {}", op);
                 return null;

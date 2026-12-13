@@ -19,7 +19,7 @@ allprojects {
         project_version = "$version".toString()
         project_description = 'Java interface for the Discord API'
         project_url = 'https://discord4j.com'
-        project_jdk = 8
+        project_jdk = 17
         jdk = JavaVersion.current().majorVersion
 
         jdk_javadoc = "https://docs.oracle.com/javase/$jdk/docs/api/".toString()
@@ -50,7 +50,6 @@ allprojects {
     dependencies {
         api platform(catalogLibs.reactor.bom)
         api platform(catalogLibs.jackson.bom)
-        api catalogLibs.jackson.datatype.jsr310
         api catalogLibs.discord4j.json
 
         compileOnly catalogLibs.jsr305

@@ -17,8 +17,8 @@
 
 package discord4j.voice;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import discord4j.common.LogUtil;
 import discord4j.common.ResettableInterval;
 import discord4j.common.close.CloseException;
@@ -500,7 +500,7 @@ public class DefaultVoiceGatewayClient {
             gatewaySequence = json.get("seq").asLong();
         }
 
-        return VoiceGatewayPayloadDeserializer.deserialize(json, mapper);
+        return VoiceGatewayPayloadDeserializer.deserialize(json);
     }
 
     private @Nullable VoiceGatewayEvent decodeBinaryFrame(ByteBuf buf) {
@@ -583,7 +583,7 @@ public class DefaultVoiceGatewayClient {
             return values;
         }
         for (JsonNode child : node) {
-            values.add(child.asText());
+            values.add(child.asString());
         }
         return values;
     }

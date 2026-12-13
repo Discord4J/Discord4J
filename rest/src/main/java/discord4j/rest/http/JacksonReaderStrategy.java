@@ -16,9 +16,9 @@
  */
 package discord4j.rest.http;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.ObjectMapper;
 import io.netty.buffer.ByteBuf;
 import io.netty.util.IllegalReferenceCountException;
 import org.jspecify.annotations.Nullable;
@@ -27,7 +27,6 @@ import reactor.core.publisher.Mono;
 import reactor.util.Logger;
 import reactor.util.Loggers;
 
-import java.io.IOException;
 import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
 
@@ -53,7 +52,7 @@ public class JacksonReaderStrategy<T> implements ReaderStrategy<T> {
         }
 
         // A Route<String> should be read by the FallbackReader
-        return !CharSequence.class.isAssignableFrom(type) && objectMapper.canDeserialize(getJavaType(type));
+        return !CharSequence.class.isAssignableFrom(type);
     }
 
     private JavaType getJavaType(Type type) {
@@ -69,11 +68,9 @@ public class JacksonReaderStrategy<T> implements ReaderStrategy<T> {
                     }
                     try {
                         return objectMapper.readValue(bytes, responseType);
-                    } catch (JsonProcessingException e) {
+                    } catch (JacksonException e) {
                         throw Exceptions.propagate(new RuntimeException(e.toString()
                                 .replaceAll("(\"token\": ?\")([A-Za-z0-9._-]*)(\")", "$1hunter2$3")));
-                    } catch (IOException e) {
-                        throw Exceptions.propagate(e);
                     }
                 });
     }

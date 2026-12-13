@@ -16,8 +16,9 @@
  */
 package discord4j.core.object.audit;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import discord4j.common.util.Snowflake;
 import discord4j.core.GatewayDiscordClient;
 import discord4j.core.object.ExtendedPermissionOverwrite;
@@ -25,7 +26,6 @@ import discord4j.discordjson.json.AuditLogPartialRoleData;
 import discord4j.discordjson.json.OverwriteData;
 import discord4j.rest.util.PermissionSet;
 
-import java.io.IOException;
 import java.time.Instant;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -43,17 +43,17 @@ import java.util.stream.Collectors;
  */
 interface AuditLogChangeParser<T> extends BiFunction<AuditLogEntry, JsonNode, T> {
 
-    AuditLogChangeParser<String> STRING_PARSER = (entry, node) -> node.asText();
+    AuditLogChangeParser<String> STRING_PARSER = (entry, node) -> node.asString();
 
     AuditLogChangeParser<Integer> INTEGER_PARSER = (entry, node) -> node.asInt();
 
     AuditLogChangeParser<Boolean> BOOLEAN_PARSER = (entry, node) -> node.asBoolean();
 
-    AuditLogChangeParser<Snowflake> SNOWFLAKE_PARSER = (entry, node) -> Snowflake.of(node.asText());
+    AuditLogChangeParser<Snowflake> SNOWFLAKE_PARSER = (entry, node) -> Snowflake.of(node.asString());
 
-    AuditLogChangeParser<PermissionSet> PERMISSION_SET_PARSER = (entry, node) -> PermissionSet.of(node.asText());
+    AuditLogChangeParser<PermissionSet> PERMISSION_SET_PARSER = (entry, node) -> PermissionSet.of(node.asString());
 
-    AuditLogChangeParser<Instant> INSTANT_PARSER = (entry, node) -> DateTimeFormatter.ISO_OFFSET_DATE_TIME.parse(node.asText(), Instant::from);
+    AuditLogChangeParser<Instant> INSTANT_PARSER = (entry, node) -> DateTimeFormatter.ISO_OFFSET_DATE_TIME.parse(node.asString(), Instant::from);
 
     AuditLogChangeParser<Set<AuditLogRole>> AUDIT_LOG_ROLES_PARSER = (entry, node) -> {
         try {
@@ -63,7 +63,7 @@ interface AuditLogChangeParser<T> extends BiFunction<AuditLogEntry, JsonNode, T>
             return roles.stream()
                     .map(AuditLogRole::new)
                     .collect(Collectors.toSet());
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             throw new RuntimeException("Could not parse audit log roles");
         }
     };
@@ -82,7 +82,7 @@ interface AuditLogChangeParser<T> extends BiFunction<AuditLogEntry, JsonNode, T>
             return overwrites.stream()
                     .map(overwriteData -> new ExtendedPermissionOverwrite(client, overwriteData, guildId, channelId))
                     .collect(Collectors.toSet());
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             throw new RuntimeException("Could not parse audit log overwrite data");
         }
     };

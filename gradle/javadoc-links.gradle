@@ -6,7 +6,7 @@
 //   url:          javadoc location, {version} is the full resolved version and {minor} is major.minor
 
 def externalJavadocs = [
-    [group: 'com.fasterxml.jackson.core', module: 'jackson-databind',   url: 'https://www.javadocs.dev/com.fasterxml.jackson.core/jackson-databind/{version}/'],
+    [group: 'tools.jackson.core', module: 'jackson-databind',   url: 'https://www.javadocs.dev/tools.jackson.core/jackson-databind/{version}/'],
     [group: 'org.reactivestreams',        module: 'reactive-streams',    url: 'https://www.reactive-streams.org/reactive-streams-{version}-javadoc/'],
     [group: 'io.projectreactor',          module: 'reactor-core',        url: 'https://www.javadocs.dev/io.projectreactor/reactor-core/{version}'],
     [group: 'io.projectreactor.netty',    module: 'reactor-netty-core',  url: 'https://www.javadocs.dev/io.projectreactor.netty/reactor-netty/{version}'],

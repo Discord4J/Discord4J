@@ -17,8 +17,8 @@
 
 package discord4j.core;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import discord4j.common.JacksonResources;
 import discord4j.common.store.Store;
 import discord4j.common.store.impl.LocalStoreLayout;
@@ -103,7 +103,7 @@ public class ExampleStore {
                                             .map(map -> {
                                                 try {
                                                     return mapper.writeValueAsString(map);
-                                                } catch (JsonProcessingException e) {
+                                                } catch (JacksonException e) {
                                                     throw Exceptions.propagate(e);
                                                 }
                                             });

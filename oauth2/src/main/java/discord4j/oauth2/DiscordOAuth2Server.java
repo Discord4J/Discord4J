@@ -17,7 +17,7 @@
 
 package discord4j.oauth2;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import discord4j.common.annotations.Experimental;
 import discord4j.discordjson.json.AuthorizationCodeGrantRequest;
 import discord4j.oauth2.service.OAuth2Service;

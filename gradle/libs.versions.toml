@@ -2,10 +2,10 @@
 
 # Dependencies
 reactor-bom = "2025.0.8"
-jackson-bom = "2.23.0"
+jackson-bom = "3.3.0"
 caffeine = "2.9.3"
 immutables = "2.12.3"
-discord4j-json = "1.7.25"
+discord4j-json = "1.7.26-SNAPSHOT"
 discord4j-stores = "3.2.3"
 discord4j-simple-fsm = "1.0.1"
 tink = "1.24.0"
@@ -23,10 +23,8 @@ release = "3.2.0"
 
 [libraries]
 reactor-bom = { module = "io.projectreactor:reactor-bom", version.ref = "reactor-bom" }
-jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version.ref = "jackson-bom" }
-jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind" }
-jackson-datatype-jsr310 = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" }
-jackson-datatype-jdk8 = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jdk8" }
+jackson-bom = { module = "tools.jackson:jackson-bom", version.ref = "jackson-bom" }
+jackson-databind = { module = "tools.jackson.core:jackson-databind" }
 reactor-netty-http = { module = "io.projectreactor.netty:reactor-netty-http" }
 reactor-extra = { module = "io.projectreactor.addons:reactor-extra" }
 reactor-test = { module = "io.projectreactor:reactor-test" }

@@ -16,8 +16,9 @@
  */
 package discord4j.gateway.payload;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import discord4j.gateway.json.GatewayPayload;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.ByteBufUtil;
@@ -27,7 +28,6 @@ import reactor.core.publisher.Mono;
 import reactor.util.Logger;
 import reactor.util.Loggers;
 
-import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
 public class JacksonPayloadReader implements PayloadReader {
@@ -58,7 +58,7 @@ public class JacksonPayloadReader implements PayloadReader {
                 sink.success(value);
             } catch (IllegalArgumentException e) {
                 sink.success();
-            } catch (IOException e) {
+            } catch (JacksonException e) {
                 if (lenient) {
                     // if eof input - just ignore
                     if (buf.readableBytes() > 0) {
