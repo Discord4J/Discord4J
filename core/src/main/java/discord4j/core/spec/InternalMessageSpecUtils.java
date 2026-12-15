@@ -16,7 +16,7 @@
  */
 package discord4j.core.spec;
 
-import discord4j.core.object.component.TopLevelMessageComponent;
+import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.entity.Message;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;

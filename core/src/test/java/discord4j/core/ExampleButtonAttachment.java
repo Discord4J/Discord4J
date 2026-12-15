@@ -20,8 +20,8 @@ package discord4j.core;
 import discord4j.common.util.Snowflake;
 import discord4j.core.event.domain.interaction.ButtonInteractionEvent;
 import discord4j.core.event.domain.interaction.ChatInputInteractionEvent;
-import discord4j.core.object.component.ActionRow;
-import discord4j.core.object.component.Button;
+import discord4j.core.object.component.impl.layout.ActionRow;
+import discord4j.core.object.component.impl.Button;
 import discord4j.core.object.entity.Attachment;
 import discord4j.core.object.entity.Message;
 import discord4j.core.spec.MessageCreateFields;
@@ -65,11 +65,11 @@ public class ExampleButtonAttachment {
                     String toggleFirstSpoiler = "toggle-first-spoiler";
                     String clear = "clear";
                     ActionRow row = ActionRow.of(
-                            Button.success(append, "Append attachment"),
-                            Button.success(replace, "Replace all attachments"),
-                            Button.success(replaceFirst, "Replace 1st attachment"),
-                            Button.success(toggleFirstSpoiler, "Toggle spoiler tag 1st attachment"),
-                            Button.danger(clear, "Clear attachments"));
+                            Button.success(append).withLabel("Append attachment"),
+                            Button.success(replace).withLabel("Replace all attachments"),
+                            Button.success(replaceFirst).withLabel("Replace 1st attachment"),
+                            Button.success(toggleFirstSpoiler).withLabel("Toggle spoiler tag 1st attachment"),
+                            Button.danger(clear).withLabel("Clear attachments"));
 
                     // a listener that captures our slash command interactions
                     // replies with content and a button
