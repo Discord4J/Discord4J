@@ -1112,6 +1112,18 @@ public final class Message implements Entity {
         return this.getData().activity().map(data -> new ActivityMessage(this.getClient(), data)).toOptional();
     }
 
+    /**
+     * Gets the actor of the message, if present.
+     * <br>
+     * This is the user that performed the action that generated this message, such as a user adding a bot.
+     *
+     * @return The actor of the message
+     * @see Type#GUILD_MEMBER_JOIN
+     */
+    public Optional<User> getActor() {
+        return this.getData().actor().map(data -> new User(this.getClient(), data)).toOptional();
+    }
+
     @Override
     public boolean equals(final @Nullable Object obj) {
         return EntityUtil.equals(this, obj);
