@@ -37,12 +37,12 @@ public class Entitlement implements Entity {
 
     @Override
     public GatewayDiscordClient getClient() {
-        return gateway;
+        return this.gateway;
     }
 
     @Override
     public Snowflake getId() {
-        return Snowflake.of(data.id());
+        return Snowflake.of(this.getData().id());
     }
 
     /**
@@ -51,7 +51,7 @@ public class Entitlement implements Entity {
      * @return The data of the entitlement.
      */
     public EntitlementData getData() {
-        return data;
+        return this.data;
     }
 
     /**
@@ -60,7 +60,7 @@ public class Entitlement implements Entity {
      * @return The SKU ID associated with this entitlement.
      */
     public Snowflake getSkuId() {
-        return Snowflake.of(data.skuId());
+        return Snowflake.of(this.getData().skuId());
     }
 
     /**
@@ -70,7 +70,7 @@ public class Entitlement implements Entity {
      * be emitted through the {@link Mono}.
      */
     public Mono<SKU> getSku() {
-        return gateway.getSKUs().filter(sku -> sku.getId().equals(getSkuId())).next();
+        return this.getClient().getSKUs().filter(sku -> sku.getId().equals(getSkuId())).next();
     }
 
     /**
@@ -79,7 +79,7 @@ public class Entitlement implements Entity {
      * @return The application ID associated with this entitlement.
      */
     public Snowflake getApplicationId() {
-        return Snowflake.of(data.applicationId());
+        return Snowflake.of(this.getData().applicationId());
     }
 
     /**
@@ -89,7 +89,7 @@ public class Entitlement implements Entity {
      * @return An {@link Optional} containing the user ID of the entitlement.
      */
     public Optional<Snowflake> getUserId() {
-        return data.userId().toOptional().map(Snowflake::of);
+        return this.getData().userId().toOptional().map(Snowflake::of);
     }
 
     /**
@@ -99,7 +99,7 @@ public class Entitlement implements Entity {
      * through the {@link Mono}. If the entitlement is not associated with a user, the {@link Mono} will complete empty.
      */
     public Mono<User> getUser() {
-        return getUserId().map(gateway::getUserById).orElse(Mono.empty());
+        return this.getUserId().map(this.getClient()::getUserById).orElse(Mono.empty());
     }
 
     /**
@@ -109,7 +109,7 @@ public class Entitlement implements Entity {
      * @return An {@link Optional} containing the guild ID of the entitlement.
      */
     public Optional<Snowflake> getGuildId() {
-        return data.guildId().toOptional().map(Snowflake::of);
+        return this.getData().guildId().toOptional().map(Snowflake::of);
     }
 
     /**
@@ -120,7 +120,7 @@ public class Entitlement implements Entity {
      * empty.
      */
     public Mono<Guild> getGuild() {
-        return getGuildId().map(gateway::getGuildById).orElse(Mono.empty());
+        return this.getGuildId().map(this.getClient()::getGuildById).orElse(Mono.empty());
     }
 
     /**
@@ -130,11 +130,11 @@ public class Entitlement implements Entity {
      * @return An {@link Optional} containing the owner ID of the entitlement.
      */
     public Optional<Snowflake> getOwnerId() {
-        Optional<Snowflake> userId = getUserId();
+        final Optional<Snowflake> userId = this.getUserId();
         if (userId.isPresent()) {
             return userId;
         }
-        return getGuildId();
+        return this.getGuildId();
     }
 
     /**
@@ -143,7 +143,7 @@ public class Entitlement implements Entity {
      * @return The type of entitlement.
      */
     public Type getType() {
-        return Type.of(data.type());
+        return Type.of(this.getData().type());
     }
 
     /**
@@ -157,7 +157,7 @@ public class Entitlement implements Entity {
      * @return Whether the entitlement has been deleted.
      */
     public boolean isDeleted() {
-        return data.deleted();
+        return this.getData().deleted();
     }
 
     /**
@@ -167,7 +167,7 @@ public class Entitlement implements Entity {
      * @return An {@link Optional} containing the start time of the entitlement.
      */
     public Optional<Instant> getStartsAt() {
-        return data.startsAt().toOptional().map(Instant::parse);
+        return Possible.flatOpt(this.getData().startsAt()).map(Instant::parse);
     }
 
     /**
@@ -177,7 +177,7 @@ public class Entitlement implements Entity {
      * @return An {@link Optional} containing the end time of the entitlement.
      */
     public Optional<Instant> getEndsAt() {
-        return Possible.flatOpt(data.endsAt()).map(Instant::parse);
+        return Possible.flatOpt(this.getData().endsAt()).map(Instant::parse);
     }
 
     /**
@@ -187,7 +187,7 @@ public class Entitlement implements Entity {
      * @return An {@link Optional} containing the subscription ID of the entitlement.
      */
     public Optional<Snowflake> getSubscriptionId() {
-        return data.subscriptionId().toOptional().map(Snowflake::of);
+        return this.getData().subscriptionId().toOptional().map(Snowflake::of);
     }
 
     /**
@@ -199,7 +199,7 @@ public class Entitlement implements Entity {
      * emitted through the {@link Mono}.
      */
     public Mono<Void> consume() {
-        return gateway.getRestClient().getMonetizationService().consumeEntitlement(getApplicationId().asLong(),
+        return this.getClient().getRestClient().getMonetizationService().consumeEntitlement(getApplicationId().asLong(),
             getId().asLong());
     }
 
@@ -209,7 +209,7 @@ public class Entitlement implements Entity {
      * @return Whether the entitlement has been consumed.
      */
     public boolean isConsumed() {
-        return data.consumed().toOptional().orElse(false);
+        return this.getData().consumed().toOptional().orElse(false);
     }
 
     public enum OwnerType {
@@ -243,7 +243,7 @@ public class Entitlement implements Entity {
          * @return The underlying value as represented by Discord.
          */
         public int getValue() {
-            return value;
+            return this.value;
         }
 
         /**
@@ -315,7 +315,7 @@ public class Entitlement implements Entity {
          * @return The underlying value as represented by Discord.
          */
         public int getValue() {
-            return value;
+            return this.value;
         }
 
         /**
