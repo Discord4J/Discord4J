@@ -18,7 +18,7 @@ libdave = "0.2.1"
 
 # Plugins
 nexus-publish = "2.0.0"
-git-properties = "3.0.3"
+git-properties = "4.0.2"
 release = "3.2.0"
 
 [libraries]

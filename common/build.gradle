@@ -19,7 +19,7 @@ dependencies {
 }
 
 gitProperties {
-    gitPropertiesDir = file("${project.getLayout().getBuildDirectory().get()}/resources/main/discord4j/common")
+    gitPropertiesName = 'discord4j/common/git.properties'
     customProperty 'git.commit.id.describe', { it.describe(tags: true) }
     customProperty 'application.name', project_name
     customProperty 'application.description', project_description
