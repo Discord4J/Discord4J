@@ -2,7 +2,7 @@
 
 # Dependencies
 reactor-bom = "2026.0.0"
-jackson-bom = "2.23.0"
+jackson-bom = "2.23.1"
 caffeine = "2.9.3"
 immutables = "2.12.3"
 discord4j-json = "1.7.26"
@@ -14,7 +14,7 @@ junit = "5.14.5"
 logback = "1.6.8"
 reflections = "0.10.2"
 lavaplayer = "1.4.3"
-libdave = "0.2.0"
+libdave = "0.2.1"
 
 # Plugins
 nexus-publish = "2.0.0"
