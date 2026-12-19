@@ -25,6 +25,7 @@ generated/
 .gradle
 !gradle-wrapper.jar
 local.properties
+settings.local.gradle
 
 # Misc
 logs/

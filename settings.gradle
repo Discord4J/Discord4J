@@ -19,3 +19,8 @@ include 'gateway'
 include 'common'
 include 'voice'
 include 'oauth2'
+
+def localSettings = file('settings.local.gradle')
+if (localSettings.exists()) {
+    apply from: localSettings
+}
