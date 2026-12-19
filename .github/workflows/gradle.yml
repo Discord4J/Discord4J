@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - 'gradle/libs.versions.toml'
       - '**.gradle'
       - '**.properties'
       - '**/src/**'
@@ -17,6 +18,7 @@ on:
       - '*.*'
   pull_request:
     paths:
+      - 'gradle/libs.versions.toml'
       - '**.gradle'
       - '**.properties'
       - '**/src/**'
