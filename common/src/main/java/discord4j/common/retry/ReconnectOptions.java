@@ -19,9 +19,8 @@ package discord4j.common.retry;
 
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
-import reactor.retry.Backoff;
-import reactor.retry.BackoffDelay;
-import reactor.retry.Jitter;
+import reactor.util.retry.Retry;
+import reactor.util.retry.RetryBackoffSpec;
 
 import java.time.Duration;
 import java.util.Objects;
@@ -38,41 +37,35 @@ public class ReconnectOptions {
     private final Duration firstBackoff;
     private final Duration maxBackoffInterval;
     private final long maxRetries;
-    private final Backoff backoff;
-    private final Jitter jitter;
     private final Scheduler backoffScheduler;
     private final double jitterFactor;
 
-    protected ReconnectOptions(Builder builder) {
+    protected ReconnectOptions(final Builder builder) {
         this.firstBackoff = Objects.requireNonNull(builder.firstBackoff, "firstBackoff");
         this.maxBackoffInterval = Objects.requireNonNull(builder.maxBackoffInterval, "maxBackoffInterval");
         this.maxRetries = builder.maxRetries;
-        this.backoff = Objects.requireNonNull(builder.backoff, "backoff");
-        this.jitter = Objects.requireNonNull(builder.jitter, "jitter");
-        if (builder.backoffScheduler == null) {
-            this.backoffScheduler = DEFAULT_BACKOFF_SCHEDULER.get();
-        } else {
-            this.backoffScheduler = builder.backoffScheduler;
-        }
+        this.backoffScheduler = builder.backoffScheduler == null
+                ? DEFAULT_BACKOFF_SCHEDULER.get()
+                : builder.backoffScheduler;
         this.jitterFactor = builder.jitterFactor;
     }
 
-    /**
-     * Create a default {@link ReconnectOptions}.
-     *
-     * @return a new reconnect options configured with all defaults
-     */
     public static ReconnectOptions create() {
         return new Builder().build();
     }
 
-    /**
-     * Create a new builder for {@link ReconnectOptions}.
-     *
-     * @return a new builder
-     */
     public static ReconnectOptions.Builder builder() {
         return new Builder();
+    }
+
+    /**
+     * Converts this configuration directly into a reactor-core {@link RetryBackoffSpec}.
+     */
+    public RetryBackoffSpec toRetrySpec() {
+        return Retry.backoff(this.getMaxRetries(), this.getFirstBackoff())
+                .maxBackoff(this.getMaxBackoffInterval())
+                .jitter(this.getJitterFactor())
+                .scheduler(this.getBackoffScheduler());
     }
 
     public static class Builder {
@@ -80,18 +73,6 @@ public class ReconnectOptions {
         private Duration firstBackoff = Duration.ofSeconds(2);
         private Duration maxBackoffInterval = Duration.ofSeconds(30);
         private long maxRetries = Long.MAX_VALUE;
-        private Backoff backoff = context -> {
-            ReconnectContext appContext = (ReconnectContext) context.applicationContext();
-            Duration nextBackoff;
-            try {
-                long factor = (long) Math.pow(2, (appContext.getAttempts() - 1));
-                nextBackoff = appContext.getFirstBackoff().multipliedBy(factor);
-            } catch (ArithmeticException e) {
-                nextBackoff = appContext.getMaxBackoffInterval();
-            }
-            return new BackoffDelay(appContext.getFirstBackoff(), appContext.getMaxBackoffInterval(), nextBackoff);
-        };
-        private Jitter jitter = Jitter.random();
         private Scheduler backoffScheduler = null;
         private double jitterFactor = 0.5d;
 
@@ -104,7 +85,7 @@ public class ReconnectOptions {
          * @param firstBackoff the minimum duration to be applied as backoff
          * @return this builder
          */
-        public Builder setFirstBackoff(Duration firstBackoff) {
+        public Builder setFirstBackoff(final Duration firstBackoff) {
             if (firstBackoff.minus(Duration.ofSeconds(2)).isNegative()) {
                 throw new IllegalArgumentException("firstBackoff duration must be at least 2 seconds");
             }
@@ -118,8 +99,8 @@ public class ReconnectOptions {
          * @param maxBackoffInterval the maximum duration to be applied as backoff
          * @return this builder
          */
-        public Builder setMaxBackoffInterval(Duration maxBackoffInterval) {
-            if (maxBackoffInterval.minus(firstBackoff).isNegative()) {
+        public Builder setMaxBackoffInterval(final Duration maxBackoffInterval) {
+            if (maxBackoffInterval.minus(this.firstBackoff).isNegative()) {
                 throw new IllegalArgumentException("maxBackoffInterval must be at least the same as firstBackoff");
             }
             this.maxBackoffInterval = maxBackoffInterval;
@@ -133,40 +114,11 @@ public class ReconnectOptions {
          * @param maxRetries the maximum number of retries
          * @return this builder
          */
-        public Builder setMaxRetries(long maxRetries) {
+        public Builder setMaxRetries(final long maxRetries) {
             if (maxRetries < 0) {
                 throw new IllegalArgumentException("maxRetries must be a positive integer");
             }
             this.maxRetries = maxRetries;
-            return this;
-        }
-
-        /**
-         * Set the backoff function given by reactor-extra {@link Backoff} type. Defaults to an exponential backoff
-         * strategy that uses a context object for obtaining the actual iteration.
-         *
-         * @param backoff a backoff function to apply on retries
-         * @return this builder
-         * @deprecated only select implementations will use this value. Moving forward, consider assuming an
-         * exponential backoff function bounded by {@link #getFirstBackoff()} and {@link #getMaxBackoffInterval()}
-         */
-        @Deprecated
-        public Builder setBackoff(Backoff backoff) {
-            this.backoff = backoff;
-            return this;
-        }
-
-        /**
-         * Set the jitter function given by reactor-extra {@link Jitter} type. Defaults to 50% randomness.
-         *
-         * @param jitter a jitter function to apply on retries
-         * @return this builder
-         * @deprecated only select implementations will use this value. Moving forward, consider using
-         * {@link #setJitterFactor(double)}}
-         */
-        @Deprecated
-        public Builder setJitter(Jitter jitter) {
-            this.jitter = jitter;
             return this;
         }
 
@@ -177,7 +129,7 @@ public class ReconnectOptions {
          * @param backoffScheduler a reactor scheduler used for backoff delays
          * @return this builder
          */
-        public Builder setBackoffScheduler(Scheduler backoffScheduler) {
+        public Builder setBackoffScheduler(final Scheduler backoffScheduler) {
             this.backoffScheduler = backoffScheduler;
             return this;
         }
@@ -189,7 +141,7 @@ public class ReconnectOptions {
          * @param jitterFactor the new jitter factor as a {@code double} between {@code 0d} and {@code 1d}
          * @return this builder
          */
-        public Builder setJitterFactor(double jitterFactor) {
+        public Builder setJitterFactor(final double jitterFactor) {
             if (jitterFactor < 0d || jitterFactor > 1d) {
                 throw new IllegalArgumentException("Invalid jitter factor value");
             }
@@ -208,7 +160,7 @@ public class ReconnectOptions {
      * @return minimum backoff duration
      */
     public Duration getFirstBackoff() {
-        return firstBackoff;
+        return this.firstBackoff;
     }
 
     /**
@@ -217,58 +169,33 @@ public class ReconnectOptions {
      * @return maximum backoff duration
      */
     public Duration getMaxBackoffInterval() {
-        return maxBackoffInterval;
+        return this.maxBackoffInterval;
     }
 
     /**
-     * Returns the number of retries.
+     * Return the maximum number of retries.
      *
-     * @return number of retries
+     * @return maximum number of retries
      */
     public long getMaxRetries() {
-        return maxRetries;
+        return this.maxRetries;
     }
 
     /**
-     * Retrieve the backoff function used for retrying. It uses a RetryContext object to calculate the correct backoff
-     * delay.
+     * Return the scheduler used for backoff delays.
      *
-     * @return a Backoff function
-     * @deprecated only select implementations will use this value. Moving forward, consider assuming an exponential
-     * backoff function bounded by {@link #getFirstBackoff()} and {@link #getMaxBackoffInterval()}
-     */
-    @Deprecated
-    public Backoff getBackoff() {
-        return backoff;
-    }
-
-    /**
-     * Retrieve the jitter to be applied on each backoff delay.
-     *
-     * @return a Jitter function
-     * @deprecated only select implementations will use this value. Moving forward, consider also using
-     * {@link #getJitterFactor()}
-     */
-    @Deprecated
-    public Jitter getJitter() {
-        return jitter;
-    }
-
-    /**
-     * Returns a scheduler provided every reconnect attempt, as backoff delay.
-     *
-     * @return scheduler used when reconnecting
+     * @return backoff scheduler
      */
     public Scheduler getBackoffScheduler() {
-        return backoffScheduler;
+        return this.backoffScheduler;
     }
 
     /**
-     * Retrieve the jitter factor to be applied on each backoff delay.
+     * Return the jitter factor for exponential backoff.
      *
-     * @return a jitter factor value between {@code 0d} and {@code 1d}
+     * @return jitter factor
      */
     public double getJitterFactor() {
-        return jitterFactor;
+        return this.jitterFactor;
     }
 }
