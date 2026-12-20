@@ -83,9 +83,6 @@ public abstract class EventNames {
     public static final String AUTO_MODERATION_ACTION_EXECUTION = "AUTO_MODERATION_ACTION_EXECUTION";
     public static final String MESSAGE_POLL_VOTE_ADD = "MESSAGE_POLL_VOTE_ADD";
     public static final String MESSAGE_POLL_VOTE_REMOVE = "MESSAGE_POLL_VOTE_REMOVE";
-    public static final String ENTITLEMENT_CREATE = "ENTITLEMENT_CREATE";
-    public static final String ENTITLEMENT_UPDATE = "ENTITLEMENT_UPDATE";
-    public static final String ENTITLEMENT_DELETE = "ENTITLEMENT_DELETE";
 
     // Ignored
     public static final String PRESENCES_REPLACE = "PRESENCES_REPLACE";
