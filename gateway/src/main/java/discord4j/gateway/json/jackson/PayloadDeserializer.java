@@ -108,6 +108,9 @@ public class PayloadDeserializer extends StdDeserializer<GatewayPayload<?>> {
         dispatchTypes.put(EventNames.INTEGRATION_DELETE, IntegrationDelete.class);
         dispatchTypes.put(EventNames.MESSAGE_POLL_VOTE_ADD, PollVoteAdd.class);
         dispatchTypes.put(EventNames.MESSAGE_POLL_VOTE_REMOVE, PollVoteRemove.class);
+        dispatchTypes.put(EventNames.ENTITLEMENT_CREATE, EntitlementCreate.class);
+        dispatchTypes.put(EventNames.ENTITLEMENT_UPDATE, EntitlementUpdate.class);
+        dispatchTypes.put(EventNames.ENTITLEMENT_DELETE, EntitlementDelete.class);
 
         // Ignored
         dispatchTypes.put(EventNames.PRESENCES_REPLACE, null);
@@ -122,28 +125,28 @@ public class PayloadDeserializer extends StdDeserializer<GatewayPayload<?>> {
 
     @SuppressWarnings({"unchecked","rawtypes"})
     @Override
-    public GatewayPayload<?> deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
-        JsonNode payload = p.getCodec().readTree(p);
+    public GatewayPayload<?> deserialize(final JsonParser p, final DeserializationContext ctxt) throws IOException {
+        final JsonNode payload = p.getCodec().readTree(p);
 
-        int op = payload.get(OP_FIELD).asInt();
-        String t = payload.get(T_FIELD).asText();
-        Integer s = payload.get(S_FIELD).isNull() ? null : payload.get(S_FIELD).intValue();
+        final int op = payload.get(OP_FIELD).asInt();
+        final String t = payload.get(T_FIELD).asText();
+        final Integer s = payload.get(S_FIELD).isNull() ? null : payload.get(S_FIELD).intValue();
 
-        Class<? extends PayloadData> payloadType = getPayloadType(op, t);
+        final Class<? extends PayloadData> payloadType = getPayloadType(op, t);
         if (payloadType == GuildCreate.class) {
-            JsonNode d = payload.get(D_FIELD);
-            JsonNode unavailable = d.get("unavailable");
+            final JsonNode d = payload.get(D_FIELD);
+            final JsonNode unavailable = d.get("unavailable");
             if (unavailable != null && unavailable.asBoolean()) {
-                PayloadData data = p.getCodec().treeToValue(d, UnavailableGuildCreate.class);
+                final PayloadData data = p.getCodec().treeToValue(d, UnavailableGuildCreate.class);
                 return new GatewayPayload(Objects.requireNonNull(Opcode.forRaw(op)), data, s, t);
             }
         }
-        PayloadData data = payloadType == null ? null : p.getCodec().treeToValue(payload.get(D_FIELD), payloadType);
+        final PayloadData data = payloadType == null ? null : p.getCodec().treeToValue(payload.get(D_FIELD), payloadType);
 
         return new GatewayPayload(Objects.requireNonNull(Opcode.forRaw(op)), data, s, t);
     }
 
-    private static @Nullable Class<? extends PayloadData> getPayloadType(int op, String t) {
+    private static @Nullable Class<? extends PayloadData> getPayloadType(final int op, final String t) {
         if (op == Opcode.DISPATCH.getRawOp()) {
             if (!dispatchTypes.containsKey(t)) {
                 throw new IllegalArgumentException("Attempt to deserialize payload with unknown event type: " + t);
@@ -151,7 +154,7 @@ public class PayloadDeserializer extends StdDeserializer<GatewayPayload<?>> {
             return dispatchTypes.get(t);
         }
 
-        Opcode<?> opcode = Opcode.forRaw(op);
+        final Opcode<?> opcode = Opcode.forRaw(op);
         if (opcode == null) {
             throw new IllegalArgumentException("Attempt to deserialize payload with unknown op: " + op);
         }
