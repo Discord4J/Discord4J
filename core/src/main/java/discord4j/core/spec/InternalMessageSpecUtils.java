@@ -40,7 +40,7 @@ final class InternalMessageSpecUtils {
         if (suppressEmbeds.toOptional().orElse(false)) {
             newFlags.add(Message.Flag.SUPPRESS_EMBEDS);
         }
-        if (!components.isAbsent() && components.get().stream().anyMatch(component -> component.getType().isRequiredFlag())) {
+        if (!components.isAbsent()) {
             newFlags.add(Message.Flag.IS_COMPONENTS_V2);
         }
         if (!newFlags.isEmpty()) {

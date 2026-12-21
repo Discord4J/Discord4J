@@ -27,13 +27,13 @@ public enum ComponentType {
     SELECT_MENU_ROLE(6),
     SELECT_MENU_MENTIONABLE(7),
     SELECT_MENU_CHANNEL(8),
-    SECTION(9, true),
-    TEXT_DISPLAY(10, true),
-    THUMBNAIL(11, true),
-    MEDIA_GALLERY(12, true),
-    FILE(13, true),
-    SEPARATOR(14, true),
-    CONTAINER(17, true),
+    SECTION(9),
+    TEXT_DISPLAY(10),
+    THUMBNAIL(11),
+    MEDIA_GALLERY(12),
+    FILE(13),
+    SEPARATOR(14),
+    CONTAINER(17),
     LABEL(18),
     FILE_UPLOAD(19),
     RADIO_GROUP(21),
@@ -42,24 +42,9 @@ public enum ComponentType {
     ;
 
     private final int value;
-    private final boolean requireFlag;
 
     ComponentType(int value) {
-        this(value, false);
-    }
-
-    ComponentType(int value, boolean requireFlag) {
         this.value = value;
-        this.requireFlag = requireFlag;
-    }
-
-    /**
-     * Gets if this Type require the use of {@link discord4j.core.object.entity.Message.Flag#IS_COMPONENTS_V2}.
-     *
-     * @return {@code true} if need the use of the flag, {@code false} otherwise
-     */
-    public boolean isRequiredFlag() {
-        return this.requireFlag;
     }
 
     public int getValue() {
