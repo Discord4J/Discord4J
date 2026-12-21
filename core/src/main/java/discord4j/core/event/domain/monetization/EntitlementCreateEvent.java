@@ -21,7 +21,7 @@ public class EntitlementCreateEvent extends Event {
 
     private final Entitlement entitlement;
 
-    public EntitlementCreateEvent(GatewayDiscordClient gateway, ShardInfo shardInfo, Entitlement entitlement) {
+    public EntitlementCreateEvent(final GatewayDiscordClient gateway, final ShardInfo shardInfo, final Entitlement entitlement) {
         super(gateway, shardInfo);
 
         this.entitlement = entitlement;
@@ -33,7 +33,7 @@ public class EntitlementCreateEvent extends Event {
      * @return The entitlement that was created.
      */
     public Entitlement getEntitlement() {
-        return entitlement;
+        return this.entitlement;
     }
 
     /**
@@ -44,7 +44,7 @@ public class EntitlementCreateEvent extends Event {
      * or empty if the entitlement does not correspond to a user subscription.
      */
     public Mono<User> getUser() {
-        return entitlement.getUserId().map(getClient()::getUserById).orElse(Mono.empty());
+        return this.getEntitlement().getUserId().map(getClient()::getUserById).orElse(Mono.empty());
     }
 
     /**
@@ -55,7 +55,7 @@ public class EntitlementCreateEvent extends Event {
      * or empty if the entitlement does not correspond to a guild subscription.
      */
     public Mono<Guild> getGuild() {
-        return entitlement.getGuildId().map(getClient()::getGuildById).orElse(Mono.empty());
+        return this.getEntitlement().getGuildId().map(getClient()::getGuildById).orElse(Mono.empty());
     }
 
 }
