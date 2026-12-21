@@ -132,6 +132,9 @@ public class DispatchHandlers implements DispatchEventMapper {
         addHandler(AutoModActionExecution.class, DispatchHandlers::autoModActionExecute);
         addHandler(PollVoteAdd.class, PollDispatchHandlers::pollVoteAddHandler);
         addHandler(PollVoteRemove.class, PollDispatchHandlers::pollVoteRemoveHandler);
+        addHandler(SubscriptionCreate.class, SubscriptionDispatchHandlers::subscriptionCreate);
+        addHandler(SubscriptionUpdate.class, SubscriptionDispatchHandlers::subscriptionUpdate);
+        addHandler(SubscriptionDelete.class, SubscriptionDispatchHandlers::subscriptionDelete);
         addHandler(EntitlementCreate.class, MonetizationDispatchHandlers::entitlementCreate);
         addHandler(EntitlementUpdate.class, MonetizationDispatchHandlers::entitlementUpdate);
         addHandler(EntitlementDelete.class, MonetizationDispatchHandlers::entitlementDelete);

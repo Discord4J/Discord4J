@@ -108,6 +108,9 @@ public class PayloadDeserializer extends StdDeserializer<GatewayPayload<?>> {
         dispatchTypes.put(EventNames.INTEGRATION_DELETE, IntegrationDelete.class);
         dispatchTypes.put(EventNames.MESSAGE_POLL_VOTE_ADD, PollVoteAdd.class);
         dispatchTypes.put(EventNames.MESSAGE_POLL_VOTE_REMOVE, PollVoteRemove.class);
+        dispatchTypes.put(EventNames.SUBSCRIPTION_CREATE, SubscriptionCreate.class);
+        dispatchTypes.put(EventNames.SUBSCRIPTION_UPDATE, SubscriptionUpdate.class);
+        dispatchTypes.put(EventNames.SUBSCRIPTION_DELETE, SubscriptionDelete.class);
         dispatchTypes.put(EventNames.ENTITLEMENT_CREATE, EntitlementCreate.class);
         dispatchTypes.put(EventNames.ENTITLEMENT_UPDATE, EntitlementUpdate.class);
         dispatchTypes.put(EventNames.ENTITLEMENT_DELETE, EntitlementDelete.class);

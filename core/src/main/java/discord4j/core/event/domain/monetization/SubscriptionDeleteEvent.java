@@ -20,7 +20,7 @@ public class SubscriptionDeleteEvent extends Event {
 
     private final Subscription subscription;
 
-    public SubscriptionDeleteEvent(GatewayDiscordClient gateway, ShardInfo shardInfo, Subscription subscription) {
+    public SubscriptionDeleteEvent(final GatewayDiscordClient gateway, final ShardInfo shardInfo, final Subscription subscription) {
         super(gateway, shardInfo);
 
         this.subscription = subscription;
@@ -32,7 +32,7 @@ public class SubscriptionDeleteEvent extends Event {
      * @return The subscription that was deleted.
      */
     public Subscription getSubscription() {
-        return subscription;
+        return this.subscription;
     }
 
     /**
@@ -41,7 +41,7 @@ public class SubscriptionDeleteEvent extends Event {
      * @return A {@link Mono} where, upon successful completion, emits the user associated with this subscription.
      */
     public Mono<User> getUser() {
-        return subscription.getUser();
+        return this.getSubscription().getUser();
     }
 
 }
