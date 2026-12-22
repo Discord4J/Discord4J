@@ -34,9 +34,9 @@ import discord4j.core.event.domain.interaction.ButtonInteractionEvent;
 import discord4j.core.event.domain.interaction.ChatInputInteractionEvent;
 import discord4j.core.object.VoiceState;
 import discord4j.core.object.command.ApplicationCommandPermission;
-import discord4j.core.object.component.ActionRow;
-import discord4j.core.object.component.Button;
-import discord4j.core.object.component.TopLevelMessageComponent;
+import discord4j.core.object.component.impl.layout.ActionRow;
+import discord4j.core.object.component.impl.Button;
+import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.entity.Member;
 import discord4j.rest.interaction.GuildCommandRegistrar;
 import discord4j.discordjson.json.ApplicationCommandRequest;
@@ -184,7 +184,7 @@ public class ExampleSoundboardAudioPlayer {
             String source = System.getenv("source" + i);
             if (source != null) {
                 String label = System.getenv("label" + i);
-                buttons.add(Button.primary("source" + i, label != null ? label : String.valueOf(i)));
+                buttons.add(Button.primary("source" + i).withLabel(label != null ? label : String.valueOf(i)));
                 log.info("Source #{}: {}", i, source);
             }
         }
