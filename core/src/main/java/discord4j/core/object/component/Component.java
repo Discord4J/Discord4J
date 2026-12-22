@@ -28,6 +28,7 @@ import discord4j.core.object.component.impl.TextDisplay;
 import discord4j.core.object.component.impl.TextInput;
 import discord4j.core.object.component.impl.Thumbnail;
 import discord4j.core.object.component.impl.layout.ActionRow;
+import discord4j.core.object.component.impl.layout.Collapsible;
 import discord4j.core.object.component.impl.layout.Container;
 import discord4j.core.object.component.impl.layout.Section;
 import discord4j.core.object.component.impl.layout.Separator;
@@ -43,6 +44,7 @@ import discord4j.discordjson.json.component.ButtonComponentData;
 import discord4j.discordjson.json.component.ChannelSelectComponentData;
 import discord4j.discordjson.json.component.CheckboxComponentData;
 import discord4j.discordjson.json.component.CheckboxGroupComponentData;
+import discord4j.discordjson.json.component.CollapsibleComponentData;
 import discord4j.discordjson.json.component.ContainerComponentData;
 import discord4j.discordjson.json.component.FileComponentData;
 import discord4j.discordjson.json.component.FileUploadComponentData;
@@ -126,6 +128,14 @@ public class Component<D extends ComponentData> implements BaseComponent {
                 return new Component<>(data);
             }
         }
+            case COLLAPSIBLE:
+                return Collapsible.of((CollapsibleComponentData) data);
+            case UNKNOWN:
+                break;
+        } // intentionally no default branch to get the warning when adding new entries to the enum
+
+        Component.LOGGER.warn("Unhandled component type: " + data.type());
+        return new Component<>(data);
     }
 
     private final D data;

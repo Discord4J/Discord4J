@@ -18,6 +18,7 @@ package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.kind.TopLevelMessageComponent;
+import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.impl.item.UnfurledMediaItem;
 import discord4j.discordjson.json.component.FileComponentData;
@@ -30,7 +31,7 @@ import discord4j.discordjson.possible.Possible;
  * @see <a href="https://discord.com/developers/docs/components/reference#file">File</a>
  */
 public class File extends Component<FileComponentData> implements TopLevelMessageComponent,
-        ICanBeUsedInContainerComponent {
+        ICanBeUsedInContainerComponent, ICanBeUsedInCollapsibleComponent {
 
     /**
      * Creates an {@code File} with the given {@code UnfurledMediaItem}.

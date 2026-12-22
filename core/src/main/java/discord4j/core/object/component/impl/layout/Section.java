@@ -24,6 +24,7 @@ import discord4j.core.object.component.usage.ICanBeUsedAsAccessoryComponent;
 import discord4j.core.object.component.kind.LayoutComponent;
 import discord4j.core.object.component.impl.TextDisplay;
 import discord4j.core.object.component.impl.Thumbnail;
+import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInSectionComponent;
 import discord4j.discordjson.json.component.SectionComponentData;
@@ -46,8 +47,8 @@ import java.util.stream.Stream;
  * @apiNote This component require {@link discord4j.core.object.entity.Message.Flag#IS_COMPONENTS_V2}
  * @see <a href="https://discord.com/developers/docs/components/reference#section">Section</a>
  */
-public class Section extends LayoutComponent<SectionComponentData> implements TopLevelMessageComponent,
-        ICanBeUsedInContainerComponent {
+public class Section extends LayoutComponent<SectionComponentData>
+        implements TopLevelMessageComponent, ICanBeUsedInContainerComponent, ICanBeUsedInCollapsibleComponent {
 
     /**
      * Creates a {@link Section} with the given components.

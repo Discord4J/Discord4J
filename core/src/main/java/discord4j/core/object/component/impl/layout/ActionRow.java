@@ -19,6 +19,7 @@ package discord4j.core.object.component.impl.layout;
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.kind.TopLevelModalComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInActionRowComponent;
+import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.impl.Label;
 import discord4j.core.object.component.impl.TextInput;
@@ -43,7 +44,7 @@ import java.util.stream.Collectors;
  */
 public class ActionRow
         extends LayoutComponent<ActionRowComponentData>
-        implements TopLevelMessageComponent, TopLevelModalComponent, ICanBeUsedInContainerComponent {
+        implements TopLevelMessageComponent, TopLevelModalComponent, ICanBeUsedInContainerComponent, ICanBeUsedInCollapsibleComponent {
 
     /**
      * Creates an {@code ActionRow} with the given components.

@@ -18,6 +18,7 @@ package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.kind.TopLevelMessageComponent;
+import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInSectionComponent;
 import discord4j.core.object.component.kind.TopLevelModalComponent;
@@ -42,7 +43,7 @@ import discord4j.discordjson.possible.Possible;
  * @see <a href="https://discord.com/developers/docs/components/reference#text-display">Text Display</a>
  */
 public class TextDisplay extends Component<TextDisplayComponentData> implements TopLevelMessageComponent,
-        TopLevelModalComponent, ICanBeUsedInContainerComponent, ICanBeUsedInSectionComponent {
+        TopLevelModalComponent, ICanBeUsedInContainerComponent, ICanBeUsedInSectionComponent, ICanBeUsedInCollapsibleComponent {
 
     /**
      * The maximum amount of characters that can be in the sum of these components.

@@ -17,6 +17,7 @@
 package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.impl.item.MediaGalleryItem;
 import discord4j.core.object.component.kind.TopLevelMessageComponent;
@@ -34,7 +35,7 @@ import java.util.stream.Collectors;
  * @see <a href="https://discord.com/developers/docs/components/reference#media-gallery">Media Gallery</a>
  */
 public class MediaGallery extends Component<MediaGalleryComponentData> implements TopLevelMessageComponent,
-        ICanBeUsedInContainerComponent {
+        ICanBeUsedInContainerComponent, ICanBeUsedInCollapsibleComponent {
 
     /**
      * Creates an {@link MediaGallery} with the given {@link MediaGalleryItem}.

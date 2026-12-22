@@ -39,6 +39,7 @@ public enum ComponentType {
     RADIO_GROUP(21),
     CHECKBOX_GROUP(22),
     CHECKBOX(23),
+    COLLAPSIBLE(24),
     ;
 
     private final int value;
@@ -93,6 +94,8 @@ public enum ComponentType {
                 return ComponentType.CHECKBOX_GROUP;
             case 23:
                 return ComponentType.CHECKBOX;
+            case 24:
+                return ComponentType.COLLAPSIBLE;
             default:
                 return ComponentType.UNKNOWN;
         }

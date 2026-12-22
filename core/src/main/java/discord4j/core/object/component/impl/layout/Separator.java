@@ -19,6 +19,7 @@ package discord4j.core.object.component.impl.layout;
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.impl.data.SpacingSize;
 import discord4j.core.object.component.kind.TopLevelMessageComponent;
+import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.discordjson.json.component.SeparatorComponentData;
 import discord4j.discordjson.possible.Possible;
@@ -30,7 +31,7 @@ import discord4j.discordjson.possible.Possible;
  * @see <a href="https://discord.com/developers/docs/components/reference#separator">Separator</a>
  */
 public class Separator extends Component<SeparatorComponentData> implements TopLevelMessageComponent,
-        ICanBeUsedInContainerComponent {
+        ICanBeUsedInContainerComponent, ICanBeUsedInCollapsibleComponent {
 
     /**
      * Creates a {@link Separator}.
