@@ -40,6 +40,8 @@ public enum ComponentType {
     CHECKBOX_GROUP(22),
     CHECKBOX(23),
     COLLAPSIBLE(24),
+    OVERFLOW_MENU(25),
+    MENU_ACTION_ITEM(26),
     ;
 
     private final int value;
@@ -96,6 +98,10 @@ public enum ComponentType {
                 return ComponentType.CHECKBOX;
             case 24:
                 return ComponentType.COLLAPSIBLE;
+            case 25:
+                return ComponentType.OVERFLOW_MENU;
+            case 26:
+                return ComponentType.MENU_ACTION_ITEM;
             default:
                 return ComponentType.UNKNOWN;
         }

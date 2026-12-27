@@ -20,7 +20,7 @@ import discord4j.core.object.component.ComponentType;
 import discord4j.discordjson.json.ComponentData;
 import org.jspecify.annotations.Nullable;
 
-public interface BaseComponent {
+public interface BaseComponent extends DataHolder<ComponentData> {
 
     /**
      * Get the component id
@@ -29,12 +29,7 @@ public interface BaseComponent {
      */
     @Nullable Integer getComponentId();
 
-    /**
-     * Get the component data
-     *
-     * @return the component data
-     */
-    ComponentData getData();
+    BaseComponent withComponentId(@Nullable Integer componentId);
 
     /**
      * Get the component type

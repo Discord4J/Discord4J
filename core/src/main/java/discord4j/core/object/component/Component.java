@@ -123,19 +123,19 @@ public class Component<D extends ComponentData> implements BaseComponent {
                 return CheckboxGroup.of((CheckboxGroupComponentData) data);
             case CHECKBOX:
                 return Checkbox.of((CheckboxComponentData) data);
-            default: {
-                Component.LOGGER.warn("Unhandled component type: " + data.type());
-                return new Component<>(data);
-            }
-        }
             case COLLAPSIBLE:
                 return Collapsible.of((CollapsibleComponentData) data);
-            case UNKNOWN:
-                break;
-        } // intentionally no default branch to get the warning when adding new entries to the enum
-
-        Component.LOGGER.warn("Unhandled component type: " + data.type());
-        return new Component<>(data);
+            case OVERFLOW_MENU:
+                return OverflowMenu.of((OverflowMenuComponentData) data);
+            case MENU_ACTION_ITEM:
+                return MenuActionItem.of((MenuActionItemComponentData) data);
+//            case COLOR_PICKER:
+//                return ColorPicker.of((ColorPickerComponentData) data);
+            default: {
+                Component.LOGGER.warn("Unhandled component type: " + data.type());
+                return new UnknownComponent(data);
+            }
+        }
     }
 
     private final D data;

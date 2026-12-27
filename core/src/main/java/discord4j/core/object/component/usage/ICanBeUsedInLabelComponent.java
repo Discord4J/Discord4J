@@ -17,9 +17,9 @@
 
 package discord4j.core.object.component.usage;
 
+import discord4j.core.object.component.impl.Label;
 import discord4j.core.object.component.kind.ActionComponent;
 import discord4j.core.object.component.kind.BaseComponent;
-import discord4j.core.object.component.impl.Label;
 
 /**
  * A special type of {@link ActionComponent} that can be used in a {@link Label}
