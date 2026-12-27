@@ -42,6 +42,7 @@ public enum ComponentType {
     COLLAPSIBLE(24),
     OVERFLOW_MENU(25),
     MENU_ACTION_ITEM(26),
+    COLOR_PICKER(28),
     ;
 
     private final int value;
@@ -102,6 +103,8 @@ public enum ComponentType {
                 return ComponentType.OVERFLOW_MENU;
             case 26:
                 return ComponentType.MENU_ACTION_ITEM;
+            case 28:
+                return ComponentType.COLOR_PICKER;
             default:
                 return ComponentType.UNKNOWN;
         }

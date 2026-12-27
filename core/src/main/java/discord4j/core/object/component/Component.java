@@ -19,6 +19,7 @@ package discord4j.core.object.component;
 import discord4j.core.object.component.impl.Button;
 import discord4j.core.object.component.impl.Checkbox;
 import discord4j.core.object.component.impl.CheckboxGroup;
+import discord4j.core.object.component.impl.ColorPicker;
 import discord4j.core.object.component.impl.File;
 import discord4j.core.object.component.impl.FileUpload;
 import discord4j.core.object.component.impl.Label;
@@ -134,8 +135,8 @@ public abstract class Component<D extends ComponentData> implements BaseComponen
                 return OverflowMenu.of((OverflowMenuComponentData) data);
             case MENU_ACTION_ITEM:
                 return MenuActionItem.of((MenuActionItemComponentData) data);
-//            case COLOR_PICKER:
-//                return ColorPicker.of((ColorPickerComponentData) data);
+            case COLOR_PICKER:
+                return ColorPicker.of((ColorPickerComponentData) data);
             default: {
                 Component.LOGGER.warn("Unhandled component type: " + data.type());
                 return new UnknownComponent(data);
