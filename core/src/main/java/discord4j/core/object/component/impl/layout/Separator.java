@@ -17,12 +17,15 @@
 package discord4j.core.object.component.impl.layout;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.impl.File;
 import discord4j.core.object.component.impl.data.SpacingSize;
+import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.discordjson.json.component.SeparatorComponentData;
 import discord4j.discordjson.possible.Possible;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A separator component for message.
@@ -179,4 +182,8 @@ public class Separator extends Component<SeparatorComponentData> implements TopL
         return SpacingSize.of(this.getData().spacing().toOptional().orElse(1));
     }
 
+    @Override
+    public Separator withComponentId(@Nullable Integer componentId) {
+        return new Separator(SeparatorComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
+    }
 }

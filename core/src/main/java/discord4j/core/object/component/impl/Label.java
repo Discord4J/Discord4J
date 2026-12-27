@@ -18,8 +18,8 @@ package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.kind.LayoutComponent;
-import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.core.object.component.kind.TopLevelModalComponent;
+import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.discordjson.json.component.LabelComponentData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
@@ -110,4 +110,8 @@ public class Label extends Component<LabelComponentData> implements TopLevelModa
         return Component.fromData(this.getData().component());
     }
 
+    @Override
+    public Label withComponentId(@Nullable Integer componentId) {
+        return new Label(LabelComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
+    }
 }

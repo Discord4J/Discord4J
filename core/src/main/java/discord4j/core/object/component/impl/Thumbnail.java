@@ -17,10 +17,11 @@
 package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
-import discord4j.core.object.component.usage.ICanBeUsedAsAccessoryComponent;
 import discord4j.core.object.component.impl.item.UnfurledMediaItem;
+import discord4j.core.object.component.usage.ICanBeUsedAsAccessoryComponent;
 import discord4j.discordjson.json.component.ThumbnailComponentData;
 import discord4j.discordjson.possible.Possible;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
@@ -196,4 +197,8 @@ public class Thumbnail extends Component<ThumbnailComponentData> implements ICan
         return this.getData().spoiler().toOptional().orElse(false);
     }
 
+    @Override
+    public Thumbnail withComponentId(@Nullable Integer componentId) {
+        return new Thumbnail(ThumbnailComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
+    }
 }

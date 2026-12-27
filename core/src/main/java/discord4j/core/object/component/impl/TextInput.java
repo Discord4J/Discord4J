@@ -21,10 +21,10 @@ import discord4j.core.object.component.attribute.ICanHavePlaceholderComponent;
 import discord4j.core.object.component.attribute.ICanHaveValueComponent;
 import discord4j.core.object.component.impl.data.TextInputStyle;
 import discord4j.core.object.component.kind.ActionComponent;
-import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.discordjson.json.component.ImmutableTextInputComponentData;
 import discord4j.discordjson.json.component.TextInputComponentData;
+import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
@@ -238,5 +238,10 @@ public class TextInput
         ImmutableTextInputComponentData.Builder dataBuilder = TextInputComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new TextInput(dataBuilder.build());
+    }
+
+    @Override
+    public TextInput withComponentId(@Nullable Integer componentId) {
+        return new TextInput(TextInputComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
     }
 }

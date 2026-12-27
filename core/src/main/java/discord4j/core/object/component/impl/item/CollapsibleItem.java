@@ -2,8 +2,10 @@ package discord4j.core.object.component.impl.item;
 
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.kind.BaseComponent;
+import discord4j.core.object.component.kind.DataHolder;
 import discord4j.core.object.component.kind.LayoutComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
+import discord4j.core.object.component.util.ComponentUtil;
 import discord4j.discordjson.json.component.CollapsibleItemData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
@@ -20,7 +22,7 @@ import java.util.stream.Collectors;
  * @see
  * <a href="https://docs.discord.com/developers/components/reference#collapsible-collapsible-item-structure">Collapsible item</a>
  */
-public class CollapsibleItem {
+public class CollapsibleItem implements DataHolder<CollapsibleItemData> {
 
     /**
      * Build a {@link CollapsibleItem} from raw data
@@ -42,7 +44,7 @@ public class CollapsibleItem {
     public static CollapsibleItem of(String label, ICanBeUsedInCollapsibleComponent... components) {
         return new CollapsibleItem(CollapsibleItemData.builder()
                 .label(label)
-                .components(Arrays.stream(components).map(BaseComponent::getData).collect(Collectors.toList()))
+                .components(ComponentUtil.unwrap(components))
                 .build());
     }
 
@@ -56,7 +58,7 @@ public class CollapsibleItem {
     public static CollapsibleItem of(String label, List<? extends ICanBeUsedInCollapsibleComponent> components) {
         return new CollapsibleItem(CollapsibleItemData.builder()
                 .label(label)
-                .components(components.stream().map(BaseComponent::getData).collect(Collectors.toList()))
+                .components(ComponentUtil.unwrap(components))
                 .build());
     }
 
@@ -71,6 +73,7 @@ public class CollapsibleItem {
      *
      * @return The raw data of this item
      */
+    @Override
     public CollapsibleItemData getData() {
         return this.data;
     }
@@ -114,7 +117,7 @@ public class CollapsibleItem {
     public CollapsibleItem withComponents(ICanBeUsedInCollapsibleComponent... components) {
         return new CollapsibleItem(CollapsibleItemData.builder()
                 .from(this.data)
-                .components(Arrays.stream(components).map(BaseComponent::getData).collect(Collectors.toList()))
+                .components(ComponentUtil.unwrap(components))
                 .build());
     }
 
@@ -127,7 +130,7 @@ public class CollapsibleItem {
     public CollapsibleItem withComponents(List<? extends ICanBeUsedInCollapsibleComponent> components) {
         return new CollapsibleItem(CollapsibleItemData.builder()
                 .from(this.data)
-                .components(components.stream().map(BaseComponent::getData).collect(Collectors.toList()))
+                .components(ComponentUtil.unwrap(components))
                 .build());
     }
 
@@ -142,7 +145,7 @@ public class CollapsibleItem {
         components.addAll(Arrays.asList(componentsToAdd));
         return new CollapsibleItem(CollapsibleItemData.builder()
                 .from(this.data)
-                .components(components.stream().map(BaseComponent::getData).collect(Collectors.toList()))
+                .components(ComponentUtil.unwrap(components))
                 .build());
     }
 
@@ -157,7 +160,7 @@ public class CollapsibleItem {
         components.addAll(componentsToAdd);
         return new CollapsibleItem(CollapsibleItemData.builder()
                 .from(this.data)
-                .components(components.stream().map(BaseComponent::getData).collect(Collectors.toList()))
+                .components(ComponentUtil.unwrap(components))
                 .build());
     }
 
@@ -172,7 +175,7 @@ public class CollapsibleItem {
         components.removeAll(Arrays.asList(componentsToRemove));
         return new CollapsibleItem(CollapsibleItemData.builder()
                 .from(this.data)
-                .components(components.stream().map(BaseComponent::getData).collect(Collectors.toList()))
+                .components(ComponentUtil.unwrap(components))
                 .build());
     }
 
@@ -187,7 +190,7 @@ public class CollapsibleItem {
         components.removeAll(componentsToRemove);
         return new CollapsibleItem(CollapsibleItemData.builder()
                 .from(this.data)
-                .components(components.stream().map(BaseComponent::getData).collect(Collectors.toList()))
+                .components(ComponentUtil.unwrap(components))
                 .build());
     }
 

@@ -23,10 +23,12 @@ import discord4j.core.object.component.impl.File;
 import discord4j.core.object.component.impl.FileUpload;
 import discord4j.core.object.component.impl.Label;
 import discord4j.core.object.component.impl.MediaGallery;
+import discord4j.core.object.component.impl.OverflowMenu;
 import discord4j.core.object.component.impl.RadioGroup;
 import discord4j.core.object.component.impl.TextDisplay;
 import discord4j.core.object.component.impl.TextInput;
 import discord4j.core.object.component.impl.Thumbnail;
+import discord4j.core.object.component.impl.item.MenuActionItem;
 import discord4j.core.object.component.impl.layout.ActionRow;
 import discord4j.core.object.component.impl.layout.Collapsible;
 import discord4j.core.object.component.impl.layout.Container;
@@ -45,12 +47,15 @@ import discord4j.discordjson.json.component.ChannelSelectComponentData;
 import discord4j.discordjson.json.component.CheckboxComponentData;
 import discord4j.discordjson.json.component.CheckboxGroupComponentData;
 import discord4j.discordjson.json.component.CollapsibleComponentData;
+import discord4j.discordjson.json.component.ColorPickerComponentData;
 import discord4j.discordjson.json.component.ContainerComponentData;
 import discord4j.discordjson.json.component.FileComponentData;
 import discord4j.discordjson.json.component.FileUploadComponentData;
 import discord4j.discordjson.json.component.LabelComponentData;
 import discord4j.discordjson.json.component.MediaGalleryComponentData;
 import discord4j.discordjson.json.component.MentionableSelectComponentData;
+import discord4j.discordjson.json.component.MenuActionItemComponentData;
+import discord4j.discordjson.json.component.OverflowMenuComponentData;
 import discord4j.discordjson.json.component.RadioGroupComponentData;
 import discord4j.discordjson.json.component.RoleSelectComponentData;
 import discord4j.discordjson.json.component.SectionComponentData;
@@ -69,7 +74,7 @@ import reactor.util.Loggers;
  *
  * @see <a href="https://discord.com/developers/docs/components/using-message-components">Message Components</a>
  */
-public class Component<D extends ComponentData> implements BaseComponent {
+public abstract class Component<D extends ComponentData> implements BaseComponent {
 
     private static final Logger LOGGER = Loggers.getLogger(Component.class);
 

@@ -23,6 +23,7 @@ import discord4j.core.object.component.impl.button.LinkButton;
 import discord4j.core.object.component.impl.button.PremiumButton;
 import discord4j.core.object.component.impl.data.ButtonStyle;
 import discord4j.core.object.component.kind.ActionComponent;
+import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.usage.ICanBeUsedAsAccessoryComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInActionRowComponent;
 import discord4j.core.object.emoji.Emoji;
@@ -240,5 +241,10 @@ public class Button
     @Override
     public Button withDisabled(boolean disabled) {
         return new Button(ButtonComponentData.builder().from(this.getData()).disabled(disabled).build());
+    }
+
+    @Override
+    public Button withComponentId(@Nullable Integer componentId) {
+        return new Button(ButtonComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
     }
 }

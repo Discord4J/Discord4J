@@ -18,9 +18,12 @@ package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.impl.option.RadioGroupOption;
+import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.discordjson.json.component.ImmutableRadioGroupComponentData;
 import discord4j.discordjson.json.component.RadioGroupComponentData;
+import discord4j.discordjson.possible.Possible;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
@@ -92,4 +95,8 @@ public class RadioGroup extends Component<RadioGroupComponentData> implements IC
         return of(RadioGroupComponentData.builder().from(getData()).required(value).build());
     }
 
+    @Override
+    public RadioGroup withComponentId(@Nullable Integer componentId) {
+        return new RadioGroup(RadioGroupComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
+    }
 }

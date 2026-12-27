@@ -17,18 +17,19 @@
 package discord4j.core.object.component.impl.layout;
 
 import discord4j.core.object.component.Component;
-import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.impl.Button;
-import discord4j.core.object.component.kind.TopLevelMessageComponent;
-import discord4j.core.object.component.usage.ICanBeUsedAsAccessoryComponent;
-import discord4j.core.object.component.kind.LayoutComponent;
 import discord4j.core.object.component.impl.TextDisplay;
 import discord4j.core.object.component.impl.Thumbnail;
+import discord4j.core.object.component.kind.BaseComponent;
+import discord4j.core.object.component.kind.LayoutComponent;
+import discord4j.core.object.component.kind.TopLevelMessageComponent;
+import discord4j.core.object.component.usage.ICanBeUsedAsAccessoryComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInSectionComponent;
 import discord4j.discordjson.json.component.SectionComponentData;
 import discord4j.discordjson.possible.Possible;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -72,7 +73,8 @@ public class Section extends LayoutComponent<SectionComponentData>
      * @param components The components of the section
      * @return A {@link Section} containing the given components
      */
-    public static Section of(ICanBeUsedAsAccessoryComponent accessory, List<? extends ICanBeUsedInSectionComponent> components) {
+    public static Section of(ICanBeUsedAsAccessoryComponent accessory,
+                             List<? extends ICanBeUsedInSectionComponent> components) {
         return new Section(SectionComponentData.builder()
                 .accessory(accessory.getData())
                 .components(components.stream()
@@ -90,7 +92,8 @@ public class Section extends LayoutComponent<SectionComponentData>
      * @param components The components of the section
      * @return A {@link Section} containing the given components
      */
-    public static Section of(int id, ICanBeUsedAsAccessoryComponent accessory, ICanBeUsedInSectionComponent... components) {
+    public static Section of(int id, ICanBeUsedAsAccessoryComponent accessory,
+                             ICanBeUsedInSectionComponent... components) {
         return of(id, accessory, Arrays.asList(components));
     }
 
@@ -224,5 +227,10 @@ public class Section extends LayoutComponent<SectionComponentData>
                 .from(getData())
                 .components(components.stream().map(Component::getData).collect(Collectors.toList()))
                 .build());
+    }
+
+    @Override
+    public Section withComponentId(@Nullable Integer componentId) {
+        return new Section(SectionComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
     }
 }

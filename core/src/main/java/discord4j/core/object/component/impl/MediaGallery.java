@@ -17,12 +17,14 @@
 package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.impl.item.MediaGalleryItem;
 import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.discordjson.json.component.MediaGalleryComponentData;
 import discord4j.discordjson.possible.Possible;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.List;
@@ -110,5 +112,10 @@ public class MediaGallery extends Component<MediaGalleryComponentData> implement
                 .stream()
                 .map(MediaGalleryItem::of)
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public MediaGallery withComponentId(@Nullable Integer componentId) {
+        return new MediaGallery(MediaGalleryComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
     }
 }

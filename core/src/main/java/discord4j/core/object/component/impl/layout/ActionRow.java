@@ -17,18 +17,19 @@
 package discord4j.core.object.component.impl.layout;
 
 import discord4j.core.object.component.Component;
-import discord4j.core.object.component.kind.TopLevelModalComponent;
-import discord4j.core.object.component.usage.ICanBeUsedInActionRowComponent;
-import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
-import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.impl.Label;
 import discord4j.core.object.component.impl.TextInput;
 import discord4j.core.object.component.kind.ActionComponent;
 import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.kind.LayoutComponent;
 import discord4j.core.object.component.kind.TopLevelMessageComponent;
+import discord4j.core.object.component.kind.TopLevelModalComponent;
+import discord4j.core.object.component.usage.ICanBeUsedInActionRowComponent;
+import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
+import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.discordjson.json.component.ActionRowComponentData;
 import discord4j.discordjson.possible.Possible;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -44,7 +45,8 @@ import java.util.stream.Collectors;
  */
 public class ActionRow
         extends LayoutComponent<ActionRowComponentData>
-        implements TopLevelMessageComponent, TopLevelModalComponent, ICanBeUsedInContainerComponent, ICanBeUsedInCollapsibleComponent {
+        implements TopLevelMessageComponent, TopLevelModalComponent, ICanBeUsedInContainerComponent,
+        ICanBeUsedInCollapsibleComponent {
 
     /**
      * Creates an {@code ActionRow} with the given components.
@@ -147,5 +149,10 @@ public class ActionRow
         return new ActionRow(ActionRowComponentData.builder()
                 .components(components.stream().map(Component::getData).collect(Collectors.toList()))
                 .build());
+    }
+
+    @Override
+    public ActionRow withComponentId(@Nullable Integer componentId) {
+        return new ActionRow(ActionRowComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
     }
 }

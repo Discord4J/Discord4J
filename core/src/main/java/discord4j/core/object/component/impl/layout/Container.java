@@ -17,13 +17,13 @@
 package discord4j.core.object.component.impl.layout;
 
 import discord4j.core.object.component.Component;
-import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.impl.File;
 import discord4j.core.object.component.impl.MediaGallery;
 import discord4j.core.object.component.impl.TextDisplay;
 import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.kind.LayoutComponent;
 import discord4j.core.object.component.kind.TopLevelMessageComponent;
+import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.discordjson.json.component.ContainerComponentData;
 import discord4j.discordjson.possible.Possible;
 import discord4j.rest.util.Color;
@@ -359,5 +359,10 @@ public class Container extends LayoutComponent<ContainerComponentData> implement
      */
     public boolean isSpoiler() {
         return this.getData().spoiler().toOptional().orElse(false);
+    }
+
+    @Override
+    public Container withComponentId(@Nullable Integer componentId) {
+        return new Container(ContainerComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
     }
 }

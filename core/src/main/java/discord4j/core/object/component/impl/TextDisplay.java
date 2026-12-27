@@ -18,12 +18,13 @@ package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.kind.TopLevelMessageComponent;
+import discord4j.core.object.component.kind.TopLevelModalComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInSectionComponent;
-import discord4j.core.object.component.kind.TopLevelModalComponent;
 import discord4j.discordjson.json.component.TextDisplayComponentData;
 import discord4j.discordjson.possible.Possible;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A text display component for message.
@@ -43,7 +44,8 @@ import discord4j.discordjson.possible.Possible;
  * @see <a href="https://discord.com/developers/docs/components/reference#text-display">Text Display</a>
  */
 public class TextDisplay extends Component<TextDisplayComponentData> implements TopLevelMessageComponent,
-        TopLevelModalComponent, ICanBeUsedInContainerComponent, ICanBeUsedInSectionComponent, ICanBeUsedInCollapsibleComponent {
+        TopLevelModalComponent, ICanBeUsedInContainerComponent, ICanBeUsedInSectionComponent,
+        ICanBeUsedInCollapsibleComponent {
 
     /**
      * The maximum amount of characters that can be in the sum of these components.
@@ -98,5 +100,10 @@ public class TextDisplay extends Component<TextDisplayComponentData> implements 
      */
     public String getContent() {
         return this.getData().content();
+    }
+
+    @Override
+    public TextDisplay withComponentId(@Nullable Integer componentId) {
+        return new TextDisplay(TextDisplayComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
     }
 }

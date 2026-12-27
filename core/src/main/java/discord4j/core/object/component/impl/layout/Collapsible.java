@@ -21,7 +21,10 @@ import discord4j.core.object.component.impl.item.CollapsibleItem;
 import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
+import discord4j.core.object.component.util.ComponentUtil;
 import discord4j.discordjson.json.component.CollapsibleComponentData;
+import discord4j.discordjson.possible.Possible;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -57,7 +60,7 @@ public class Collapsible extends Component<CollapsibleComponentData>
     public static Collapsible of(CollapsibleItem... items) {
         return new Collapsible(
                 CollapsibleComponentData.builder()
-                        .items(Arrays.stream(items).map(CollapsibleItem::getData).collect(Collectors.toList()))
+                        .items(ComponentUtil.unwrap(items))
                         .build(),
                 Arrays.asList(items)
         );
@@ -72,7 +75,7 @@ public class Collapsible extends Component<CollapsibleComponentData>
     public static Collapsible of(List<CollapsibleItem> items) {
         return new Collapsible(
                 CollapsibleComponentData.builder()
-                        .items(items.stream().map(CollapsibleItem::getData).collect(Collectors.toList()))
+                        .items(ComponentUtil.unwrap(items))
                         .build(),
                 items
         );
@@ -89,7 +92,7 @@ public class Collapsible extends Component<CollapsibleComponentData>
         return new Collapsible(
                 CollapsibleComponentData.builder()
                         .id(id)
-                        .items(Arrays.stream(items).map(CollapsibleItem::getData).collect(Collectors.toList()))
+                        .items(ComponentUtil.unwrap(items))
                         .build(),
                 Arrays.asList(items)
         );
@@ -106,7 +109,7 @@ public class Collapsible extends Component<CollapsibleComponentData>
         return new Collapsible(
                 CollapsibleComponentData.builder()
                         .id(id)
-                        .items(items.stream().map(CollapsibleItem::getData).collect(Collectors.toList()))
+                        .items(ComponentUtil.unwrap(items))
                         .build(),
                 items
         );
@@ -132,11 +135,12 @@ public class Collapsible extends Component<CollapsibleComponentData>
      * @param id The new id
      * @return A new {@link Collapsible}
      */
-    public Collapsible withId(int id) {
+    @Override
+    public Collapsible withComponentId(@Nullable Integer id) {
         return new Collapsible(
                 CollapsibleComponentData.builder()
                         .from(this.getData())
-                        .id(id)
+                        .id(Possible.ofNullable(id))
                         .build(),
                 this.items
         );
@@ -152,7 +156,7 @@ public class Collapsible extends Component<CollapsibleComponentData>
         return new Collapsible(
                 CollapsibleComponentData.builder()
                         .from(this.getData())
-                        .items(Arrays.stream(items).map(CollapsibleItem::getData).collect(Collectors.toList()))
+                        .items(ComponentUtil.unwrap(items))
                         .build(),
                 Arrays.asList(items)
         );
@@ -168,7 +172,7 @@ public class Collapsible extends Component<CollapsibleComponentData>
         return new Collapsible(
                 CollapsibleComponentData.builder()
                         .from(this.getData())
-                        .items(items.stream().map(CollapsibleItem::getData).collect(Collectors.toList()))
+                        .items(ComponentUtil.unwrap(items))
                         .build(),
                 items
         );
@@ -185,7 +189,7 @@ public class Collapsible extends Component<CollapsibleComponentData>
         newItems.addAll(Arrays.asList(itemsToAdd));
         return new Collapsible(CollapsibleComponentData.builder()
                 .from(this.getData())
-                .items(newItems.stream().map(CollapsibleItem::getData).collect(Collectors.toList()))
+                .items(ComponentUtil.unwrap(newItems))
                 .build(),
                 newItems
         );
@@ -202,7 +206,7 @@ public class Collapsible extends Component<CollapsibleComponentData>
         newItems.addAll(itemsToAdd);
         return new Collapsible(CollapsibleComponentData.builder()
                 .from(this.getData())
-                .items(newItems.stream().map(CollapsibleItem::getData).collect(Collectors.toList()))
+                .items(ComponentUtil.unwrap(newItems))
                 .build(),
                 newItems
         );
@@ -219,7 +223,7 @@ public class Collapsible extends Component<CollapsibleComponentData>
         newItems.removeAll(Arrays.asList(itemsToRemove));
         return new Collapsible(CollapsibleComponentData.builder()
                 .from(this.getData())
-                .items(newItems.stream().map(CollapsibleItem::getData).collect(Collectors.toList()))
+                .items(ComponentUtil.unwrap(newItems))
                 .build(),
                 newItems
         );
@@ -236,7 +240,7 @@ public class Collapsible extends Component<CollapsibleComponentData>
         newItems.addAll(itemsToRemove);
         return new Collapsible(CollapsibleComponentData.builder()
                 .from(this.getData())
-                .items(newItems.stream().map(CollapsibleItem::getData).collect(Collectors.toList()))
+                .items(ComponentUtil.unwrap(newItems))
                 .build(),
                 newItems
         );

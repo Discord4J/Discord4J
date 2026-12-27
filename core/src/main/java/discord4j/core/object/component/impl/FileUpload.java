@@ -18,8 +18,12 @@ package discord4j.core.object.component.impl;
 
 import discord4j.common.util.Snowflake;
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
+import discord4j.discordjson.json.component.FileComponentData;
 import discord4j.discordjson.json.component.FileUploadComponentData;
+import discord4j.discordjson.possible.Possible;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Collections;
 import java.util.List;
@@ -128,5 +132,10 @@ public class FileUpload extends Component<FileUploadComponentData> implements IC
      */
     public FileUpload withFileTypes(final List<String> fileTypes) {
         return new FileUpload(FileUploadComponentData.builder().from(this.getData()).fileTypes(fileTypes).build());
+    }
+
+    @Override
+    public FileUpload withComponentId(@Nullable Integer componentId) {
+        return new FileUpload(FileUploadComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
     }
 }

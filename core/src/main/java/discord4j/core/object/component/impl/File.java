@@ -17,12 +17,14 @@
 package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.impl.item.UnfurledMediaItem;
 import discord4j.discordjson.json.component.FileComponentData;
 import discord4j.discordjson.possible.Possible;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A file component for message.
@@ -122,5 +124,10 @@ public class File extends Component<FileComponentData> implements TopLevelMessag
      */
     public boolean isSpoiler() {
         return this.getData().spoiler().toOptional().orElse(false);
+    }
+
+    @Override
+    public File withComponentId(@Nullable Integer componentId) {
+        return new File(FileComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
     }
 }

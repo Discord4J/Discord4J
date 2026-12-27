@@ -20,6 +20,8 @@ import discord4j.core.object.component.Component;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.discordjson.json.component.CheckboxGroupComponentData;
 import discord4j.discordjson.json.component.ImmutableCheckboxGroupComponentData;
+import discord4j.discordjson.possible.Possible;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Collections;
 import java.util.List;
@@ -110,6 +112,11 @@ public class CheckboxGroup extends Component<CheckboxGroupComponentData> impleme
      */
     public CheckboxGroup withMaxValues(int maxValues) {
         return of(CheckboxGroupComponentData.builder().from(this.getData()).maxValues(maxValues).build());
+    }
+
+    @Override
+    public CheckboxGroup withComponentId(@Nullable Integer componentId) {
+        return new CheckboxGroup(CheckboxGroupComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
     }
 
     /**
