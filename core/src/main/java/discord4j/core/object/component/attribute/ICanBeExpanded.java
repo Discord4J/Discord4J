@@ -17,8 +17,9 @@
 package discord4j.core.object.component.attribute;
 
 import discord4j.discordjson.json.component.attribute.ICanBeExpandedData;
+import discord4j.discordjson.possible.Possible;
 
-public interface ICanBeExpanded {
+public interface ICanBeExpanded<C, B extends ICanBeExpandedData.Builder> extends IMutable<C, B> {
 
     ICanBeExpandedData getData();
 
@@ -31,7 +32,11 @@ public interface ICanBeExpanded {
         return this.getData().expanded().toOptional().orElse(false);
     }
 
-    Object withExpanded();
+    default C withExpanded() {
+        return this.mutate(b -> b.expanded(Possible.of(true)));
+    }
 
-    Object withExpanded(boolean expanded);
+    default C withExpanded(boolean expanded) {
+        return this.mutate(b -> b.expanded(Possible.of(expanded)));
+    }
 }

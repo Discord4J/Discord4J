@@ -17,11 +17,12 @@
 package discord4j.core.object.component.attribute;
 
 import discord4j.discordjson.json.component.attribute.ICanHaveLabelData;
+import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
-public interface ICanHaveLabel {
+public interface ICanHaveLabel<C, B extends ICanHaveLabelData.Builder> extends IMutable<C, B> {
 
     ICanHaveLabelData getData();
 
@@ -29,6 +30,7 @@ public interface ICanHaveLabel {
         return this.getData().label().toOptional();
     }
 
-    Object withLabel(@Nullable String label);
-
+    default C withLabel(@Nullable String label) {
+        return this.mutate(b -> b.label(Possible.ofNullable(label)));
+    }
 }

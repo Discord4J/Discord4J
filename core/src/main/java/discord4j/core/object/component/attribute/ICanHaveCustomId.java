@@ -17,11 +17,13 @@
 package discord4j.core.object.component.attribute;
 
 import discord4j.discordjson.json.component.attribute.ICanHaveCustomIdData;
+import discord4j.discordjson.possible.Possible;
 
-public interface ICanHaveCustomId {
+public interface ICanHaveCustomId<C, B extends ICanHaveCustomIdData.Builder> extends IMutable<C, B> {
 
     ICanHaveCustomIdData getData();
 
-    Object withCustomId(String customId);
-
+    default C withCustomId(String customId) {
+        return this.mutate(b -> b.customId(Possible.of(customId)));
+    }
 }

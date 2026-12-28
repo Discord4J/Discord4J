@@ -17,8 +17,9 @@
 package discord4j.core.object.component.attribute;
 
 import discord4j.discordjson.json.component.attribute.ICanBeDisabledData;
+import discord4j.discordjson.possible.Possible;
 
-public interface ICanBeDisabled {
+public interface ICanBeDisabled<C, B extends ICanBeDisabledData.Builder> extends IMutable<C, B> {
 
     ICanBeDisabledData getData();
 
@@ -31,8 +32,12 @@ public interface ICanBeDisabled {
         return this.getData().disabled().toOptional().orElse(false);
     }
 
-    Object withDisabled();
+    default C withDisabled() {
+        return this.mutate(b -> b.disabled(Possible.of(true)));
+    }
 
-    Object withDisabled(boolean disabled);
+    default C withDisabled(boolean disabled) {
+        return this.mutate(b -> b.disabled(Possible.of(disabled)));
+    }
 
 }

@@ -18,7 +18,7 @@ package discord4j.core.object.component.attribute;
 
 import discord4j.discordjson.json.component.attribute.IHasValueData;
 
-public interface IHasValue {
+public interface IHasValue<C, B extends IHasValueData.Builder> extends IMutable<C, B> {
 
     IHasValueData getData();
 
@@ -26,6 +26,7 @@ public interface IHasValue {
         return this.getData().value();
     }
 
-    Object withValue(String value);
-
+    default C withValue(String value) {
+        return this.mutate(b -> b.value(value));
+    }
 }

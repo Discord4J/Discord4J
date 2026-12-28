@@ -29,8 +29,6 @@ public interface BaseComponent extends DataHolder<ComponentData> {
      */
     @Nullable Integer getComponentId();
 
-    BaseComponent withComponentId(@Nullable Integer componentId);
-
     /**
      * Get the component type
      *

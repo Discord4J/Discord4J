@@ -18,7 +18,7 @@ package discord4j.core.object.component.attribute;
 
 import discord4j.discordjson.json.component.attribute.IHasLabelData;
 
-public interface IHasLabel {
+public interface IHasLabel<C, B extends IHasLabelData.Builder> extends IMutable<C, B> {
 
     IHasLabelData getData();
 
@@ -26,6 +26,7 @@ public interface IHasLabel {
         return this.getData().label();
     }
 
-    Object withLabel(String label);
-
+    default C withLabel(String label) {
+        return this.mutate(b -> b.label(label));
+    }
 }

@@ -17,11 +17,12 @@
 package discord4j.core.object.component.attribute;
 
 import discord4j.discordjson.json.component.attribute.ICanHaveDescriptionData;
+import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
-public interface ICanHaveDescription {
+public interface ICanHaveDescription<C, B extends ICanHaveDescriptionData.Builder> extends IMutable<C, B> {
 
     ICanHaveDescriptionData getData();
 
@@ -29,6 +30,7 @@ public interface ICanHaveDescription {
         return this.getData().description().toOptional();
     }
 
-    Object withDescription(@Nullable String description);
-
+    default C withDescription(@Nullable String description) {
+        return this.mutate(b -> b.description(Possible.ofNullable(description)));
+    }
 }

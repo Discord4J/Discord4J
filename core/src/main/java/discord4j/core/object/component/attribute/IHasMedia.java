@@ -17,9 +17,10 @@
 package discord4j.core.object.component.attribute;
 
 import discord4j.core.object.component.impl.item.UnfurledMediaItem;
+import discord4j.discordjson.json.component.attribute.IHasLabelData;
 import discord4j.discordjson.json.component.attribute.IHasMediaData;
 
-public interface IHasMedia {
+public interface IHasMedia<C, B extends IHasMediaData.Builder> extends IMutable<C, B> {
 
     IHasMediaData getData();
 
@@ -27,6 +28,7 @@ public interface IHasMedia {
         return new UnfurledMediaItem(this.getData().media());
     }
 
-    Object withMedia(UnfurledMediaItem media);
-
+    default C withMedia(UnfurledMediaItem media) {
+        return this.mutate(b -> b.media(media.getData()));
+    }
 }

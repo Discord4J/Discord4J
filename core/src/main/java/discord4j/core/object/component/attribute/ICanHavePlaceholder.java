@@ -17,10 +17,12 @@
 package discord4j.core.object.component.attribute;
 
 import discord4j.discordjson.json.component.attribute.ICanHavePlaceholderData;
+import discord4j.discordjson.possible.Possible;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
-public interface ICanHavePlaceholder {
+public interface ICanHavePlaceholder<C, B extends ICanHavePlaceholderData.Builder> extends IMutable<C, B> {
 
     ICanHavePlaceholderData getData();
 
@@ -28,6 +30,7 @@ public interface ICanHavePlaceholder {
         return this.getData().placeholder().toOptional();
     }
 
-    Object withPlaceholder(String placeholder);
-
+    default C withPlaceholder(@Nullable String placeholder) {
+        return this.mutate(b -> b.placeholder(Possible.ofNullable(placeholder)));
+    }
 }

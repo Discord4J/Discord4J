@@ -18,11 +18,12 @@ package discord4j.core.object.component.attribute;
 
 import discord4j.core.object.emoji.Emoji;
 import discord4j.discordjson.json.component.attribute.ICanHaveEmojiData;
+import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
-public interface ICanHaveEmoji {
+public interface ICanHaveEmoji<C, B extends ICanHaveEmojiData.Builder> extends IMutable<C, B> {
 
     ICanHaveEmojiData getData();
 
@@ -33,6 +34,7 @@ public interface ICanHaveEmoji {
                 .map(Emoji::of);
     }
 
-    Object withEmoji(@Nullable Emoji emoji);
-
+    default C withEmoji(@Nullable Emoji emoji) {
+        return this.mutate(b -> b.emoji(Possible.ofNullable(emoji).map(Emoji::asEmojiData)));
+    }
 }

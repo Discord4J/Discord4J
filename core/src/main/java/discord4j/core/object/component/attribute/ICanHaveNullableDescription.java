@@ -22,7 +22,8 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
-public interface ICanHaveNullableDescription {
+public interface ICanHaveNullableDescription<C, B extends ICanHaveNullableDescriptionData.Builder>
+        extends IMutable<C, B> {
 
     ICanHaveNullableDescriptionData getData();
 
@@ -30,6 +31,7 @@ public interface ICanHaveNullableDescription {
         return Possible.flatOpt(this.getData().description());
     }
 
-    Object withDescription(@Nullable String description);
-
+    default C withDescription(@Nullable String description) {
+        return this.mutate(b -> b.description(Possible.of(Optional.ofNullable(description))));
+    }
 }

@@ -17,8 +17,9 @@
 package discord4j.core.object.component.attribute;
 
 import discord4j.discordjson.json.component.attribute.ICanHaveRangedValueCountData;
+import discord4j.discordjson.possible.Possible;
 
-public interface ICanHaveRangedValueCount {
+public interface ICanHaveRangedValueCount<C, B extends ICanHaveRangedValueCountData.Builder> extends IMutable<C, B> {
 
     ICanHaveRangedValueCountData getData();
 
@@ -40,8 +41,11 @@ public interface ICanHaveRangedValueCount {
         return this.getData().maxValues().toOptional().orElse(1);
     }
 
-    Object withMinValues(int minValues);
+    default C withMinValues(int minValues) {
+        return this.mutate(b -> b.minValues(Possible.of(minValues)));
+    }
 
-    Object withMaxValues(int maxValues);
-
+    default C withMaxValues(int maxValues) {
+        return this.mutate(b -> b.maxValues(Possible.of(maxValues)));
+    }
 }

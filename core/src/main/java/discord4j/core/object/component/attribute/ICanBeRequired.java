@@ -17,8 +17,9 @@
 package discord4j.core.object.component.attribute;
 
 import discord4j.discordjson.json.component.attribute.ICanBeRequiredData;
+import discord4j.discordjson.possible.Possible;
 
-public interface ICanBeRequired {
+public interface ICanBeRequired<C, B extends ICanBeRequiredData.Builder> extends IMutable<C, B> {
 
     ICanBeRequiredData getData();
 
@@ -31,8 +32,11 @@ public interface ICanBeRequired {
         return this.getData().required().toOptional().orElse(false);
     }
 
-    Object withRequired();
+    default C withRequired() {
+        return this.mutate(b -> b.required(Possible.of(true)));
+    }
 
-    Object withRequired(boolean required);
-
+    default C withRequired(boolean required) {
+        return this.mutate(b -> b.required(Possible.of(required)));
+    }
 }

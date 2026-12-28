@@ -17,8 +17,9 @@
 package discord4j.core.object.component.attribute;
 
 import discord4j.discordjson.json.component.attribute.ICanBeSpoilerData;
+import discord4j.discordjson.possible.Possible;
 
-public interface ICanBeSpoiler {
+public interface ICanBeSpoiler<C, B extends ICanBeSpoilerData.Builder> extends IMutable<C, B> {
 
     ICanBeSpoilerData getData();
 
@@ -31,8 +32,11 @@ public interface ICanBeSpoiler {
         return this.getData().spoiler().toOptional().orElse(false);
     }
 
-    Object withSpoiler();
+    default C withSpoiler() {
+        return this.mutate(b -> b.spoiler(Possible.of(true)));
+    }
 
-    Object withSpoiler(boolean spoiler);
-
+    default C withSpoiler(boolean spoiler) {
+        return this.mutate(b -> b.spoiler(Possible.of(spoiler)));
+    }
 }

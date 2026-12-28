@@ -17,11 +17,12 @@
 package discord4j.core.object.component.attribute;
 
 import discord4j.discordjson.json.component.attribute.ICanHaveUrlData;
+import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
-public interface ICanHaveUrl {
+public interface ICanHaveUrl<C, B extends ICanHaveUrlData.Builder> extends IMutable<C, B> {
 
     ICanHaveUrlData getData();
 
@@ -29,6 +30,7 @@ public interface ICanHaveUrl {
         return this.getData().url().toOptional();
     }
 
-    Object withUrl(@Nullable String url);
-
+    default C withUrl(@Nullable String url) {
+        return this.mutate(b -> b.url(Possible.ofNullable(url)));
+    }
 }

@@ -16,22 +16,19 @@
  */
 package discord4j.core.object.component.attribute;
 
-import discord4j.discordjson.json.component.attribute.ICanHaveValuesData;
+import discord4j.discordjson.json.component.attribute.ICanHaveIdData;
+import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Collections;
-import java.util.List;
+public interface IHasComponentId<C, B extends ICanHaveIdData.Builder> extends IMutable<C, B> {
 
-public interface ICanHaveValues {
+    ICanHaveIdData getData();
 
-    ICanHaveValuesData getData();
-
-    default List<String> getValues() {
-        return this.getData().values().toOptional().orElse(Collections.emptyList());
+    default @Nullable Integer getComponentId() {
+        return this.getData().id().toOptional().orElse(null);
     }
 
-    Object withValues(@Nullable List<String> values);
-
-    Object withValues(@Nullable String... values);
-
+    default C withComponentId(Integer id) {
+        return this.mutate(b -> b.id(Possible.ofNullable(id)));
+    }
 }

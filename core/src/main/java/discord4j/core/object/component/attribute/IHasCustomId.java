@@ -18,10 +18,11 @@ package discord4j.core.object.component.attribute;
 
 import discord4j.discordjson.json.component.attribute.IHasCustomIdData;
 
-public interface IHasCustomId {
+public interface IHasCustomId<C, B extends IHasCustomIdData.Builder> extends IMutable<C, B> {
 
     IHasCustomIdData getData();
 
-    Object withCustomId(String customId);
-
+    default C withCustomId(String customId) {
+        return this.mutate(b -> b.customId(customId));
+    }
 }
