@@ -167,6 +167,10 @@ public class TextInput
         super(data);
     }
 
+    public String getCustomId() {
+        return this.getData().customId();
+    }
+
     /**
      * Gets the text input's style.
      *

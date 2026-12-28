@@ -93,7 +93,7 @@ public class ExampleModal {
                                                             )),
                                             Label.of("Attach the author", UserSelectMenu.of(SELECT_USER_CUSTOM_ID)),
                                             Label.of("Add a thumbnail",
-                                                    FileUpload.of(FILE_UPLOAD_CUSTOM_ID).withFileTypes(Collections.singletonList("image")).required(true))
+                                                    FileUpload.of(FILE_UPLOAD_CUSTOM_ID).withFileTypes(Collections.singletonList("image")).withRequired(true))
                                     ))
                                     .build());
                         }
