@@ -16,6 +16,7 @@
  */
 package discord4j.core.object.component.impl;
 
+import discord4j.core.object.component.Component;
 import discord4j.core.object.component.attribute.ICanBeRequired;
 import discord4j.core.object.component.attribute.ICanHavePlaceholder;
 import discord4j.core.object.component.attribute.ICanHaveValue;
@@ -34,10 +35,8 @@ import java.util.function.Consumer;
  * @see <a href="https://discord.com/developers/docs/components/reference#text-input">Text Inputs</a>
  */
 public class TextInput
-        extends ActionComponent<TextInputComponentData>
-        implements ICanBeUsedInLabelComponent, ICanBeRequired,
-        ICanHavePlaceholder,
-        ICanHaveValue {
+        extends Component<TextInputComponentData>
+        implements ICanBeUsedInLabelComponent, ICanBeRequired, ICanHavePlaceholder, ICanHaveValue {
 
     /**
      * Creates a {@link TextInputStyle#SHORT short} text input.
@@ -229,7 +228,8 @@ public class TextInput
      * @param value The pre-filled text value
      * @return A new text input with the same data as this one.
      */
-    public TextInput prefilled(String value) {
+    @Override
+    public TextInput withValue(String value) {
         return this.create(builder -> builder.value(value));
     }
 
