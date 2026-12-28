@@ -18,16 +18,19 @@ package discord4j.core.object.component.impl;
 
 import discord4j.common.util.Snowflake;
 import discord4j.core.object.component.Component;
-import discord4j.core.object.component.kind.BaseComponent;
+import discord4j.core.object.component.attribute.ICanBeRequired;
+import discord4j.core.object.component.attribute.ICanHaveRangedValueCount;
+import discord4j.core.object.component.attribute.IHasCustomId;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
-import discord4j.discordjson.json.component.FileComponentData;
 import discord4j.discordjson.json.component.FileUploadComponentData;
+import discord4j.discordjson.json.component.ImmutableFileUploadComponentData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 /**
@@ -35,7 +38,9 @@ import java.util.stream.Collectors;
  *
  * @see <a href="https://discord.com/developers/docs/components/reference#file-upload">File Upload</a>
  */
-public class FileUpload extends Component<FileUploadComponentData> implements ICanBeUsedInLabelComponent {
+public class FileUpload
+        extends Component<FileUploadComponentData>
+        implements ICanBeUsedInLabelComponent, IHasCustomId, ICanHaveRangedValueCount, ICanBeRequired {
 
     /**
      * Creates a {@link FileUpload}.
@@ -94,24 +99,14 @@ public class FileUpload extends Component<FileUploadComponentData> implements IC
     }
 
     /**
-     * Creates a new file upload with the same data as this one, but depending on the value param, it may be
-     * required or not.
-     *
-     * @param value True if the component should be required otherwise False.
-     * @return A new possibly required select menu with the same data as this one.
-     */
-    public FileUpload required(boolean value) {
-        return new FileUpload(FileUploadComponentData.builder().from(this.getData()).required(value).build());
-    }
-
-    /**
      * Creates a new file upload with the same data as this one, but with the given minimum values.
      *
      * @param minValues The new minimum values (0-10)
      * @return A new file upload with the given minimum values.
      */
+    @Override
     public FileUpload withMinValues(int minValues) {
-        return new FileUpload(FileUploadComponentData.builder().from(this.getData()).minValues(minValues).build());
+        return this.create(builder -> builder.minValues(minValues));
     }
 
     /**
@@ -120,8 +115,9 @@ public class FileUpload extends Component<FileUploadComponentData> implements IC
      * @param maxValues The new maximum values (1-10)
      * @return A new file upload with the given maximum values.
      */
+    @Override
     public FileUpload withMaxValues(int maxValues) {
-        return new FileUpload(FileUploadComponentData.builder().from(this.getData()).maxValues(maxValues).build());
+        return this.create(builder -> builder.maxValues(maxValues));
     }
 
     /**
@@ -131,11 +127,32 @@ public class FileUpload extends Component<FileUploadComponentData> implements IC
      * @return A new file upload with the given allowed file types.
      */
     public FileUpload withFileTypes(final List<String> fileTypes) {
-        return new FileUpload(FileUploadComponentData.builder().from(this.getData()).fileTypes(fileTypes).build());
+        return this.create(builder -> builder.fileTypes(fileTypes));
     }
 
     @Override
     public FileUpload withComponentId(@Nullable Integer componentId) {
-        return new FileUpload(FileUploadComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
+        return this.create(builder -> builder.id(Possible.ofNullable(componentId)));
+    }
+
+    @Override
+    public FileUpload withRequired() {
+        return this.create(builder -> builder.required(true));
+    }
+
+    @Override
+    public FileUpload withRequired(boolean required) {
+        return this.create(builder -> builder.required(required));
+    }
+
+    @Override
+    public FileUpload withCustomId(String customId) {
+        return this.create(builder -> builder.customId(customId));
+    }
+
+    private FileUpload create(Consumer<ImmutableFileUploadComponentData.Builder> builderConsumer) {
+        ImmutableFileUploadComponentData.Builder dataBuilder = FileUploadComponentData.builder().from(this.getData());
+        builderConsumer.accept(dataBuilder);
+        return new FileUpload(dataBuilder.build());
     }
 }

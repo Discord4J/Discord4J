@@ -20,6 +20,8 @@ import discord4j.core.object.component.Component;
 import discord4j.core.object.component.attribute.ICanBeRequired;
 import discord4j.core.object.component.attribute.ICanHavePlaceholder;
 import discord4j.core.object.component.attribute.ICanHaveValue;
+import discord4j.core.object.component.attribute.IHasCustomId;
+import discord4j.core.object.component.attribute.IHasStyle;
 import discord4j.core.object.component.impl.data.TextInputStyle;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.discordjson.json.component.ImmutableTextInputComponentData;
@@ -36,7 +38,8 @@ import java.util.function.Consumer;
  */
 public class TextInput
         extends Component<TextInputComponentData>
-        implements ICanBeUsedInLabelComponent, ICanBeRequired, ICanHavePlaceholder, ICanHaveValue {
+        implements ICanBeUsedInLabelComponent, IHasCustomId, ICanHaveValue, ICanBeRequired,
+        ICanHavePlaceholder, IHasStyle<TextInputStyle> {
 
     /**
      * Creates a {@link TextInputStyle#SHORT short} text input.
@@ -169,6 +172,7 @@ public class TextInput
      *
      * @return the style of the text input
      */
+    @Override
     public TextInputStyle getStyle() {
         return TextInputStyle.of(this.getData().style());
     }
@@ -191,10 +195,7 @@ public class TextInput
         return this.getData().maxLength().toOptional().orElse(4000);
     }
 
-    public TextInput withComponentId(int id) {
-        return this.create(builder -> builder.id(id));
-    }
-
+    @Override
     public TextInput withStyle(TextInputStyle style) {
         return this.create(builder -> builder.style(style.getValue()));
     }
@@ -233,14 +234,19 @@ public class TextInput
         return this.create(builder -> builder.value(value));
     }
 
+    @Override
+    public TextInput withComponentId(@Nullable Integer componentId) {
+        return this.create(builder -> builder.id(Possible.ofNullable(componentId)));
+    }
+
+    @Override
+    public TextInput withCustomId(String customId) {
+        return this.create(builder -> builder.customId(customId));
+    }
+
     private TextInput create(Consumer<ImmutableTextInputComponentData.Builder> builderConsumer) {
         ImmutableTextInputComponentData.Builder dataBuilder = TextInputComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new TextInput(dataBuilder.build());
-    }
-
-    @Override
-    public TextInput withComponentId(@Nullable Integer componentId) {
-        return new TextInput(TextInputComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
     }
 }

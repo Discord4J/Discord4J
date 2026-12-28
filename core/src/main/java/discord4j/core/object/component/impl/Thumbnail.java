@@ -17,13 +17,17 @@
 package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.attribute.ICanBeSpoiler;
+import discord4j.core.object.component.attribute.ICanHaveDescription;
+import discord4j.core.object.component.attribute.IHasMedia;
 import discord4j.core.object.component.impl.item.UnfurledMediaItem;
 import discord4j.core.object.component.usage.ICanBeUsedAsAccessoryComponent;
+import discord4j.discordjson.json.component.ImmutableThumbnailComponentData;
 import discord4j.discordjson.json.component.ThumbnailComponentData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Optional;
+import java.util.function.Consumer;
 
 /**
  * A thumbnail component for message.
@@ -31,7 +35,9 @@ import java.util.Optional;
  * @apiNote This component require {@link discord4j.core.object.entity.Message.Flag#IS_COMPONENTS_V2}
  * @see <a href="https://discord.com/developers/docs/components/reference#thumbnail">Thumbnail</a>
  */
-public class Thumbnail extends Component<ThumbnailComponentData> implements ICanBeUsedAsAccessoryComponent {
+public class Thumbnail
+        extends Component<ThumbnailComponentData>
+        implements ICanBeUsedAsAccessoryComponent, ICanHaveDescription, ICanBeSpoiler, IHasMedia {
 
     /**
      * Creates a {@link Thumbnail}.
@@ -170,35 +176,34 @@ public class Thumbnail extends Component<ThumbnailComponentData> implements ICan
         super(data);
     }
 
-    /**
-     * Gets the media related to this thumbnail.
-     *
-     * @return An {@link UnfurledMediaItem}
-     */
-    public UnfurledMediaItem getMedia() {
-        return new UnfurledMediaItem(this.getData().media());
+    @Override
+    public Thumbnail withMedia(UnfurledMediaItem media) {
+        return this.create(builder -> builder.media(media.getData()));
     }
 
-    /**
-     * Gets the description for this thumbnail.
-     *
-     * @return The description
-     */
-    public Optional<String> getDescription() {
-        return this.getData().description().toOptional();
+    @Override
+    public Thumbnail withDescription(@Nullable String description) {
+        return this.create(builder -> builder.description(Possible.ofNullable(description)));
     }
 
-    /**
-     * Gets if this component is a spoiler.
-     *
-     * @return {@code true} if is spoiler, false otherwise
-     */
-    public boolean isSpoiler() {
-        return this.getData().spoiler().toOptional().orElse(false);
+    @Override
+    public Thumbnail withSpoiler() {
+        return this.create(builder -> builder.spoiler(true));
+    }
+
+    @Override
+    public Thumbnail withSpoiler(boolean spoiler) {
+        return this.create(builder -> builder.spoiler(spoiler));
     }
 
     @Override
     public Thumbnail withComponentId(@Nullable Integer componentId) {
-        return new Thumbnail(ThumbnailComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
+        return this.create(builder -> builder.id(Possible.ofNullable(componentId)));
+    }
+
+    private Thumbnail create(Consumer<ImmutableThumbnailComponentData.Builder> builderConsumer) {
+        ImmutableThumbnailComponentData.Builder dataBuilder = ThumbnailComponentData.builder().from(this.getData());
+        builderConsumer.accept(dataBuilder);
+        return new Thumbnail(dataBuilder.build());
     }
 }

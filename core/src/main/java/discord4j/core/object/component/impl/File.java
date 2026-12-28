@@ -17,14 +17,17 @@
 package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
-import discord4j.core.object.component.kind.BaseComponent;
+import discord4j.core.object.component.attribute.ICanBeSpoiler;
+import discord4j.core.object.component.impl.item.UnfurledMediaItem;
 import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
-import discord4j.core.object.component.impl.item.UnfurledMediaItem;
 import discord4j.discordjson.json.component.FileComponentData;
+import discord4j.discordjson.json.component.ImmutableFileComponentData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
+
+import java.util.function.Consumer;
 
 /**
  * A file component for message.
@@ -32,8 +35,9 @@ import org.jspecify.annotations.Nullable;
  * @apiNote This component require {@link discord4j.core.object.entity.Message.Flag#IS_COMPONENTS_V2}
  * @see <a href="https://discord.com/developers/docs/components/reference#file">File</a>
  */
-public class File extends Component<FileComponentData> implements TopLevelMessageComponent,
-        ICanBeUsedInContainerComponent, ICanBeUsedInCollapsibleComponent {
+public class File extends Component<FileComponentData>
+        implements TopLevelMessageComponent, ICanBeUsedInContainerComponent, ICanBeUsedInCollapsibleComponent,
+        ICanBeSpoiler {
 
     /**
      * Creates an {@code File} with the given {@code UnfurledMediaItem}.
@@ -117,17 +121,24 @@ public class File extends Component<FileComponentData> implements TopLevelMessag
         return new UnfurledMediaItem(this.getData().file());
     }
 
-    /**
-     * Gets if this component is a spoiler.
-     *
-     * @return {@code true} if is spoiler, false otherwise
-     */
-    public boolean isSpoiler() {
-        return this.getData().spoiler().toOptional().orElse(false);
+    @Override
+    public File withComponentId(@Nullable Integer componentId) {
+        return this.create(builder -> builder.id(Possible.ofNullable(componentId)));
     }
 
     @Override
-    public File withComponentId(@Nullable Integer componentId) {
-        return new File(FileComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
+    public File withSpoiler() {
+        return this.create(builder -> builder.spoiler(true));
+    }
+
+    @Override
+    public File withSpoiler(boolean spoiler) {
+        return this.create(builder -> builder.spoiler(spoiler));
+    }
+
+    private File create(Consumer<ImmutableFileComponentData.Builder> builderConsumer) {
+        ImmutableFileComponentData.Builder dataBuilder = FileComponentData.builder().from(this.getData());
+        builderConsumer.accept(dataBuilder);
+        return new File(dataBuilder.build());
     }
 }

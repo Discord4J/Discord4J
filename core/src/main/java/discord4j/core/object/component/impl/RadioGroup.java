@@ -17,20 +17,26 @@
 package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.attribute.ICanBeRequired;
+import discord4j.core.object.component.attribute.IHasCustomId;
+import discord4j.core.object.component.attribute.IHasValueInInteractions;
 import discord4j.core.object.component.impl.option.RadioGroupOption;
-import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
+import discord4j.core.object.component.util.ComponentUtil;
 import discord4j.discordjson.json.component.ImmutableRadioGroupComponentData;
 import discord4j.discordjson.json.component.RadioGroupComponentData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
-public class RadioGroup extends Component<RadioGroupComponentData> implements ICanBeUsedInLabelComponent {
+public class RadioGroup
+        extends Component<RadioGroupComponentData>
+        implements ICanBeUsedInLabelComponent, IHasCustomId, ICanBeRequired, IHasValueInInteractions {
 
     /**
      * Creates a radio group.
@@ -40,13 +46,10 @@ public class RadioGroup extends Component<RadioGroupComponentData> implements IC
      * @return A radio group with the given data.
      */
     public static RadioGroup of(String customId, List<RadioGroupOption> options) {
-        Objects.requireNonNull(options);
-        ImmutableRadioGroupComponentData.Builder builder = RadioGroupComponentData.builder()
-                .customId(customId);
-
-        builder.options(options.stream().map(RadioGroupOption::getData).collect(Collectors.toList()));
-
-        return new RadioGroup(builder.build());
+        return new RadioGroup(RadioGroupComponentData.builder()
+                .customId(customId)
+                .options(ComponentUtil.unwrap(options))
+                .build());
     }
 
     /**
@@ -56,15 +59,43 @@ public class RadioGroup extends Component<RadioGroupComponentData> implements IC
      * @param options  The options that can be selected in the radio group.
      * @return A radio group with the given data.
      */
-    public static RadioGroup of(int id, String customId, List<RadioGroupOption> options) {
-        Objects.requireNonNull(options);
-        ImmutableRadioGroupComponentData.Builder builder = RadioGroupComponentData.builder()
-                .id(id)
-                .customId(customId);
+    public static RadioGroup of(String customId, RadioGroupOption... options) {
+        return new RadioGroup(RadioGroupComponentData.builder()
+                .customId(customId)
+                .options(ComponentUtil.unwrap(options))
+                .build());
+    }
 
-        builder.options(options.stream().map(RadioGroupOption::getData).collect(Collectors.toList()));
+    /**
+     * Creates a radio group.
+     *
+     * @param componentId The component id
+     * @param customId A developer-defined identifier for the radio group.
+     * @param options  The options that can be selected in the radio group.
+     * @return A radio group with the given data.
+     */
+    public static RadioGroup of(int componentId, String customId, List<RadioGroupOption> options) {
+        return new RadioGroup(RadioGroupComponentData.builder()
+                .id(componentId)
+                .customId(customId)
+                .options(ComponentUtil.unwrap(options))
+                .build());
+    }
 
-        return new RadioGroup(builder.build());
+    /**
+     * Creates a radio group.
+     *
+     * @param componentId The component id
+     * @param customId A developer-defined identifier for the radio group.
+     * @param options  The options that can be selected in the radio group.
+     * @return A radio group with the given data.
+     */
+    public static RadioGroup of(int componentId, String customId, RadioGroupOption... options) {
+        return new RadioGroup(RadioGroupComponentData.builder()
+                .id(componentId)
+                .customId(customId)
+                .options(ComponentUtil.unwrap(options))
+                .build());
     }
 
     public static RadioGroup of(RadioGroupComponentData data) {
@@ -75,28 +106,81 @@ public class RadioGroup extends Component<RadioGroupComponentData> implements IC
         super(data);
     }
 
+    public List<RadioGroupOption> getOptions() {
+        return this.getData()
+                .options()
+                .stream()
+                .map(RadioGroupOption::of)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public RadioGroup withComponentId(@Nullable Integer componentId) {
+        return this.create(builder -> builder.id(Possible.ofNullable(componentId)));
+    }
+
     /**
-     * Gets the component value, if any. Can be present with an empty list if no value was selected.
+     * Creates a new radio group with the same data as this one, but with required set to true
      *
-     * @return the component's value
+     * @return A new required radio group with the same data as this one.
      */
-    public Optional<String> getValue() {
-        return getData().value().toOptional();
+    @Override
+    public RadioGroup withRequired() {
+        return this.create(builder -> builder.required(true));
     }
 
     /**
      * Creates a new radio group with the same data as this one, but depending on the value param it may be
      * required or not.
      *
-     * @param value True if the radio group should be required otherwise False.
+     * @param required True if the radio group should be required otherwise False.
      * @return A new possibly required radio group with the same data as this one.
      */
-    public RadioGroup required(boolean value) {
-        return of(RadioGroupComponentData.builder().from(getData()).required(value).build());
+    @Override
+    public RadioGroup withRequired(boolean required) {
+        return this.create(builder -> builder.required(required));
     }
 
     @Override
-    public RadioGroup withComponentId(@Nullable Integer componentId) {
-        return new RadioGroup(RadioGroupComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
+    public RadioGroup withCustomId(String customId) {
+        return this.create(builder -> builder.customId(customId));
+    }
+
+    public RadioGroup withOptions(List<RadioGroupOption> options) {
+        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+    }
+
+    public RadioGroup withOptions(RadioGroupOption... options) {
+        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+    }
+
+    public RadioGroup withAddedOptions(List<RadioGroupOption> optionsToAdd) {
+        List<RadioGroupOption> options = new ArrayList<>(this.getOptions());
+        options.addAll(optionsToAdd);
+        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+    }
+
+    public RadioGroup withAddedOptions(RadioGroupOption... optionsToAdd) {
+        List<RadioGroupOption> options = new ArrayList<>(this.getOptions());
+        options.addAll(Arrays.asList(optionsToAdd));
+        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+    }
+
+    public RadioGroup withRemovedOptions(List<RadioGroupOption> optionsToRemove) {
+        List<RadioGroupOption> options = new ArrayList<>(this.getOptions());
+        options.removeAll(optionsToRemove);
+        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+    }
+
+    public RadioGroup withRemovedOptions(RadioGroupOption... optionsToRemove) {
+        List<RadioGroupOption> options = new ArrayList<>(this.getOptions());
+        options.removeAll(Arrays.asList(optionsToRemove));
+        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+    }
+
+    private RadioGroup create(Consumer<ImmutableRadioGroupComponentData.Builder> builderConsumer) {
+        ImmutableRadioGroupComponentData.Builder dataBuilder = RadioGroupComponentData.builder().from(this.getData());
+        builderConsumer.accept(dataBuilder);
+        return new RadioGroup(dataBuilder.build());
     }
 }

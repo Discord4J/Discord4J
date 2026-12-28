@@ -1,16 +1,22 @@
 package discord4j.core.object.component.impl.option;
 
-import discord4j.core.object.component.impl.RadioGroup;
+import discord4j.core.object.component.attribute.ICanBeDefault;
+import discord4j.core.object.component.attribute.ICanHaveDescription;
+import discord4j.core.object.component.attribute.IHasLabel;
+import discord4j.core.object.component.attribute.IHasValue;
+import discord4j.core.object.component.kind.DataHolder;
+import discord4j.discordjson.json.component.ImmutableRadioGroupOptionData;
 import discord4j.discordjson.json.component.RadioGroupComponentData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Optional;
+import java.util.function.Consumer;
 
 /**
  * An option displayed in a radio group.
  */
-public class RadioGroupOption {
+public class RadioGroupOption implements DataHolder<RadioGroupComponentData.RadioGroupOptionData>,
+        IHasValue, IHasLabel, ICanHaveDescription, ICanBeDefault {
 
     /**
      * Creates a radio group option.
@@ -32,7 +38,7 @@ public class RadioGroupOption {
      * @param value A developer-defined identifier for the option.
      * @return A default radio group option with the given data.
      */
-    public static RadioGroupOption ofSelectedByDefault(String label, String value) {
+    public static RadioGroupOption ofDefault(String label, String value) {
         return of(label, value, null, true);
     }
 
@@ -58,8 +64,12 @@ public class RadioGroupOption {
      * @param description An optional description for the option
      * @return A default radio group option with the given data.
      */
-    public static RadioGroupOption ofSelectedByDefault(String label, String value, @Nullable String description) {
+    public static RadioGroupOption ofDefault(String label, String value, @Nullable String description) {
         return of(label, value, description, true);
+    }
+
+    public static RadioGroupOption of(RadioGroupComponentData.RadioGroupOptionData data) {
+        return new RadioGroupOption(data);
     }
 
     private static RadioGroupOption of(String label, String value, @Nullable String description,
@@ -78,44 +88,9 @@ public class RadioGroupOption {
         this.data = data;
     }
 
+    @Override
     public RadioGroupComponentData.RadioGroupOptionData getData() {
-        return data;
-    }
-
-    /**
-     * Gets the option's label.
-     *
-     * @return The option's label.
-     */
-    public String getLabel() {
-        return data.label();
-    }
-
-    /**
-     * Gets the option's value.
-     *
-     * @return The option's value.
-     */
-    public String getValue() {
-        return data.value();
-    }
-
-    /**
-     * Gets the option's description.
-     *
-     * @return The option's description.
-     */
-    public Optional<String> getDescription() {
-        return data.description().toOptional();
-    }
-
-    /**
-     * Gets whether the option is selected by default.
-     *
-     * @return Whether the option is selected by default.
-     */
-    public boolean isSelectedByDefault() {
-        return data.isDefault().toOptional().orElse(false);
+        return this.data;
     }
 
     /**
@@ -124,8 +99,9 @@ public class RadioGroupOption {
      * @param label The new label for the option.
      * @return A new option with the given label.
      */
+    @Override
     public RadioGroupOption withLabel(String label) {
-        return new RadioGroupOption(RadioGroupComponentData.RadioGroupOptionData.builder().from(data).label(label).build());
+        return this.create(builder -> builder.label(label));
     }
 
     /**
@@ -134,8 +110,9 @@ public class RadioGroupOption {
      * @param value The new value for the option.
      * @return A new option with the given value.
      */
+    @Override
     public RadioGroupOption withValue(String value) {
-        return new RadioGroupOption(RadioGroupComponentData.RadioGroupOptionData.builder().from(data).value(value).build());
+        return this.create(builder -> builder.value(value));
     }
 
     /**
@@ -144,18 +121,26 @@ public class RadioGroupOption {
      * @param description The additional description of the option.
      * @return A new option with the given description.
      */
-    public RadioGroupOption withDescription(String description) {
-        return new RadioGroupOption(RadioGroupComponentData.RadioGroupOptionData.builder().from(data).description(description).build());
+    @Override
+    public RadioGroupOption withDescription(@Nullable String description) {
+        return this.create(builder -> builder.description(Possible.ofNullable(description)));
     }
 
     /**
      * Creates a new possibly selected-by-default option with the same data as this one.
      *
-     * @param isSelectedByDefault Whether the option should be selected by default.
+     * @param isDefault Whether the option should be selected by default.
      * @return A new option with the given selected-by-default state.
      */
-    public RadioGroupOption withSelectedByDefault(boolean isSelectedByDefault) {
-        return new RadioGroupOption(RadioGroupComponentData.RadioGroupOptionData.builder().from(data).isDefault(isSelectedByDefault).build());
+    public RadioGroupOption withIsDefault(@Nullable Boolean isDefault) {
+        return this.create(builder -> builder.isDefault(isDefault));
+    }
+
+    private RadioGroupOption create(Consumer<ImmutableRadioGroupOptionData.Builder> builderConsumer) {
+        ImmutableRadioGroupOptionData.Builder dataBuilder =
+                RadioGroupComponentData.RadioGroupOptionData.builder().from(this.getData());
+        builderConsumer.accept(dataBuilder);
+        return new RadioGroupOption(dataBuilder.build());
     }
 
 }

@@ -16,15 +16,23 @@
  */
 package discord4j.core.object.component.impl.item;
 
+import discord4j.core.object.component.attribute.ICanBeSpoiler;
+import discord4j.core.object.component.attribute.ICanHaveNullableDescription;
+import discord4j.core.object.component.attribute.IHasMedia;
+import discord4j.core.object.component.kind.DataHolder;
+import discord4j.discordjson.json.ImmutableMediaGalleryItemData;
 import discord4j.discordjson.json.MediaGalleryItemData;
 import discord4j.discordjson.possible.Possible;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
+import java.util.function.Consumer;
 
 /**
  * Represents a Media Gallery item.
  */
-public class MediaGalleryItem {
+public class MediaGalleryItem implements DataHolder<MediaGalleryItemData>,
+        IHasMedia, ICanHaveNullableDescription, ICanBeSpoiler {
 
     /**
      * Creates an {@code MediaGalleryItem}.
@@ -98,24 +106,34 @@ public class MediaGalleryItem {
         this.data = data;
     }
 
+    @Override
     public MediaGalleryItemData getData() {
         return this.data;
     }
 
-    public UnfurledMediaItem getMedia() {
-        return new UnfurledMediaItem(this.getData().media());
+    @Override
+    public MediaGalleryItem withMedia(UnfurledMediaItem media) {
+        return this.create(builder -> builder.media(media.getData()));
     }
 
-    public Optional<String> getDescription() {
-        return Possible.flatOpt(this.getData().description());
+    @Override
+    public MediaGalleryItem withDescription(@Nullable String description) {
+        return this.create(builder -> builder.description(Possible.of(Optional.ofNullable(description))));
     }
 
-    /**
-     * Gets if this component is a spoiler.
-     *
-     * @return {@code true} if is spoiler, false otherwise
-     */
-    public boolean isSpoiler() {
-        return this.getData().spoiler().toOptional().orElse(false);
+    @Override
+    public MediaGalleryItem withSpoiler() {
+        return this.create(builder -> builder.spoiler(true));
+    }
+
+    @Override
+    public MediaGalleryItem withSpoiler(boolean spoiler) {
+        return this.create(builder -> builder.spoiler(spoiler));
+    }
+
+    private MediaGalleryItem create(Consumer<ImmutableMediaGalleryItemData.Builder> builderConsumer) {
+        ImmutableMediaGalleryItemData.Builder dataBuilder = MediaGalleryItemData.builder().from(this.getData());
+        builderConsumer.accept(dataBuilder);
+        return new MediaGalleryItem(dataBuilder.build());
     }
 }

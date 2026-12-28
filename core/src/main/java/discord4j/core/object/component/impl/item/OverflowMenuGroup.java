@@ -16,6 +16,7 @@
  */
 package discord4j.core.object.component.impl.item;
 
+import discord4j.core.object.component.attribute.ICanHaveLabel;
 import discord4j.core.object.component.kind.DataHolder;
 import discord4j.core.object.component.util.ComponentUtil;
 import discord4j.discordjson.json.component.ImmutableOverflowMenuGroupData;
@@ -30,7 +31,7 @@ import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
-public class OverflowMenuGroup implements DataHolder<OverflowMenuGroupData> {
+public class OverflowMenuGroup implements DataHolder<OverflowMenuGroupData>, ICanHaveLabel {
 
     public static OverflowMenuGroup of(OverflowMenuGroupData data) {
         return new OverflowMenuGroup(data);
@@ -61,10 +62,6 @@ public class OverflowMenuGroup implements DataHolder<OverflowMenuGroupData> {
         return this.data;
     }
 
-    public Optional<String> getLabel() {
-        return this.data.label().toOptional();
-    }
-
     public List<MenuActionItem> getItems() {
         return this.data.components()
                 .stream()
@@ -72,6 +69,7 @@ public class OverflowMenuGroup implements DataHolder<OverflowMenuGroupData> {
                 .collect(Collectors.toList());
     }
 
+    @Override
     public OverflowMenuGroup withLabel(@Nullable String label) {
         return this.create(builder -> builder.label(Possible.ofNullable(label)));
     }

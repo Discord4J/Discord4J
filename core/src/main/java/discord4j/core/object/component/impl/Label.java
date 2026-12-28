@@ -17,14 +17,21 @@
 package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.attribute.ICanHaveDescription;
+import discord4j.core.object.component.attribute.IHasLabel;
 import discord4j.core.object.component.kind.LayoutComponent;
 import discord4j.core.object.component.kind.TopLevelModalComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
+import discord4j.discordjson.json.component.ImmutableLabelComponentData;
 import discord4j.discordjson.json.component.LabelComponentData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
-public class Label extends Component<LabelComponentData> implements TopLevelModalComponent {
+import java.util.function.Consumer;
+
+public class Label
+        extends Component<LabelComponentData>
+        implements TopLevelModalComponent, IHasLabel, ICanHaveDescription {
 
     /**
      * Creates a {@link Label} with the given component.
@@ -89,19 +96,6 @@ public class Label extends Component<LabelComponentData> implements TopLevelModa
     }
 
     /**
-     * Create a new {@link Label} instance from {@code this}, using a given component.
-     *
-     * @param component the child component to be replaced
-     * @return a {@link Label} containing the new component
-     */
-    public Label withComponent(ICanBeUsedInLabelComponent component) {
-        return new Label(LabelComponentData.builder()
-                .from(getData())
-                .component(component.getData())
-                .build());
-    }
-
-    /**
      * Get the component of this {@link LayoutComponent}
      *
      * @return The component of this component
@@ -112,6 +106,32 @@ public class Label extends Component<LabelComponentData> implements TopLevelModa
 
     @Override
     public Label withComponentId(@Nullable Integer componentId) {
-        return new Label(LabelComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
+        return this.create(builder -> builder.id(Possible.ofNullable(componentId)));
+    }
+
+    /**
+     * Create a new {@link Label} instance from {@code this}, using a given component.
+     *
+     * @param component the child component to be replaced
+     * @return a {@link Label} containing the new component
+     */
+    public Label withComponent(ICanBeUsedInLabelComponent component) {
+        return this.create(builder -> builder.component(component.getData()));
+    }
+
+    @Override
+    public Label withDescription(@Nullable String description) {
+        return this.create(builder -> builder.description(Possible.ofNullable(description)));
+    }
+
+    @Override
+    public Label withLabel(String label) {
+        return this.create(builder -> builder.label(label));
+    }
+
+    private Label create(Consumer<ImmutableLabelComponentData.Builder> builderConsumer) {
+        ImmutableLabelComponentData.Builder dataBuilder = LabelComponentData.builder().from(this.getData());
+        builderConsumer.accept(dataBuilder);
+        return new Label(dataBuilder.build());
     }
 }

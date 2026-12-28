@@ -17,6 +17,7 @@
 package discord4j.core.object.component.impl.layout;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.attribute.IHasChildsComponent;
 import discord4j.core.object.component.impl.Button;
 import discord4j.core.object.component.impl.TextDisplay;
 import discord4j.core.object.component.impl.Thumbnail;
@@ -28,6 +29,7 @@ import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInSectionComponent;
 import discord4j.discordjson.json.component.SectionComponentData;
+import discord4j.discordjson.json.component.attribute.IHasChildsComponentData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
@@ -49,7 +51,7 @@ import java.util.stream.Stream;
  * @see <a href="https://discord.com/developers/docs/components/reference#section">Section</a>
  */
 public class Section extends LayoutComponent<SectionComponentData>
-        implements TopLevelMessageComponent, ICanBeUsedInContainerComponent, ICanBeUsedInCollapsibleComponent {
+        implements TopLevelMessageComponent, ICanBeUsedInContainerComponent, ICanBeUsedInCollapsibleComponent, IHasChildsComponent {
 
     /**
      * Creates a {@link Section} with the given components.
