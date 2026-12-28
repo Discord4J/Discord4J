@@ -334,6 +334,8 @@ public class DispatchHandlers implements DispatchEventMapper {
                     case SELECT_MENU_MENTIONABLE:
                     case SELECT_MENU_CHANNEL:
                         return Mono.just(new SelectMenuInteractionEvent(gateway, context.getShardInfo(), interaction));
+                    case MENU_ACTION_ITEM:
+                        return Mono.just(new ActionMenuItemInteractionEvent(gateway, context.getShardInfo(), interaction));
                     default:
                         return Mono.just(new ComponentInteractionEvent(gateway, context.getShardInfo(), interaction));
                 }
