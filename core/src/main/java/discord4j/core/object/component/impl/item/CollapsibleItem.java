@@ -1,19 +1,24 @@
 package discord4j.core.object.component.impl.item;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.attribute.ICanBeExpanded;
+import discord4j.core.object.component.attribute.ICanHaveDescription;
+import discord4j.core.object.component.attribute.IHasChildsComponent;
+import discord4j.core.object.component.attribute.IHasLabel;
 import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.kind.DataHolder;
 import discord4j.core.object.component.kind.LayoutComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.util.ComponentUtil;
 import discord4j.discordjson.json.component.CollapsibleItemData;
+import discord4j.discordjson.json.component.ImmutableCollapsibleItemData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 /**
@@ -22,7 +27,8 @@ import java.util.stream.Collectors;
  * @see
  * <a href="https://docs.discord.com/developers/components/reference#collapsible-collapsible-item-structure">Collapsible item</a>
  */
-public class CollapsibleItem implements DataHolder<CollapsibleItemData> {
+public class CollapsibleItem implements DataHolder<CollapsibleItemData>, IHasLabel, ICanHaveDescription,
+        IHasChildsComponent, ICanBeExpanded {
 
     /**
      * Build a {@link CollapsibleItem} from raw data
@@ -85,7 +91,7 @@ public class CollapsibleItem implements DataHolder<CollapsibleItemData> {
      * @return A new {@link CollapsibleItem}
      */
     public CollapsibleItem withLabel(String label) {
-        return new CollapsibleItem(CollapsibleItemData.builder().from(this.data).label(label).build());
+        return this.create(builder -> builder.label(label));
     }
 
     /**
@@ -95,7 +101,17 @@ public class CollapsibleItem implements DataHolder<CollapsibleItemData> {
      * @return A new {@link CollapsibleItem}
      */
     public CollapsibleItem withDescription(@Nullable String description) {
-        return new CollapsibleItem(CollapsibleItemData.builder().from(this.data).description(Possible.ofNullable(description)).build());
+        return this.create(builder -> builder.description(Possible.ofNullable(description)));
+    }
+
+    /**
+     * Build a {@link CollapsibleItem} from the current with a new expanded state
+     *
+     * @return A new {@link CollapsibleItem}
+     */
+    @Override
+    public CollapsibleItem withExpanded() {
+        return this.create(builder -> builder.expanded(true));
     }
 
     /**
@@ -105,7 +121,7 @@ public class CollapsibleItem implements DataHolder<CollapsibleItemData> {
      * @return A new {@link CollapsibleItem}
      */
     public CollapsibleItem withExpanded(boolean expanded) {
-        return new CollapsibleItem(CollapsibleItemData.builder().from(this.data).expanded(expanded).build());
+        return this.create(builder -> builder.expanded(expanded));
     }
 
     /**
@@ -115,10 +131,7 @@ public class CollapsibleItem implements DataHolder<CollapsibleItemData> {
      * @return A new {@link CollapsibleItem}
      */
     public CollapsibleItem withComponents(ICanBeUsedInCollapsibleComponent... components) {
-        return new CollapsibleItem(CollapsibleItemData.builder()
-                .from(this.data)
-                .components(ComponentUtil.unwrap(components))
-                .build());
+        return this.create(builder -> builder.components(ComponentUtil.unwrap(components)));
     }
 
     /**
@@ -128,10 +141,7 @@ public class CollapsibleItem implements DataHolder<CollapsibleItemData> {
      * @return A new {@link CollapsibleItem}
      */
     public CollapsibleItem withComponents(List<? extends ICanBeUsedInCollapsibleComponent> components) {
-        return new CollapsibleItem(CollapsibleItemData.builder()
-                .from(this.data)
-                .components(ComponentUtil.unwrap(components))
-                .build());
+        return this.create(builder -> builder.components(ComponentUtil.unwrap(components)));
     }
 
     /**
@@ -143,10 +153,7 @@ public class CollapsibleItem implements DataHolder<CollapsibleItemData> {
     public CollapsibleItem withAddedComponents(ICanBeUsedInCollapsibleComponent... componentsToAdd) {
         List<BaseComponent> components = new ArrayList<>(this.getChildren());
         components.addAll(Arrays.asList(componentsToAdd));
-        return new CollapsibleItem(CollapsibleItemData.builder()
-                .from(this.data)
-                .components(ComponentUtil.unwrap(components))
-                .build());
+        return this.create(builder -> builder.components(ComponentUtil.unwrap(components)));
     }
 
     /**
@@ -158,10 +165,7 @@ public class CollapsibleItem implements DataHolder<CollapsibleItemData> {
     public CollapsibleItem withAddedComponents(List<? extends ICanBeUsedInCollapsibleComponent> componentsToAdd) {
         List<BaseComponent> components = new ArrayList<>(this.getChildren());
         components.addAll(componentsToAdd);
-        return new CollapsibleItem(CollapsibleItemData.builder()
-                .from(this.data)
-                .components(ComponentUtil.unwrap(components))
-                .build());
+        return this.create(builder -> builder.components(ComponentUtil.unwrap(components)));
     }
 
     /**
@@ -173,10 +177,7 @@ public class CollapsibleItem implements DataHolder<CollapsibleItemData> {
     public CollapsibleItem withRemovedComponents(ICanBeUsedInCollapsibleComponent... componentsToRemove) {
         List<BaseComponent> components = new ArrayList<>(this.getChildren());
         components.removeAll(Arrays.asList(componentsToRemove));
-        return new CollapsibleItem(CollapsibleItemData.builder()
-                .from(this.data)
-                .components(ComponentUtil.unwrap(components))
-                .build());
+        return this.create(builder -> builder.components(ComponentUtil.unwrap(components)));
     }
 
     /**
@@ -188,37 +189,7 @@ public class CollapsibleItem implements DataHolder<CollapsibleItemData> {
     public CollapsibleItem withRemovedComponents(List<? extends ICanBeUsedInCollapsibleComponent> componentsToRemove) {
         List<BaseComponent> components = new ArrayList<>(this.getChildren());
         components.removeAll(componentsToRemove);
-        return new CollapsibleItem(CollapsibleItemData.builder()
-                .from(this.data)
-                .components(ComponentUtil.unwrap(components))
-                .build());
-    }
-
-    /**
-     * Get the item label
-     *
-     * @return The item label
-     */
-    public String getLabel() {
-        return this.data.label();
-    }
-
-    /**
-     * Get the item description, if present
-     *
-     * @return An {@link Optional} containing the item description if present, or an empty {@link Optional}
-     */
-    public Optional<String> getDescription() {
-        return this.data.description().toOptional();
-    }
-
-    /**
-     * Get if this item is expanded by default
-     *
-     * @return If this item is expanded by default
-     */
-    public boolean isExpanded() {
-        return this.data.expanded().toOptional().orElse(false);
+        return this.create(builder -> builder.components(ComponentUtil.unwrap(components)));
     }
 
     /**
@@ -251,5 +222,11 @@ public class CollapsibleItem implements DataHolder<CollapsibleItemData> {
         }
 
         return components;
+    }
+
+    private CollapsibleItem create(Consumer<ImmutableCollapsibleItemData.Builder> builderConsumer) {
+        ImmutableCollapsibleItemData.Builder dataBuilder = CollapsibleItemData.builder().from(this.getData());
+        builderConsumer.accept(dataBuilder);
+        return new CollapsibleItem(dataBuilder.build());
     }
 }
