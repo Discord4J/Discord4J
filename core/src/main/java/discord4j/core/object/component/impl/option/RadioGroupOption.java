@@ -4,6 +4,7 @@ import discord4j.core.object.component.attribute.ICanBeDefault;
 import discord4j.core.object.component.attribute.ICanHaveDescription;
 import discord4j.core.object.component.attribute.IHasLabel;
 import discord4j.core.object.component.attribute.IHasValue;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.kind.DataHolder;
 import discord4j.discordjson.json.component.ImmutableRadioGroupOptionData;
 import discord4j.discordjson.json.component.RadioGroupComponentData;
@@ -16,6 +17,7 @@ import java.util.function.Consumer;
  * An option displayed in a radio group.
  */
 public class RadioGroupOption implements DataHolder<RadioGroupComponentData.RadioGroupOptionData>,
+        IMutable<RadioGroupOption, RadioGroupComponentData.RadioGroupOptionData.Builder>,
         IHasValue, IHasLabel, ICanHaveDescription, ICanBeDefault {
 
     /**
@@ -136,8 +138,9 @@ public class RadioGroupOption implements DataHolder<RadioGroupComponentData.Radi
         return this.create(builder -> builder.isDefault(isDefault));
     }
 
-    private RadioGroupOption create(Consumer<ImmutableRadioGroupOptionData.Builder> builderConsumer) {
-        ImmutableRadioGroupOptionData.Builder dataBuilder =
+    @Override
+    public RadioGroupOption mutate(Consumer<RadioGroupComponentData.RadioGroupOptionData.Builder> builderConsumer) {
+        RadioGroupComponentData.RadioGroupOptionData.Builder dataBuilder =
                 RadioGroupComponentData.RadioGroupOptionData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new RadioGroupOption(dataBuilder.build());

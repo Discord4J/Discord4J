@@ -18,6 +18,7 @@ package discord4j.core.object.component.impl.layout;
 
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.attribute.IHasChildsComponent;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.Button;
 import discord4j.core.object.component.impl.TextDisplay;
 import discord4j.core.object.component.impl.Thumbnail;
@@ -36,6 +37,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -51,7 +53,8 @@ import java.util.stream.Stream;
  * @see <a href="https://discord.com/developers/docs/components/reference#section">Section</a>
  */
 public class Section extends LayoutComponent<SectionComponentData>
-        implements TopLevelMessageComponent, ICanBeUsedInContainerComponent, ICanBeUsedInCollapsibleComponent, IHasChildsComponent {
+        implements TopLevelMessageComponent, ICanBeUsedInContainerComponent, ICanBeUsedInCollapsibleComponent, IHasChildsComponent,
+        IMutable<Section, SectionComponentData.Builder> {
 
     /**
      * Creates a {@link Section} with the given components.
@@ -234,5 +237,12 @@ public class Section extends LayoutComponent<SectionComponentData>
     @Override
     public Section withComponentId(@Nullable Integer componentId) {
         return new Section(SectionComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
+    }
+
+    @Override
+    public Section mutate(Consumer<SectionComponentData.Builder> builderConsumer) {
+        SectionComponentData.Builder dataBuilder = SectionComponentData.builder().from(this.getData());
+        builderConsumer.accept(dataBuilder);
+        return new Section(dataBuilder.build());
     }
 }

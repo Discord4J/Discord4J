@@ -19,6 +19,7 @@ package discord4j.core.object.component.impl.layout;
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.attribute.ICanBeSpoiler;
 import discord4j.core.object.component.attribute.IHasChildsComponent;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.File;
 import discord4j.core.object.component.impl.MediaGallery;
 import discord4j.core.object.component.impl.TextDisplay;
@@ -58,7 +59,8 @@ import java.util.function.Consumer;
  */
 public class Container
         extends LayoutComponent<ContainerComponentData>
-        implements TopLevelMessageComponent, IHasChildsComponent, ICanBeSpoiler {
+        implements TopLevelMessageComponent, IHasChildsComponent, ICanBeSpoiler,
+        IMutable<Container, ContainerComponentData.Builder> {
 
     /**
      * Creates a {@link Container} with the given components.
@@ -350,8 +352,9 @@ public class Container
         return this.create(builder -> builder.id(Possible.ofNullable(componentId)));
     }
 
-    private Container create(Consumer<ImmutableContainerComponentData.Builder> builderConsumer) {
-        ImmutableContainerComponentData.Builder dataBuilder = ContainerComponentData.builder().from(this.getData());
+    @Override
+    public Container mutate(Consumer<ContainerComponentData.Builder> builderConsumer) {
+        ContainerComponentData.Builder dataBuilder = ContainerComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new Container(dataBuilder.build());
     }

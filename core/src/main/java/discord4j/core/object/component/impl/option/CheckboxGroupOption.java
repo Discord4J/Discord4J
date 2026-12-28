@@ -20,9 +20,9 @@ import discord4j.core.object.component.attribute.ICanBeDefault;
 import discord4j.core.object.component.attribute.ICanHaveDescription;
 import discord4j.core.object.component.attribute.IHasLabel;
 import discord4j.core.object.component.attribute.IHasValue;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.kind.DataHolder;
 import discord4j.discordjson.json.component.CheckboxGroupComponentData;
-import discord4j.discordjson.json.component.ImmutableCheckboxGroupOptionData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
@@ -32,8 +32,9 @@ import java.util.function.Consumer;
 /**
  * An option displayed in a checkbox group.
  */
-public class CheckboxGroupOption implements DataHolder<CheckboxGroupComponentData.CheckboxGroupOptionData>, IHasValue,
-        IHasLabel, ICanHaveDescription, ICanBeDefault {
+public class CheckboxGroupOption implements DataHolder<CheckboxGroupComponentData.CheckboxGroupOptionData>,
+        IMutable<CheckboxGroupOption, CheckboxGroupComponentData.CheckboxGroupOptionData.Builder>,
+        IHasValue, IHasLabel, ICanHaveDescription, ICanBeDefault {
 
     /**
      * Creates a checkbox group option.
@@ -113,8 +114,9 @@ public class CheckboxGroupOption implements DataHolder<CheckboxGroupComponentDat
         return this.create(builder -> builder.description(Possible.ofNullable(description)));
     }
 
-    private CheckboxGroupOption create(Consumer<ImmutableCheckboxGroupOptionData.Builder> builderConsumer) {
-        ImmutableCheckboxGroupOptionData.Builder dataBuilder =
+    @Override
+    public CheckboxGroupOption mutate(Consumer<CheckboxGroupComponentData.CheckboxGroupOptionData.Builder> builderConsumer) {
+        CheckboxGroupComponentData.CheckboxGroupOptionData.Builder dataBuilder =
                 CheckboxGroupComponentData.CheckboxGroupOptionData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new CheckboxGroupOption(dataBuilder.build());

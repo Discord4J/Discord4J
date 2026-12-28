@@ -17,10 +17,9 @@
 package discord4j.core.object.component.impl.selectmenu;
 
 import discord4j.common.util.Snowflake;
-import discord4j.core.object.component.kind.BaseComponent;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.discordjson.Id;
 import discord4j.discordjson.json.SelectDefaultValueData;
-import discord4j.discordjson.json.component.ImmutableRoleSelectComponentData;
 import discord4j.discordjson.json.component.RoleSelectComponentData;
 
 import java.util.Arrays;
@@ -34,7 +33,8 @@ import java.util.stream.Collectors;
  *
  * @see <a href="https://docs.discord.com/developers/components/reference#role-select">Discord documentation</a>
  */
-public class RoleSelectMenu extends BaseSelectMenu<RoleSelectComponentData> {
+public class RoleSelectMenu extends BaseSelectMenu<RoleSelectComponentData>
+        implements IMutable<RoleSelectMenu, RoleSelectComponentData.Builder> {
 
     public static final String DEFAULT_VALUE_DATA_TYPE = "role";
 
@@ -280,8 +280,9 @@ public class RoleSelectMenu extends BaseSelectMenu<RoleSelectComponentData> {
     }
     //endregion
 
-    private RoleSelectMenu create(Consumer<ImmutableRoleSelectComponentData.Builder> builderConsumer) {
-        ImmutableRoleSelectComponentData.Builder dataBuilder = RoleSelectComponentData.builder().from(this.getData());
+    @Override
+    public RoleSelectMenu mutate(Consumer<RoleSelectComponentData.Builder> builderConsumer) {
+        RoleSelectComponentData.Builder dataBuilder = RoleSelectComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new RoleSelectMenu(dataBuilder.build());
     }

@@ -17,9 +17,9 @@
 package discord4j.core.object.component.impl.selectmenu;
 
 import discord4j.common.util.Snowflake;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.discordjson.Id;
 import discord4j.discordjson.json.SelectDefaultValueData;
-import discord4j.discordjson.json.component.ImmutableMentionableSelectComponentData;
 import discord4j.discordjson.json.component.MentionableSelectComponentData;
 
 import java.util.Arrays;
@@ -33,7 +33,8 @@ import java.util.stream.Collectors;
  *
  * @see <a href="https://docs.discord.com/developers/components/reference#mentionable-select">Discord documentation</a>
  */
-public class MentionableSelectMenu extends BaseSelectMenu<MentionableSelectComponentData> {
+public class MentionableSelectMenu extends BaseSelectMenu<MentionableSelectComponentData>
+        implements IMutable<MentionableSelectMenu, MentionableSelectComponentData.Builder> {
 
     /**
      * Construct a new {@link MentionableSelectMenu} with the provided custom id
@@ -478,8 +479,9 @@ public class MentionableSelectMenu extends BaseSelectMenu<MentionableSelectCompo
     }
     //endregion
 
-    private MentionableSelectMenu create(Consumer<ImmutableMentionableSelectComponentData.Builder> builderConsumer) {
-        ImmutableMentionableSelectComponentData.Builder dataBuilder =
+    @Override
+    public MentionableSelectMenu mutate(Consumer<MentionableSelectComponentData.Builder> builderConsumer) {
+        MentionableSelectComponentData.Builder dataBuilder =
                 MentionableSelectComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new MentionableSelectMenu(dataBuilder.build());

@@ -20,6 +20,7 @@ import discord4j.core.object.component.Component;
 import discord4j.core.object.component.attribute.ICanBeSpoiler;
 import discord4j.core.object.component.attribute.ICanHaveDescription;
 import discord4j.core.object.component.attribute.IHasMedia;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.item.UnfurledMediaItem;
 import discord4j.core.object.component.usage.ICanBeUsedAsAccessoryComponent;
 import discord4j.discordjson.json.component.ImmutableThumbnailComponentData;
@@ -37,7 +38,8 @@ import java.util.function.Consumer;
  */
 public class Thumbnail
         extends Component<ThumbnailComponentData>
-        implements ICanBeUsedAsAccessoryComponent, ICanHaveDescription, ICanBeSpoiler, IHasMedia {
+        implements ICanBeUsedAsAccessoryComponent, ICanHaveDescription, ICanBeSpoiler, IHasMedia,
+        IMutable<Thumbnail, ThumbnailComponentData.Builder> {
 
     /**
      * Creates a {@link Thumbnail}.
@@ -201,8 +203,9 @@ public class Thumbnail
         return this.create(builder -> builder.id(Possible.ofNullable(componentId)));
     }
 
-    private Thumbnail create(Consumer<ImmutableThumbnailComponentData.Builder> builderConsumer) {
-        ImmutableThumbnailComponentData.Builder dataBuilder = ThumbnailComponentData.builder().from(this.getData());
+    @Override
+    public Thumbnail mutate(Consumer<ThumbnailComponentData.Builder> builderConsumer) {
+        ThumbnailComponentData.Builder dataBuilder = ThumbnailComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new Thumbnail(dataBuilder.build());
     }

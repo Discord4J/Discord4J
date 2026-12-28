@@ -16,9 +16,8 @@
  */
 package discord4j.core.object.component.impl.selectmenu;
 
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.option.StringSelectOption;
-import discord4j.core.object.component.kind.BaseComponent;
-import discord4j.discordjson.json.component.ImmutableStringSelectComponentData;
 import discord4j.discordjson.json.component.StringSelectComponentData;
 
 import java.util.Arrays;
@@ -31,7 +30,8 @@ import java.util.stream.Collectors;
  *
  * @see <a href="https://docs.discord.com/developers/components/reference#string-select">Discord documentation</a>
  */
-public class StringSelectMenu extends BaseSelectMenu<StringSelectComponentData> {
+public class StringSelectMenu extends BaseSelectMenu<StringSelectComponentData>
+        implements IMutable<StringSelectMenu, StringSelectComponentData.Builder> {
 
     /**
      * Construct a new {@link StringSelectMenu} with the provided custom id
@@ -227,9 +227,9 @@ public class StringSelectMenu extends BaseSelectMenu<StringSelectComponentData> 
     }
     //endregion
 
-    private StringSelectMenu create(Consumer<ImmutableStringSelectComponentData.Builder> builderConsumer) {
-        ImmutableStringSelectComponentData.Builder dataBuilder =
-                StringSelectComponentData.builder().from(this.getData());
+    @Override
+    public StringSelectMenu mutate(Consumer<StringSelectComponentData.Builder> builderConsumer) {
+        StringSelectComponentData.Builder dataBuilder = StringSelectComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new StringSelectMenu(dataBuilder.build());
     }

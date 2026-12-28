@@ -1,18 +1,20 @@
 package discord4j.core.object.component.impl.item.menu_action;
 
 import discord4j.core.object.component.attribute.ICanHaveCustomId;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.data.MenuActionItemStyle;
 import discord4j.core.object.component.impl.item.MenuActionItem;
 import discord4j.core.object.component.kind.ActionComponent;
 import discord4j.core.object.emoji.Emoji;
-import discord4j.discordjson.json.component.ImmutableMenuActionItemComponentData;
 import discord4j.discordjson.json.component.MenuActionItemComponentData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
-public class ActionMenuActionItem extends MenuActionItem implements ActionComponent, ICanHaveCustomId {
+public class ActionMenuActionItem extends MenuActionItem
+        implements IMutable<ActionMenuActionItem, MenuActionItemComponentData.Builder>, ActionComponent,
+        ICanHaveCustomId {
 
     public static ActionMenuActionItem of(MenuActionItemComponentData data) {
         return new ActionMenuActionItem(data);
@@ -67,10 +69,10 @@ public class ActionMenuActionItem extends MenuActionItem implements ActionCompon
         return this.create(builder -> builder.disabled(disabled));
     }
 
-    private ActionMenuActionItem create(Consumer<ImmutableMenuActionItemComponentData.Builder> builderConsumer) {
-        ImmutableMenuActionItemComponentData.Builder dataBuilder =
-                MenuActionItemComponentData.builder().from(this.getData());
-        builderConsumer.accept(dataBuilder);
+    @Override
+    public ActionMenuActionItem mutate(Consumer<MenuActionItemComponentData.Builder> builderMutator) {
+        MenuActionItemComponentData.Builder dataBuilder = MenuActionItemComponentData.builder().from(this.getData());
+        builderMutator.accept(dataBuilder);
         return new ActionMenuActionItem(dataBuilder.build());
     }
 }

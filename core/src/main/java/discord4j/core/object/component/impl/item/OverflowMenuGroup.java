@@ -17,9 +17,9 @@
 package discord4j.core.object.component.impl.item;
 
 import discord4j.core.object.component.attribute.ICanHaveLabel;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.kind.DataHolder;
 import discord4j.core.object.component.util.ComponentUtil;
-import discord4j.discordjson.json.component.ImmutableOverflowMenuGroupData;
 import discord4j.discordjson.json.component.OverflowMenuGroupData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
@@ -27,11 +27,11 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
-public class OverflowMenuGroup implements DataHolder<OverflowMenuGroupData>, ICanHaveLabel {
+public class OverflowMenuGroup implements DataHolder<OverflowMenuGroupData>,
+        IMutable<OverflowMenuGroup, OverflowMenuGroupData.Builder>, ICanHaveLabel {
 
     public static OverflowMenuGroup of(OverflowMenuGroupData data) {
         return new OverflowMenuGroup(data);
@@ -106,9 +106,9 @@ public class OverflowMenuGroup implements DataHolder<OverflowMenuGroupData>, ICa
         return this.create(builder -> builder.components(ComponentUtil.unwrapC(newItems)));
     }
 
-    private OverflowMenuGroup create(Consumer<ImmutableOverflowMenuGroupData.Builder> builderConsumer) {
-        ImmutableOverflowMenuGroupData.Builder dataBuilder =
-                OverflowMenuGroupData.builder().from(this.getData());
+    @Override
+    public OverflowMenuGroup mutate(Consumer<OverflowMenuGroupData.Builder> builderConsumer) {
+        OverflowMenuGroupData.Builder dataBuilder = OverflowMenuGroupData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new OverflowMenuGroup(dataBuilder.build());
     }

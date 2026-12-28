@@ -19,11 +19,11 @@ package discord4j.core.object.component.impl.button;
 import discord4j.core.object.component.attribute.ICanHaveEmoji;
 import discord4j.core.object.component.attribute.ICanHaveLabel;
 import discord4j.core.object.component.attribute.ICanHaveUrl;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.Button;
 import discord4j.core.object.component.impl.data.ButtonStyle;
 import discord4j.core.object.emoji.Emoji;
 import discord4j.discordjson.json.component.ButtonComponentData;
-import discord4j.discordjson.json.component.ImmutableButtonComponentData;
 
 import java.util.function.Consumer;
 
@@ -32,7 +32,7 @@ import java.util.function.Consumer;
  */
 public class LinkButton
         extends Button
-        implements ICanHaveLabel, ICanHaveEmoji, ICanHaveUrl {
+        implements IMutable<LinkButton, ButtonComponentData.Builder>, ICanHaveLabel, ICanHaveEmoji, ICanHaveUrl {
 
     public static LinkButton of(String url) {
         return new LinkButton(url);
@@ -84,9 +84,10 @@ public class LinkButton
         throw new UnsupportedOperationException();
     }
 
-    private LinkButton create(Consumer<ImmutableButtonComponentData.Builder> builderConsumer) {
-        ImmutableButtonComponentData.Builder dataBuilder = ButtonComponentData.builder().from(this.getData());
-        builderConsumer.accept(dataBuilder);
+    @Override
+    public LinkButton mutate(Consumer<ButtonComponentData.Builder> builderMutator) {
+        ButtonComponentData.Builder dataBuilder = ButtonComponentData.builder().from(this.getData());
+        builderMutator.accept(dataBuilder);
         return new LinkButton(dataBuilder.build());
     }
 }

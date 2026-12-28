@@ -18,14 +18,18 @@ package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.attribute.ICanBeDefault;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.discordjson.json.component.CheckboxComponentData;
+import discord4j.discordjson.json.component.CheckboxGroupComponentData;
 import discord4j.discordjson.json.component.ImmutableCheckboxComponentData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
+import java.util.function.Consumer;
+
 public class Checkbox extends Component<CheckboxComponentData>
-        implements ICanBeUsedInLabelComponent, ICanBeDefault {
+        implements IMutable<Checkbox, CheckboxComponentData.Builder>, ICanBeUsedInLabelComponent, ICanBeDefault {
 
     /**
      * Creates a checkbox.
@@ -114,5 +118,12 @@ public class Checkbox extends Component<CheckboxComponentData>
     @Override
     public Checkbox withIsDefault(@Nullable Boolean isDefault) {
         return new Checkbox(CheckboxComponentData.builder().from(this.getData()).isDefault(Possible.ofNullable(isDefault)).build());
+    }
+
+    @Override
+    public Checkbox mutate(Consumer<CheckboxComponentData.Builder> builderConsumer) {
+        CheckboxComponentData.Builder dataBuilder = CheckboxComponentData.builder().from(this.getData());
+        builderConsumer.accept(dataBuilder);
+        return new Checkbox(dataBuilder.build());
     }
 }

@@ -20,6 +20,7 @@ import discord4j.core.object.component.Component;
 import discord4j.core.object.component.attribute.ICanBeRequired;
 import discord4j.core.object.component.attribute.IHasCustomId;
 import discord4j.core.object.component.attribute.IHasValueInInteractions;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.option.RadioGroupOption;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.core.object.component.util.ComponentUtil;
@@ -36,7 +37,8 @@ import java.util.stream.Collectors;
 
 public class RadioGroup
         extends Component<RadioGroupComponentData>
-        implements ICanBeUsedInLabelComponent, IHasCustomId, ICanBeRequired, IHasValueInInteractions {
+        implements IMutable<RadioGroup, RadioGroupComponentData.Builder>,
+        ICanBeUsedInLabelComponent, IHasCustomId, ICanBeRequired, IHasValueInInteractions {
 
     /**
      * Creates a radio group.
@@ -178,8 +180,9 @@ public class RadioGroup
         return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
-    private RadioGroup create(Consumer<ImmutableRadioGroupComponentData.Builder> builderConsumer) {
-        ImmutableRadioGroupComponentData.Builder dataBuilder = RadioGroupComponentData.builder().from(this.getData());
+    @Override
+    public RadioGroup mutate(Consumer<RadioGroupComponentData.Builder> builderConsumer) {
+        RadioGroupComponentData.Builder dataBuilder = RadioGroupComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new RadioGroup(dataBuilder.build());
     }

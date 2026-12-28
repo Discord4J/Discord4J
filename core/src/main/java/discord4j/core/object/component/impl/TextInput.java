@@ -22,6 +22,7 @@ import discord4j.core.object.component.attribute.ICanHavePlaceholder;
 import discord4j.core.object.component.attribute.ICanHaveValue;
 import discord4j.core.object.component.attribute.IHasCustomId;
 import discord4j.core.object.component.attribute.IHasStyle;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.data.TextInputStyle;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.discordjson.json.component.ImmutableTextInputComponentData;
@@ -39,7 +40,8 @@ import java.util.function.Consumer;
 public class TextInput
         extends Component<TextInputComponentData>
         implements ICanBeUsedInLabelComponent, IHasCustomId, ICanHaveValue, ICanBeRequired,
-        ICanHavePlaceholder, IHasStyle<TextInputStyle> {
+        ICanHavePlaceholder, IHasStyle<TextInputStyle>,
+        IMutable<TextInput, TextInputComponentData.Builder> {
 
     /**
      * Creates a {@link TextInputStyle#SHORT short} text input.
@@ -248,8 +250,9 @@ public class TextInput
         return this.create(builder -> builder.customId(customId));
     }
 
-    private TextInput create(Consumer<ImmutableTextInputComponentData.Builder> builderConsumer) {
-        ImmutableTextInputComponentData.Builder dataBuilder = TextInputComponentData.builder().from(this.getData());
+    @Override
+    public TextInput mutate(Consumer<TextInputComponentData.Builder> builderConsumer) {
+        TextInputComponentData.Builder dataBuilder = TextInputComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new TextInput(dataBuilder.build());
     }

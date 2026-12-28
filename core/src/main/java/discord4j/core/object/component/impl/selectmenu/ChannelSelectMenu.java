@@ -17,11 +17,11 @@
 package discord4j.core.object.component.impl.selectmenu;
 
 import discord4j.common.util.Snowflake;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.entity.channel.Channel;
 import discord4j.discordjson.Id;
 import discord4j.discordjson.json.SelectDefaultValueData;
 import discord4j.discordjson.json.component.ChannelSelectComponentData;
-import discord4j.discordjson.json.component.ImmutableChannelSelectComponentData;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -34,7 +34,8 @@ import java.util.stream.Collectors;
  *
  * @see <a href="https://docs.discord.com/developers/components/reference#channel-select">Discord documentation</a>
  */
-public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData> {
+public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData>
+        implements IMutable<ChannelSelectMenu, ChannelSelectComponentData.Builder> {
 
     public static final String DEFAULT_VALUE_DATA_TYPE = "channel";
 
@@ -361,9 +362,9 @@ public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData
     }
     //endregion
 
-    private ChannelSelectMenu create(Consumer<ImmutableChannelSelectComponentData.Builder> builderConsumer) {
-        ImmutableChannelSelectComponentData.Builder dataBuilder =
-                ChannelSelectComponentData.builder().from(this.getData());
+    @Override
+    public ChannelSelectMenu mutate(Consumer<ChannelSelectComponentData.Builder> builderConsumer) {
+        ChannelSelectComponentData.Builder dataBuilder = ChannelSelectComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new ChannelSelectMenu(dataBuilder.build());
     }

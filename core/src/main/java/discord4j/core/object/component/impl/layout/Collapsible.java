@@ -17,18 +17,21 @@
 package discord4j.core.object.component.impl.layout;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.item.CollapsibleItem;
 import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.util.ComponentUtil;
 import discord4j.discordjson.json.component.CollapsibleComponentData;
+import discord4j.discordjson.json.component.ImmutableCollapsibleComponentData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 /**
@@ -39,7 +42,8 @@ import java.util.stream.Collectors;
  * {@link discord4j.core.object.component.kind.LayoutComponent}
  */
 public class Collapsible extends Component<CollapsibleComponentData>
-        implements TopLevelMessageComponent, ICanBeUsedInContainerComponent {
+        implements TopLevelMessageComponent, ICanBeUsedInContainerComponent,
+        IMutable<Collapsible, ImmutableCollapsibleComponentData.Builder> {
 
     /**
      * Build a {@link Collapsible} from raw data
@@ -270,4 +274,10 @@ public class Collapsible extends Component<CollapsibleComponentData>
         return components;
     }
 
+    @Override
+    public Collapsible mutate(Consumer<ImmutableCollapsibleComponentData.Builder> builderConsumer) {
+        ImmutableCollapsibleComponentData.Builder dataBuilder = CollapsibleComponentData.builder().from(this.getData());
+        builderConsumer.accept(dataBuilder);
+        return new Collapsible(dataBuilder.build());
+    }
 }

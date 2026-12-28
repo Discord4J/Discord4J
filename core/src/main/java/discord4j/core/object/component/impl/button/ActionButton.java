@@ -20,12 +20,12 @@ import discord4j.core.object.component.attribute.ICanHaveCustomId;
 import discord4j.core.object.component.attribute.ICanHaveEmoji;
 import discord4j.core.object.component.attribute.ICanHaveLabel;
 import discord4j.core.object.component.attribute.IHasStyle;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.Button;
 import discord4j.core.object.component.impl.data.ButtonStyle;
 import discord4j.core.object.component.kind.ActionComponent;
 import discord4j.core.object.emoji.Emoji;
 import discord4j.discordjson.json.component.ButtonComponentData;
-import discord4j.discordjson.json.component.ImmutableButtonComponentData;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
@@ -36,7 +36,7 @@ import java.util.function.Consumer;
  */
 public class ActionButton
         extends Button
-        implements ActionComponent, ICanHaveCustomId, IHasStyle<ButtonStyle>, ICanHaveLabel, ICanHaveEmoji {
+        implements IMutable<ActionButton, ButtonComponentData.Builder>, ActionComponent, ICanHaveCustomId, IHasStyle<ButtonStyle>, ICanHaveLabel, ICanHaveEmoji {
 
     public static ActionButton primary(String customId) {
         return new ActionButton(ButtonStyle.PRIMARY, customId);
@@ -104,9 +104,10 @@ public class ActionButton
         return this.create(builder -> builder.disabled(disabled));
     }
 
-    private ActionButton create(Consumer<ImmutableButtonComponentData.Builder> builderConsumer) {
-        ImmutableButtonComponentData.Builder dataBuilder = ButtonComponentData.builder().from(this.getData());
-        builderConsumer.accept(dataBuilder);
+    @Override
+    public ActionButton mutate(Consumer<ButtonComponentData.Builder> builderMutator) {
+        ButtonComponentData.Builder dataBuilder = ButtonComponentData.builder().from(this.getData());
+        builderMutator.accept(dataBuilder);
         return new ActionButton(dataBuilder.build());
     }
 }

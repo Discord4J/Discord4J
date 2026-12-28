@@ -17,10 +17,10 @@
 package discord4j.core.object.component.impl.button;
 
 import discord4j.common.util.Snowflake;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.Button;
 import discord4j.core.object.component.impl.data.ButtonStyle;
 import discord4j.discordjson.json.component.ButtonComponentData;
-import discord4j.discordjson.json.component.ImmutableButtonComponentData;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
@@ -29,7 +29,7 @@ import java.util.function.Consumer;
 /**
  * Represents a button with a style of PREMIUM.
  */
-public class PremiumButton extends Button {
+public class PremiumButton extends Button implements IMutable<PremiumButton, ButtonComponentData.Builder> {
 
     public static PremiumButton of(Snowflake skuId) {
         return new PremiumButton(skuId);
@@ -74,9 +74,10 @@ public class PremiumButton extends Button {
         throw new UnsupportedOperationException();
     }
 
-    private PremiumButton create(Consumer<ImmutableButtonComponentData.Builder> builderConsumer) {
-        ImmutableButtonComponentData.Builder dataBuilder = ButtonComponentData.builder().from(this.getData());
-        builderConsumer.accept(dataBuilder);
+    @Override
+    public PremiumButton mutate(Consumer<ButtonComponentData.Builder> builderMutator) {
+        ButtonComponentData.Builder dataBuilder = ButtonComponentData.builder().from(this.getData());
+        builderMutator.accept(dataBuilder);
         return new PremiumButton(dataBuilder.build());
     }
 }

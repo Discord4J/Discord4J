@@ -17,8 +17,10 @@
 package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.item.OverflowMenuGroup;
 import discord4j.core.object.component.usage.ICanBeUsedAsAccessoryComponent;
+import discord4j.core.object.component.usage.ICanBeUsedInActionRowComponent;
 import discord4j.core.object.component.util.ComponentUtil;
 import discord4j.discordjson.json.component.ImmutableOverflowMenuComponentData;
 import discord4j.discordjson.json.component.OverflowMenuComponentData;
@@ -31,7 +33,9 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
-public class OverflowMenu extends Component<OverflowMenuComponentData> implements ICanBeUsedAsAccessoryComponent {
+public class OverflowMenu extends Component<OverflowMenuComponentData>
+        implements ICanBeUsedInActionRowComponent, ICanBeUsedAsAccessoryComponent,
+        IMutable<OverflowMenu, ImmutableOverflowMenuComponentData.Builder> {
 
     public static OverflowMenu of(OverflowMenuComponentData data) {
         return new OverflowMenu(data);
@@ -112,7 +116,8 @@ public class OverflowMenu extends Component<OverflowMenuComponentData> implement
         return this.create(builder -> builder.groups(ComponentUtil.unwrap(newGroups)));
     }
 
-    private OverflowMenu create(Consumer<ImmutableOverflowMenuComponentData.Builder> builderConsumer) {
+    @Override
+    public OverflowMenu mutate(Consumer<ImmutableOverflowMenuComponentData.Builder> builderConsumer) {
         ImmutableOverflowMenuComponentData.Builder dataBuilder =
                 OverflowMenuComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);

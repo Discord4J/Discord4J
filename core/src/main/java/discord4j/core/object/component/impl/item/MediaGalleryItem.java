@@ -19,6 +19,7 @@ package discord4j.core.object.component.impl.item;
 import discord4j.core.object.component.attribute.ICanBeSpoiler;
 import discord4j.core.object.component.attribute.ICanHaveNullableDescription;
 import discord4j.core.object.component.attribute.IHasMedia;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.kind.DataHolder;
 import discord4j.discordjson.json.ImmutableMediaGalleryItemData;
 import discord4j.discordjson.json.MediaGalleryItemData;
@@ -32,6 +33,7 @@ import java.util.function.Consumer;
  * Represents a Media Gallery item.
  */
 public class MediaGalleryItem implements DataHolder<MediaGalleryItemData>,
+        IMutable<MediaGalleryItem, ImmutableMediaGalleryItemData.Builder>,
         IHasMedia, ICanHaveNullableDescription, ICanBeSpoiler {
 
     /**
@@ -131,7 +133,8 @@ public class MediaGalleryItem implements DataHolder<MediaGalleryItemData>,
         return this.create(builder -> builder.spoiler(spoiler));
     }
 
-    private MediaGalleryItem create(Consumer<ImmutableMediaGalleryItemData.Builder> builderConsumer) {
+    @Override
+    public MediaGalleryItem mutate(Consumer<ImmutableMediaGalleryItemData.Builder> builderConsumer) {
         ImmutableMediaGalleryItemData.Builder dataBuilder = MediaGalleryItemData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new MediaGalleryItem(dataBuilder.build());

@@ -5,6 +5,7 @@ import discord4j.core.object.component.attribute.ICanBeExpanded;
 import discord4j.core.object.component.attribute.ICanHaveDescription;
 import discord4j.core.object.component.attribute.IHasChildsComponent;
 import discord4j.core.object.component.attribute.IHasLabel;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.kind.DataHolder;
 import discord4j.core.object.component.kind.LayoutComponent;
@@ -27,8 +28,8 @@ import java.util.stream.Collectors;
  * @see
  * <a href="https://docs.discord.com/developers/components/reference#collapsible-collapsible-item-structure">Collapsible item</a>
  */
-public class CollapsibleItem implements DataHolder<CollapsibleItemData>, IHasLabel, ICanHaveDescription,
-        IHasChildsComponent, ICanBeExpanded {
+public class CollapsibleItem implements DataHolder<CollapsibleItemData>, IMutable<CollapsibleItem, CollapsibleItemData.Builder>,
+        IHasLabel, ICanHaveDescription, IHasChildsComponent, ICanBeExpanded {
 
     /**
      * Build a {@link CollapsibleItem} from raw data
@@ -224,8 +225,9 @@ public class CollapsibleItem implements DataHolder<CollapsibleItemData>, IHasLab
         return components;
     }
 
-    private CollapsibleItem create(Consumer<ImmutableCollapsibleItemData.Builder> builderConsumer) {
-        ImmutableCollapsibleItemData.Builder dataBuilder = CollapsibleItemData.builder().from(this.getData());
+    @Override
+    public CollapsibleItem mutate(Consumer<CollapsibleItemData.Builder> builderConsumer) {
+        CollapsibleItemData.Builder dataBuilder = CollapsibleItemData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new CollapsibleItem(dataBuilder.build());
     }

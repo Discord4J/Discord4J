@@ -17,10 +17,9 @@
 package discord4j.core.object.component.impl.selectmenu;
 
 import discord4j.common.util.Snowflake;
-import discord4j.core.object.component.kind.BaseComponent;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.discordjson.Id;
 import discord4j.discordjson.json.SelectDefaultValueData;
-import discord4j.discordjson.json.component.ImmutableUserSelectComponentData;
 import discord4j.discordjson.json.component.UserSelectComponentData;
 
 import java.util.Arrays;
@@ -34,7 +33,8 @@ import java.util.stream.Collectors;
  *
  * @see <a href="https://docs.discord.com/developers/components/reference#user-select">Discord documentation</a>
  */
-public class UserSelectMenu extends BaseSelectMenu<UserSelectComponentData> {
+public class UserSelectMenu extends BaseSelectMenu<UserSelectComponentData>
+        implements IMutable<UserSelectMenu, UserSelectComponentData.Builder> {
 
     public static final String DEFAULT_VALUE_DATA_TYPE = "user";
 
@@ -280,8 +280,9 @@ public class UserSelectMenu extends BaseSelectMenu<UserSelectComponentData> {
     }
     //endregion
 
-    private UserSelectMenu create(Consumer<ImmutableUserSelectComponentData.Builder> builderConsumer) {
-        ImmutableUserSelectComponentData.Builder dataBuilder = UserSelectComponentData.builder().from(this.getData());
+    @Override
+    public UserSelectMenu mutate(Consumer<UserSelectComponentData.Builder> builderConsumer) {
+        UserSelectComponentData.Builder dataBuilder = UserSelectComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new UserSelectMenu(dataBuilder.build());
     }

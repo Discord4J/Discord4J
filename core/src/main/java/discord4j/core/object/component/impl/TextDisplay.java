@@ -17,14 +17,19 @@
 package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.component.kind.TopLevelModalComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInSectionComponent;
+import discord4j.discordjson.json.component.ImmutableTextDisplayComponentData;
+import discord4j.discordjson.json.component.RadioGroupComponentData;
 import discord4j.discordjson.json.component.TextDisplayComponentData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
+
+import java.util.function.Consumer;
 
 /**
  * A text display component for message.
@@ -43,9 +48,10 @@ import org.jspecify.annotations.Nullable;
  * messages
  * @see <a href="https://discord.com/developers/docs/components/reference#text-display">Text Display</a>
  */
-public class TextDisplay extends Component<TextDisplayComponentData> implements TopLevelMessageComponent,
-        TopLevelModalComponent, ICanBeUsedInContainerComponent, ICanBeUsedInSectionComponent,
-        ICanBeUsedInCollapsibleComponent {
+public class TextDisplay extends Component<TextDisplayComponentData>
+        implements TopLevelMessageComponent, TopLevelModalComponent, ICanBeUsedInContainerComponent,
+        ICanBeUsedInSectionComponent, ICanBeUsedInCollapsibleComponent,
+        IMutable<TextDisplay, ImmutableTextDisplayComponentData.Builder> {
 
     /**
      * The maximum amount of characters that can be in the sum of these components.
@@ -105,5 +111,12 @@ public class TextDisplay extends Component<TextDisplayComponentData> implements 
     @Override
     public TextDisplay withComponentId(@Nullable Integer componentId) {
         return new TextDisplay(TextDisplayComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
+    }
+
+    @Override
+    public TextDisplay mutate(Consumer<ImmutableTextDisplayComponentData.Builder> builderConsumer) {
+        ImmutableTextDisplayComponentData.Builder dataBuilder = TextDisplayComponentData.builder().from(this.getData());
+        builderConsumer.accept(dataBuilder);
+        return new TextDisplay(dataBuilder.build());
     }
 }

@@ -17,8 +17,11 @@
 package discord4j.core.object.component.impl.layout;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.attribute.IHasChildsComponent;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.Label;
 import discord4j.core.object.component.impl.TextInput;
+import discord4j.core.object.component.impl.item.OverflowMenuGroup;
 import discord4j.core.object.component.kind.ActionComponent;
 import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.kind.LayoutComponent;
@@ -34,6 +37,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 /**
@@ -46,7 +50,8 @@ import java.util.stream.Collectors;
 public class ActionRow
         extends LayoutComponent<ActionRowComponentData>
         implements TopLevelMessageComponent, TopLevelModalComponent, ICanBeUsedInContainerComponent,
-        ICanBeUsedInCollapsibleComponent {
+        ICanBeUsedInCollapsibleComponent, IHasChildsComponent,
+        IMutable<ActionRow, ActionRowComponentData.Builder> {
 
     /**
      * Creates an {@code ActionRow} with the given components.
@@ -155,4 +160,12 @@ public class ActionRow
     public ActionRow withComponentId(@Nullable Integer componentId) {
         return new ActionRow(ActionRowComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
     }
+
+    @Override
+    public ActionRow mutate(Consumer<ActionRowComponentData.Builder> builderConsumer) {
+        ActionRowComponentData.Builder dataBuilder = ActionRowComponentData.builder().from(this.getData());
+        builderConsumer.accept(dataBuilder);
+        return new ActionRow(dataBuilder.build());
+    }
+
 }

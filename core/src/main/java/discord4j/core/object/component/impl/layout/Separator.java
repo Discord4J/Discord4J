@@ -17,15 +17,17 @@
 package discord4j.core.object.component.impl.layout;
 
 import discord4j.core.object.component.Component;
-import discord4j.core.object.component.impl.File;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.data.SpacingSize;
-import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
+import discord4j.discordjson.json.component.ImmutableSeparatorComponentData;
 import discord4j.discordjson.json.component.SeparatorComponentData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
+
+import java.util.function.Consumer;
 
 /**
  * A separator component for message.
@@ -34,7 +36,8 @@ import org.jspecify.annotations.Nullable;
  * @see <a href="https://discord.com/developers/docs/components/reference#separator">Separator</a>
  */
 public class Separator extends Component<SeparatorComponentData> implements TopLevelMessageComponent,
-        ICanBeUsedInContainerComponent, ICanBeUsedInCollapsibleComponent {
+        ICanBeUsedInContainerComponent, ICanBeUsedInCollapsibleComponent,
+        IMutable<Separator, ImmutableSeparatorComponentData.Builder> {
 
     /**
      * Creates a {@link Separator}.
@@ -185,5 +188,12 @@ public class Separator extends Component<SeparatorComponentData> implements TopL
     @Override
     public Separator withComponentId(@Nullable Integer componentId) {
         return new Separator(SeparatorComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
+    }
+
+    @Override
+    public Separator mutate(Consumer<ImmutableSeparatorComponentData.Builder> builderConsumer) {
+        ImmutableSeparatorComponentData.Builder dataBuilder = SeparatorComponentData.builder().from(this.getData());
+        builderConsumer.accept(dataBuilder);
+        return new Separator(dataBuilder.build());
     }
 }

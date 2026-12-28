@@ -16,17 +16,28 @@
  */
 package discord4j.core.object.component.impl.option;
 
+import discord4j.core.object.component.attribute.ICanBeDefault;
+import discord4j.core.object.component.attribute.ICanHaveDescription;
+import discord4j.core.object.component.attribute.ICanHaveEmoji;
+import discord4j.core.object.component.attribute.IHasLabel;
+import discord4j.core.object.component.attribute.IHasValue;
+import discord4j.core.object.component.attribute.IMutable;
+import discord4j.core.object.component.kind.DataHolder;
 import discord4j.core.object.emoji.Emoji;
 import discord4j.discordjson.json.component.StringSelectComponentData;
+import discord4j.discordjson.possible.Possible;
+import org.jspecify.annotations.Nullable;
 
-import java.util.Optional;
+import java.util.function.Consumer;
 
 /**
  * An option for a {@link discord4j.core.object.component.impl.selectmenu.StringSelectMenu}
  *
  * @see discord4j.core.object.component.impl.selectmenu.StringSelectMenu
  */
-public class StringSelectOption {
+public class StringSelectOption implements DataHolder<StringSelectComponentData.StringSelectOptionData>,
+        IMutable<StringSelectOption, StringSelectComponentData.StringSelectOptionData.Builder>,
+        IHasValue, IHasLabel, ICanHaveEmoji, ICanHaveDescription, ICanBeDefault {
 
     private final StringSelectComponentData.StringSelectOptionData optionData;
 
@@ -60,20 +71,12 @@ public class StringSelectOption {
     }
 
     /**
-     * Get the label of this option
-     *
-     * @return The label of this option
-     */
-    public String getLabel() {
-        return this.optionData.label();
-    }
-
-    /**
      * Create a new {@link StringSelectOption} with the provided label
      *
      * @param label The new label
      * @return A new {@link StringSelectOption} with the provided label
      */
+    @Override
     public StringSelectOption withLabel(String label) {
         return new StringSelectOption(StringSelectComponentData.StringSelectOptionData.builder()
                 .from(this.optionData)
@@ -82,20 +85,12 @@ public class StringSelectOption {
     }
 
     /**
-     * Get the value of this option
-     *
-     * @return The value of this option
-     */
-    public String getValue() {
-        return this.optionData.value();
-    }
-
-    /**
      * Create a new {@link StringSelectOption} with the provided value
      *
      * @param value The new value
      * @return A new {@link StringSelectOption} with the provided value
      */
+    @Override
     public StringSelectOption withValue(String value) {
         return new StringSelectOption(StringSelectComponentData.StringSelectOptionData.builder()
                 .from(this.optionData)
@@ -104,34 +99,17 @@ public class StringSelectOption {
     }
 
     /**
-     * Check if this option is the default option
-     *
-     * @return True if this option is the default option, false otherwise
-     */
-    public boolean isDefault() {
-        return this.optionData.isDefault().toOptional().orElse(false);
-    }
-
-    /**
      * Create a new {@link StringSelectOption} with the provided default value
      *
      * @param defaultValue The new default value
      * @return A new {@link StringSelectOption} with the provided default value
      */
-    public StringSelectOption withDefault(boolean defaultValue) {
+    @Override
+    public StringSelectOption withIsDefault(@Nullable Boolean defaultValue) {
         return new StringSelectOption(StringSelectComponentData.StringSelectOptionData.builder()
                 .from(this.optionData)
-                .isDefault(defaultValue)
+                .isDefault(Possible.ofNullable(defaultValue))
                 .build());
-    }
-
-    /**
-     * Get the emoji of this option
-     *
-     * @return An {@link Optional} containing the emoji of this option, or {@link Optional#empty()} if no emoji is set
-     */
-    public Optional<Emoji> getEmoji() {
-        return this.optionData.emoji().toOptional().map(Emoji::of);
     }
 
     /**
@@ -140,6 +118,7 @@ public class StringSelectOption {
      * @param emoji The emoji to set
      * @return A new {@link StringSelectOption} with the provided emoji
      */
+    @Override
     public StringSelectOption withEmoji(Emoji emoji) {
         return new StringSelectOption(StringSelectComponentData.StringSelectOptionData.builder()
                 .from(this.optionData)
@@ -148,22 +127,13 @@ public class StringSelectOption {
     }
 
     /**
-     * Get the description of this option
-     *
-     * @return An {@link Optional} containing the description of this option, or {@link Optional#empty()} if no
-     * description is set
-     */
-    public Optional<String> getDescription() {
-        return this.optionData.description().toOptional();
-    }
-
-    /**
      * Set the description of this option
      *
      * @param description The description to set
      * @return A new {@link StringSelectOption} with the provided description
      */
-    public StringSelectOption withDescription(String description) {
+    @Override
+    public StringSelectOption withDescription(@Nullable String description) {
         return new StringSelectOption(StringSelectComponentData.StringSelectOptionData.builder()
                 .from(this.optionData)
                 .description(description)
@@ -189,8 +159,16 @@ public class StringSelectOption {
      *
      * @return The raw data of this option
      */
+    @Override
     public StringSelectComponentData.StringSelectOptionData getData() {
         return this.optionData;
     }
 
+    @Override
+    public StringSelectOption mutate(Consumer<StringSelectComponentData.StringSelectOptionData.Builder> builderConsumer) {
+        StringSelectComponentData.StringSelectOptionData.Builder dataBuilder =
+                StringSelectComponentData.StringSelectOptionData.builder().from(this.getData());
+        builderConsumer.accept(dataBuilder);
+        return new StringSelectOption(dataBuilder.build());
+    }
 }
