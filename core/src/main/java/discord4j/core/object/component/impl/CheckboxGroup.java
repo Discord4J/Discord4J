@@ -17,19 +17,28 @@
 package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.attribute.ICanBeRequired;
+import discord4j.core.object.component.attribute.ICanHaveRangedValueCount;
+import discord4j.core.object.component.attribute.IHasCustomId;
+import discord4j.core.object.component.attribute.IHasValuesInInteractions;
+import discord4j.core.object.component.impl.option.CheckboxGroupOption;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
+import discord4j.core.object.component.util.ComponentUtil;
 import discord4j.discordjson.json.component.CheckboxGroupComponentData;
 import discord4j.discordjson.json.component.ImmutableCheckboxGroupComponentData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
-import java.util.Collections;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
-public class CheckboxGroup extends Component<CheckboxGroupComponentData> implements ICanBeUsedInLabelComponent {
+public class CheckboxGroup
+        extends Component<CheckboxGroupComponentData>
+        implements ICanBeUsedInLabelComponent, IHasCustomId, ICanBeRequired, ICanHaveRangedValueCount,
+        IHasValuesInInteractions {
 
     /**
      * Creates a checkbox group.
@@ -38,14 +47,11 @@ public class CheckboxGroup extends Component<CheckboxGroupComponentData> impleme
      * @param options  The options that can be selected in the checkbox group.
      * @return A checkbox group with the given data.
      */
-    public static CheckboxGroup of(String customId, List<CheckboxGroup.Option> options) {
-        Objects.requireNonNull(options);
-        ImmutableCheckboxGroupComponentData.Builder builder = CheckboxGroupComponentData.builder()
-                .customId(customId);
-
-        builder.options(options.stream().map(CheckboxGroup.Option::getData).collect(Collectors.toList()));
-
-        return new CheckboxGroup(builder.build());
+    public static CheckboxGroup of(String customId, List<CheckboxGroupOption> options) {
+        return new CheckboxGroup(CheckboxGroupComponentData.builder()
+                .customId(customId)
+                .options(ComponentUtil.unwrap(options))
+                .build());
     }
 
     /**
@@ -55,15 +61,43 @@ public class CheckboxGroup extends Component<CheckboxGroupComponentData> impleme
      * @param options  The options that can be selected in the checkbox group.
      * @return A checkbox group with the given data.
      */
-    public static CheckboxGroup of(int id, String customId, List<CheckboxGroup.Option> options) {
-        Objects.requireNonNull(options);
-        ImmutableCheckboxGroupComponentData.Builder builder = CheckboxGroupComponentData.builder()
-                .id(id)
-                .customId(customId);
+    public static CheckboxGroup of(String customId, CheckboxGroupOption... options) {
+        return new CheckboxGroup(CheckboxGroupComponentData.builder()
+                .customId(customId)
+                .options(ComponentUtil.unwrap(options))
+                .build());
+    }
 
-        builder.options(options.stream().map(CheckboxGroup.Option::getData).collect(Collectors.toList()));
+    /**
+     * Creates a checkbox group.
+     *
+     * @param componentId The componentId
+     * @param customId A developer-defined identifier for the checkbox group.
+     * @param options  The options that can be selected in the checkbox group.
+     * @return A checkbox group with the given data.
+     */
+    public static CheckboxGroup of(int componentId, String customId, List<CheckboxGroupOption> options) {
+        return new CheckboxGroup(CheckboxGroupComponentData.builder()
+                .id(componentId)
+                .customId(customId)
+                .options(ComponentUtil.unwrap(options))
+                .build());
+    }
 
-        return new CheckboxGroup(builder.build());
+    /**
+     * Creates a checkbox group.
+     *
+     * @param componentId The componentId
+     * @param customId A developer-defined identifier for the checkbox group.
+     * @param options  The options that can be selected in the checkbox group.
+     * @return A checkbox group with the given data.
+     */
+    public static CheckboxGroup of(int componentId, String customId, CheckboxGroupOption... options) {
+        return new CheckboxGroup(CheckboxGroupComponentData.builder()
+                .id(componentId)
+                .customId(customId)
+                .options(ComponentUtil.unwrap(options))
+                .build());
     }
 
     public static CheckboxGroup of(CheckboxGroupComponentData data) {
@@ -74,24 +108,12 @@ public class CheckboxGroup extends Component<CheckboxGroupComponentData> impleme
         super(data);
     }
 
-    /**
-     * Gets the component values, if any. Can be present with an empty list if no value was selected.
-     *
-     * @return the component's value
-     */
-    public List<String> getValues() {
-        return getData().values().toOptional().orElse(Collections.emptyList());
-    }
-
-    /**
-     * Creates a new checkbox group with the same data as this one, but depending on the value param it may be
-     * required or not.
-     *
-     * @param value True if the checkbox group should be required otherwise False.
-     * @return A new possibly required checkbox group with the same data as this one.
-     */
-    public CheckboxGroup required(boolean value) {
-        return of(CheckboxGroupComponentData.builder().from(getData()).required(value).build());
+    public List<CheckboxGroupOption> getOptions() {
+        return this.getData()
+                .options()
+                .stream()
+                .map(CheckboxGroupOption::of)
+                .collect(Collectors.toList());
     }
 
     /**
@@ -100,8 +122,9 @@ public class CheckboxGroup extends Component<CheckboxGroupComponentData> impleme
      * @param minValues The new minimum values (0-10)
      * @return A new checkbox group with the given minimum values.
      */
+    @Override
     public CheckboxGroup withMinValues(int minValues) {
-        return of(CheckboxGroupComponentData.builder().from(this.getData()).minValues(minValues).build());
+        return this.create(builder -> builder.minValues(minValues));
     }
 
     /**
@@ -110,117 +133,79 @@ public class CheckboxGroup extends Component<CheckboxGroupComponentData> impleme
      * @param maxValues The new maximum values (1-10)
      * @return A new checkbox group with the given maximum values.
      */
+    @Override
     public CheckboxGroup withMaxValues(int maxValues) {
-        return of(CheckboxGroupComponentData.builder().from(this.getData()).maxValues(maxValues).build());
+        return this.create(builder -> builder.maxValues(maxValues));
     }
 
     @Override
     public CheckboxGroup withComponentId(@Nullable Integer componentId) {
-        return new CheckboxGroup(CheckboxGroupComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
+        return this.create(builder -> builder.id(Possible.ofNullable(componentId)));
+    }
+
+    @Override
+    public CheckboxGroup withCustomId(String customId) {
+        return this.create(builder -> builder.customId(customId));
     }
 
     /**
-     * An option displayed in a checkbox group.
+     * Creates a new checkbox group with the same data as this one, but with required set to true
+     *
+     * @return A new required checkbox group with the same data as this one.
      */
-    public static class Option {
+    @Override
+    public CheckboxGroup withRequired() {
+        return this.create(builder -> builder.required(true));
+    }
 
-        /**
-         * Creates a checkbox group option.
-         *
-         * @param label The user-facing name of the option
-         * @param value A developer-defined identifier for the option.
-         * @return A checkbox group option with the given data.
-         */
-        public static CheckboxGroup.Option of(String label, String value) {
-            return of(label, value, false);
-        }
+    /**
+     * Creates a new checkbox group with the same data as this one, but depending on the value param it may be
+     * required or not.
+     *
+     * @param required True if the checkbox group should be required otherwise False.
+     * @return A new possibly required checkbox group with the same data as this one.
+     */
+    @Override
+    public CheckboxGroup withRequired(boolean required) {
+        return this.create(builder -> builder.required(required));
+    }
 
-        /**
-         * Creates a selected-by-default checkbox group option.
-         * <p>
-         * Default options are selected by default.
-         *
-         * @param label The user-facing name of the option
-         * @param value A developer-defined identifier for the option.
-         * @return A selected-by-default checkbox group option with the given data.
-         */
-        public static CheckboxGroup.Option ofSelectedByDefault(String label, String value) {
-            return of(label, value, true);
-        }
+    public CheckboxGroup withOptions(List<CheckboxGroupOption> options) {
+        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+    }
 
-        private static CheckboxGroup.Option of(String label, String value, boolean isSelectedByDefault) {
-            return new CheckboxGroup.Option(CheckboxGroupComponentData.CheckboxGroupOptionData.builder()
-                    .label(label)
-                    .value(value)
-                    .isDefault(isSelectedByDefault)
-                    .build());
-        }
+    public CheckboxGroup withOptions(CheckboxGroupOption... options) {
+        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+    }
 
-        private final CheckboxGroupComponentData.CheckboxGroupOptionData data;
+    public CheckboxGroup withAddedOptions(List<CheckboxGroupOption> optionsToAdd) {
+        List<CheckboxGroupOption> options = new ArrayList<>(this.getOptions());
+        options.addAll(optionsToAdd);
+        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+    }
 
-        Option(CheckboxGroupComponentData.CheckboxGroupOptionData data) {
-            this.data = data;
-        }
+    public CheckboxGroup withAddedOptions(CheckboxGroupOption... optionsToAdd) {
+        List<CheckboxGroupOption> options = new ArrayList<>(this.getOptions());
+        options.addAll(Arrays.asList(optionsToAdd));
+        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+    }
 
-        public CheckboxGroupComponentData.CheckboxGroupOptionData getData() {
-            return data;
-        }
+    public CheckboxGroup withRemovedOptions(List<CheckboxGroupOption> optionsToRemove) {
+        List<CheckboxGroupOption> options = new ArrayList<>(this.getOptions());
+        options.removeAll(optionsToRemove);
+        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+    }
 
-        /**
-         * Gets the option's label.
-         *
-         * @return The option's label.
-         */
-        public String getLabel() {
-            return data.label();
-        }
+    public CheckboxGroup withRemovedOptions(CheckboxGroupOption... optionsToRemove) {
+        List<CheckboxGroupOption> options = new ArrayList<>(this.getOptions());
+        options.removeAll(Arrays.asList(optionsToRemove));
+        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+    }
 
-        /**
-         * Gets the option's value.
-         *
-         * @return The option's value.
-         */
-        public String getValue() {
-            return data.value();
-        }
-
-        /**
-         * Gets the option's description.
-         *
-         * @return The option's description.
-         */
-        public Optional<String> getDescription() {
-            return data.description().toOptional();
-        }
-
-        /**
-         * Gets whether the option is selected by default.
-         *
-         * @return Whether the option is selected by default.
-         */
-        public boolean isSelectedByDefault() {
-            return data.isDefault().toOptional().orElse(false);
-        }
-
-        /**
-         * Creates a new option with the same data as this one, but with the given description.
-         *
-         * @param description The additional description of the option.
-         * @return A new option with the given description.
-         */
-        public CheckboxGroup.Option withDescription(String description) {
-            return new CheckboxGroup.Option(CheckboxGroupComponentData.CheckboxGroupOptionData.builder().from(data).description(description).build());
-        }
-
-        /**
-         * Creates a new possibly-selected-by-default option with the same data as this one.
-         *
-         * @param isSelectedByDefault Whether the option should be selected by default.
-         * @return A new option with the given default state.
-         */
-        public CheckboxGroup.Option withSelectedByDefault(boolean isSelectedByDefault) {
-            return new CheckboxGroup.Option(CheckboxGroupComponentData.CheckboxGroupOptionData.builder().from(data).isDefault(isSelectedByDefault).build());
-        }
-
+    private CheckboxGroup create(Consumer<ImmutableCheckboxGroupComponentData.Builder> builderConsumer) {
+        ImmutableCheckboxGroupComponentData.Builder dataBuilder =
+                CheckboxGroupComponentData.builder().from(this.getData());
+        builderConsumer.accept(dataBuilder);
+        return new CheckboxGroup(dataBuilder.build());
     }
 }
