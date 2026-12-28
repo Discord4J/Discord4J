@@ -17,56 +17,68 @@
 package discord4j.core.object.component.impl.item;
 
 import discord4j.core.object.component.Component;
-import discord4j.core.object.component.attribute.ICanBeDisabledComponent;
-import discord4j.core.object.component.attribute.ICanHaveCustomIdComponent;
-import discord4j.core.object.component.attribute.ICanHaveDescriptionComponent;
-import discord4j.core.object.component.attribute.ICanHaveEmojiComponent;
-import discord4j.core.object.component.attribute.ICanHaveUrlComponent;
-import discord4j.core.object.component.attribute.IHasLabelComponent;
-import discord4j.core.object.component.attribute.IHasStyleComponent;
+import discord4j.core.object.component.attribute.ICanBeDisabled;
+import discord4j.core.object.component.attribute.ICanHaveDescription;
+import discord4j.core.object.component.attribute.ICanHaveEmoji;
+import discord4j.core.object.component.attribute.ICanHaveUrl;
+import discord4j.core.object.component.attribute.IHasLabel;
+import discord4j.core.object.component.attribute.IHasStyle;
 import discord4j.core.object.component.impl.data.MenuActionItemStyle;
-import discord4j.core.object.emoji.Emoji;
-import discord4j.discordjson.json.component.ImmutableMenuActionItemComponentData;
+import discord4j.core.object.component.impl.item.menu_action.ActionMenuActionItem;
+import discord4j.core.object.component.impl.item.menu_action.LinkMenuActionItem;
+import discord4j.core.object.component.impl.item.menu_action.UnknownMenuActionItem;
 import discord4j.discordjson.json.component.MenuActionItemComponentData;
-import discord4j.discordjson.possible.Possible;
-import org.jspecify.annotations.Nullable;
+import reactor.util.Logger;
+import reactor.util.Loggers;
 
-import java.util.function.Consumer;
+public abstract class MenuActionItem extends Component<MenuActionItemComponentData>
+        implements IHasStyle<MenuActionItemStyle>, IHasLabel, ICanHaveDescription, ICanHaveEmoji, ICanHaveUrl,
+        ICanBeDisabled {
 
-public class MenuActionItem extends Component<MenuActionItemComponentData>
-        implements IHasStyleComponent<MenuActionItemStyle>, ICanHaveCustomIdComponent, IHasLabelComponent,
-        ICanHaveDescriptionComponent, ICanHaveEmojiComponent, ICanHaveUrlComponent, ICanBeDisabledComponent {
+    private static final Logger LOGGER = Loggers.getLogger(MenuActionItem.class);
 
     public static MenuActionItem of(MenuActionItemComponentData data) {
-        return new MenuActionItem(data);
+        int style = data.style();
+        switch (MenuActionItemStyle.of(style)) {
+            case DEFAULT:
+            case DANGER:
+                return ActionMenuActionItem.of(data);
+            case LINK:
+                return LinkMenuActionItem.of(data);
+            default:
+                if (MenuActionItem.LOGGER.isWarnEnabled()) {
+                    MenuActionItem.LOGGER.warn("Unknown style {} for {}", style, MenuActionItem.class.getName());
+                }
+                return UnknownMenuActionItem.of(data);
+        }
     }
 
-    public static MenuActionItem ofDefault(String customId, String label) {
-        return new MenuActionItem(MenuActionItemComponentData.builder()
+    public static ActionMenuActionItem ofDefault(String customId, String label) {
+        return ActionMenuActionItem.of(MenuActionItemComponentData.builder()
                 .style(MenuActionItemStyle.DEFAULT.getValue())
                 .customId(customId)
                 .label(label)
                 .build());
     }
 
-    public static MenuActionItem ofDanger(String customId, String label) {
-        return new MenuActionItem(MenuActionItemComponentData.builder()
+    public static ActionMenuActionItem ofDanger(String customId, String label) {
+        return ActionMenuActionItem.of(MenuActionItemComponentData.builder()
                 .style(MenuActionItemStyle.DANGER.getValue())
                 .customId(customId)
                 .label(label)
                 .build());
     }
 
-    public static MenuActionItem ofLink(String label, String url) {
-        return new MenuActionItem(MenuActionItemComponentData.builder()
+    public static LinkMenuActionItem ofLink(String label, String url) {
+        return LinkMenuActionItem.of(MenuActionItemComponentData.builder()
                 .style(MenuActionItemStyle.LINK.getValue())
                 .label(label)
                 .url(url)
                 .build());
     }
 
-    public static MenuActionItem ofDefault(int componentId, String customId, String label) {
-        return new MenuActionItem(MenuActionItemComponentData.builder()
+    public static ActionMenuActionItem ofDefault(int componentId, String customId, String label) {
+        return ActionMenuActionItem.of(MenuActionItemComponentData.builder()
                 .id(componentId)
                 .style(MenuActionItemStyle.DEFAULT.getValue())
                 .customId(customId)
@@ -74,8 +86,8 @@ public class MenuActionItem extends Component<MenuActionItemComponentData>
                 .build());
     }
 
-    public static MenuActionItem ofDanger(int componentId, String customId, String label) {
-        return new MenuActionItem(MenuActionItemComponentData.builder()
+    public static ActionMenuActionItem ofDanger(int componentId, String customId, String label) {
+        return ActionMenuActionItem.of(MenuActionItemComponentData.builder()
                 .id(componentId)
                 .style(MenuActionItemStyle.DANGER.getValue())
                 .customId(customId)
@@ -83,8 +95,8 @@ public class MenuActionItem extends Component<MenuActionItemComponentData>
                 .build());
     }
 
-    public static MenuActionItem ofLink(int componentId, String label, String url) {
-        return new MenuActionItem(MenuActionItemComponentData.builder()
+    public static LinkMenuActionItem ofLink(int componentId, String label, String url) {
+        return LinkMenuActionItem.of(MenuActionItemComponentData.builder()
                 .id(componentId)
                 .style(MenuActionItemStyle.LINK.getValue())
                 .label(label)
@@ -99,57 +111,5 @@ public class MenuActionItem extends Component<MenuActionItemComponentData>
     @Override
     public MenuActionItemStyle getStyle() {
         return MenuActionItemStyle.of(this.getData().style());
-    }
-
-    @Override
-    public MenuActionItem withComponentId(@Nullable Integer componentId) {
-        return this.create(builder -> builder.id(Possible.ofNullable(componentId)));
-    }
-
-    @Override
-    public MenuActionItem withCustomId(@Nullable String customId) {
-        return this.create(builder -> builder.customId(Possible.ofNullable(customId)));
-    }
-
-    @Override
-    public MenuActionItem withStyle(MenuActionItemStyle style) {
-        return this.create(builder -> builder.style(style.getValue()));
-    }
-
-    @Override
-    public MenuActionItem withLabel(String label) {
-        return this.create(builder -> builder.label(label));
-    }
-
-    @Override
-    public MenuActionItem withDescription(@Nullable String description) {
-        return this.create(builder -> builder.description(Possible.ofNullable(description)));
-    }
-
-    @Override
-    public MenuActionItem withEmoji(@Nullable Emoji emoji) {
-        return this.create(builder -> builder.emoji(Possible.ofNullable(emoji).map(Emoji::asEmojiData)));
-    }
-
-    @Override
-    public MenuActionItem withUrl(@Nullable String url) {
-        return this.create(builder -> builder.url(Possible.ofNullable(url)));
-    }
-
-    @Override
-    public MenuActionItem withDisabled() {
-        return this.withDisabled(true);
-    }
-
-    @Override
-    public MenuActionItem withDisabled(boolean disabled) {
-        return this.create(builder -> builder.disabled(disabled));
-    }
-
-    private MenuActionItem create(Consumer<ImmutableMenuActionItemComponentData.Builder> builderConsumer) {
-        ImmutableMenuActionItemComponentData.Builder dataBuilder =
-                MenuActionItemComponentData.builder().from(this.getData());
-        builderConsumer.accept(dataBuilder);
-        return new MenuActionItem(dataBuilder.build());
     }
 }

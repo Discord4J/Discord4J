@@ -16,37 +16,28 @@
  */
 package discord4j.core.object.component.kind;
 
-import discord4j.core.object.component.Component;
-import discord4j.discordjson.json.ComponentData;
-import discord4j.discordjson.json.component.attribute.ICanHaveCustomId;
-import discord4j.discordjson.json.component.attribute.IHasCustomId;
-
-import java.util.Optional;
+import discord4j.discordjson.json.component.attribute.ICanHaveCustomIdData;
+import discord4j.discordjson.json.component.attribute.IHasCustomIdData;
 
 /**
  * A message component who can trigger an action.
  */
-public abstract class ActionComponent<D extends ComponentData> extends Component<D> {
+public interface ActionComponent {
 
-    protected ActionComponent(D data) {
-        super(data);
-    }
+    Object getData();
 
-    /**
-     * Get this action component's custom id if present
-     *
-     * @return An {@link Optional} containing the custom id if present
-     */
-    public Optional<String> getCustomId() {
-        D data = this.getData();
-
-        if (data instanceof ICanHaveCustomId) {
-            return ((ICanHaveCustomId) data).customId().toOptional();
-        } else if (data instanceof IHasCustomId) {
-            return Optional.ofNullable(((IHasCustomId) data).customId());
-        } else {
-            return Optional.empty();
+    default String getCustomId() {
+        Object data = this.getData();
+        if (data instanceof ICanHaveCustomIdData) {
+            return ((ICanHaveCustomIdData) data).customId()
+                    .toOptional()
+                    .orElseThrow(() -> new IllegalStateException("Custom id not present for a component requiring " +
+                            "one"));
+        } else if (data instanceof IHasCustomIdData) {
+            return ((IHasCustomIdData) data).customId();
         }
+
+        throw new IllegalStateException("Custom id not present for a component requiring one");
     }
 
 }

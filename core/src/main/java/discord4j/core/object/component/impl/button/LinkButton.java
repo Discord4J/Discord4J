@@ -79,6 +79,11 @@ public class LinkButton
         return this.create(builder -> builder.disabled(disabled));
     }
 
+    @Override
+    public LinkButton withStyle(ButtonStyle style) {
+        throw new UnsupportedOperationException();
+    }
+
     private LinkButton create(Consumer<ImmutableButtonComponentData.Builder> builderConsumer) {
         ImmutableButtonComponentData.Builder dataBuilder = ButtonComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);

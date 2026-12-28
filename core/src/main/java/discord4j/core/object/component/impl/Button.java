@@ -19,29 +19,29 @@ package discord4j.core.object.component.impl;
 import discord4j.common.util.Snowflake;
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.attribute.ICanBeDisabled;
+import discord4j.core.object.component.attribute.IHasStyle;
 import discord4j.core.object.component.impl.button.ActionButton;
 import discord4j.core.object.component.impl.button.LinkButton;
 import discord4j.core.object.component.impl.button.PremiumButton;
+import discord4j.core.object.component.impl.button.UnknownButton;
 import discord4j.core.object.component.impl.data.ButtonStyle;
 import discord4j.core.object.component.usage.ICanBeUsedAsAccessoryComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInActionRowComponent;
 import discord4j.core.object.emoji.Emoji;
-import discord4j.discordjson.Id;
 import discord4j.discordjson.json.component.ButtonComponentData;
 import discord4j.discordjson.json.component.ImmutableButtonComponentData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
-
-import java.util.Optional;
 
 /**
  * A message button.
  *
  * @see <a href="https://discord.com/developers/docs/components/reference#button">Buttons</a>
  */
-public class Button
+public abstract class Button
         extends Component<ButtonComponentData>
-        implements ICanBeUsedInActionRowComponent, ICanBeUsedAsAccessoryComponent, ICanBeDisabled {
+        implements ICanBeUsedInActionRowComponent, ICanBeUsedAsAccessoryComponent,
+        IHasStyle<ButtonStyle>, ICanBeDisabled {
 
     /**
      * Creates a {@link ButtonStyle#PRIMARY primary} button.
@@ -104,41 +104,29 @@ public class Button
     }
 
     public static Button of(ButtonStyle style) {
-        return of(style, null, null, null, null, null);
+        ButtonComponentData data = ButtonComponentData.builder()
+                .style(style.getValue())
+                .build();
+
+        switch (style) {
+            case PRIMARY:
+            case SECONDARY:
+            case SUCCESS:
+            case DANGER:
+                return ActionButton.of(data);
+            case LINK:
+                return LinkButton.of(data);
+            case PREMIUM:
+                return PremiumButton.of(data);
+            default:
+                return UnknownButton.of(data);
+        }
     }
 
-    public static Button of(ButtonStyle style, @Nullable String customId, @Nullable Emoji emoji,
+    public static Button of(Integer componentId, ButtonStyle style, @Nullable String customId, @Nullable Emoji emoji,
                             @Nullable String label, @Nullable String url, @Nullable String skuId) {
         ImmutableButtonComponentData.Builder builder = ButtonComponentData.builder()
-                .style(style.getValue());
-
-        if (customId != null) {
-            builder.customId(customId);
-        }
-
-        if (emoji != null) {
-            builder.emoji(emoji.asEmojiData());
-        }
-
-        if (label != null) {
-            builder.label(Possible.of(label));
-        }
-
-        if (url != null) {
-            builder.url(url);
-        }
-
-        if (skuId != null) {
-            builder.skuId(skuId);
-        }
-
-        return new Button(builder.build());
-    }
-
-    public static Button of(int id, ButtonStyle style, @Nullable String customId, @Nullable Emoji emoji,
-                            @Nullable String label, @Nullable String url, @Nullable String skuId) {
-        ImmutableButtonComponentData.Builder builder = ButtonComponentData.builder()
-                .id(id)
+                .id(Possible.ofNullable(componentId))
                 .style(style.getValue());
 
         if (customId != null) {
@@ -161,25 +149,37 @@ public class Button
             builder.skuId(skuId);
         }
 
-        return new Button(builder.build());
+        ButtonComponentData data = builder.build();
+
+        switch (style) {
+            case PRIMARY:
+            case SECONDARY:
+            case SUCCESS:
+            case DANGER:
+                return ActionButton.of(data);
+            case LINK:
+                return LinkButton.of(data);
+            case PREMIUM:
+                return PremiumButton.of(data);
+            default:
+                return UnknownButton.of(data);
+        }
     }
 
     public static Button of(ButtonComponentData data) {
-        return new Button(data);
-    }
-
-    protected Button(Integer id, ButtonStyle style, @Nullable String customId, @Nullable Emoji emoji,
-                     @Nullable String label, @Nullable String url, @Nullable String skuId) {
-        super(ButtonComponentData.builder()
-                .id(Possible.ofNullable(id))
-                .style(style.getValue())
-                .customId(Possible.ofNullable(customId))
-                .emoji(Possible.ofNullable(emoji).map(Emoji::asEmojiData))
-                .label(Possible.ofNullable(label))
-                .url(Possible.ofNullable(url))
-                .skuId(Possible.ofNullable(skuId).map(Id::of))
-                .build()
-        );
+        switch (ButtonStyle.of(data.style())) {
+            case PRIMARY:
+            case SECONDARY:
+            case SUCCESS:
+            case DANGER:
+                return ActionButton.of(data);
+            case LINK:
+                return LinkButton.of(data);
+            case PREMIUM:
+                return PremiumButton.of(data);
+            default:
+                return UnknownButton.of(data);
+        }
     }
 
     protected Button(ButtonComponentData data) {
@@ -191,59 +191,8 @@ public class Button
      *
      * @return The button's style.
      */
+    @Override
     public ButtonStyle getStyle() {
         return ButtonStyle.of(this.getData().style());
-    }
-
-    /**
-     * Gets button's label.
-     *
-     * @return The button's label.
-     */
-    public Optional<String> getLabel() {
-        return this.getData().label().toOptional();
-    }
-
-    /**
-     * Gets the button's emoji.
-     *
-     * @return The button's emoji.
-     */
-    public Optional<Emoji> getEmoji() {
-        return this.getData().emoji().toOptional()
-                .map(Emoji::of);
-    }
-
-    /**
-     * Gets the button's url.
-     *
-     * @return The button's url.
-     */
-    public Optional<String> getUrl() {
-        return this.getData().url().toOptional();
-    }
-
-    /**
-     * Get the button's sku id.
-     *
-     * @return The button's sku id if present.
-     */
-    public Optional<Snowflake> getSkuId() {
-        return this.getData().skuId().toOptional().map(Snowflake::of);
-    }
-
-    @Override
-    public Button withDisabled() {
-        return this.withDisabled(true);
-    }
-
-    @Override
-    public Button withDisabled(boolean disabled) {
-        return new Button(ButtonComponentData.builder().from(this.getData()).disabled(disabled).build());
-    }
-
-    @Override
-    public Button withComponentId(@Nullable Integer componentId) {
-        return new Button(ButtonComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
     }
 }

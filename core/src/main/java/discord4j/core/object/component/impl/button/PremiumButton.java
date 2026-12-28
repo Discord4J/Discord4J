@@ -23,6 +23,7 @@ import discord4j.discordjson.json.component.ButtonComponentData;
 import discord4j.discordjson.json.component.ImmutableButtonComponentData;
 import org.jspecify.annotations.Nullable;
 
+import java.util.Optional;
 import java.util.function.Consumer;
 
 /**
@@ -45,6 +46,10 @@ public class PremiumButton extends Button {
         super(data);
     }
 
+    public Optional<Snowflake> getSkuId() {
+        return this.getData().skuId().toOptional().map(Snowflake::of);
+    }
+
     @Override
     public PremiumButton withComponentId(@Nullable Integer componentId) {
         return this.create(builder -> builder.id(componentId));
@@ -62,6 +67,11 @@ public class PremiumButton extends Button {
     @Override
     public PremiumButton withDisabled(boolean disabled) {
         return this.create(builder -> builder.disabled(disabled));
+    }
+
+    @Override
+    public PremiumButton withStyle(ButtonStyle style) {
+        throw new UnsupportedOperationException();
     }
 
     private PremiumButton create(Consumer<ImmutableButtonComponentData.Builder> builderConsumer) {

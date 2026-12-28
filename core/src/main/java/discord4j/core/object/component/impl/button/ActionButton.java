@@ -16,11 +16,17 @@
  */
 package discord4j.core.object.component.impl.button;
 
+import discord4j.core.object.component.attribute.ICanHaveCustomId;
+import discord4j.core.object.component.attribute.ICanHaveEmoji;
+import discord4j.core.object.component.attribute.ICanHaveLabel;
+import discord4j.core.object.component.attribute.IHasStyle;
 import discord4j.core.object.component.impl.Button;
 import discord4j.core.object.component.impl.data.ButtonStyle;
+import discord4j.core.object.component.kind.ActionComponent;
 import discord4j.core.object.emoji.Emoji;
 import discord4j.discordjson.json.component.ButtonComponentData;
 import discord4j.discordjson.json.component.ImmutableButtonComponentData;
+import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
@@ -28,7 +34,9 @@ import java.util.function.Consumer;
  * Represents a button with a style of PRIMARY, SECONDARY, SUCCESS, or DANGER.
  * These buttons require a customId and will trigger an interaction when clicked.
  */
-public class ActionButton extends Button {
+public class ActionButton
+        extends Button
+        implements ActionComponent, ICanHaveCustomId, IHasStyle<ButtonStyle>, ICanHaveLabel, ICanHaveEmoji {
 
     public static ActionButton primary(String customId) {
         return new ActionButton(ButtonStyle.PRIMARY, customId);
@@ -46,6 +54,10 @@ public class ActionButton extends Button {
         return new ActionButton(ButtonStyle.DANGER, customId);
     }
 
+    public static ActionButton of(ButtonComponentData data) {
+        return new ActionButton(data);
+    }
+
     private ActionButton(ButtonStyle style, String customId) {
         this(ButtonComponentData.builder()
                 .style(style.getValue())
@@ -53,26 +65,31 @@ public class ActionButton extends Button {
                 .build());
     }
 
-    public ActionButton(ButtonComponentData data) {
+    protected ActionButton(ButtonComponentData data) {
         super(data);
     }
 
+    @Override
     public ActionButton withStyle(ButtonStyle style) {
         return this.create(builder -> builder.style(style.getValue()));
     }
 
-    public ActionButton withComponentId(int componentId) {
+    @Override
+    public ActionButton withComponentId(@Nullable Integer componentId) {
         return this.create(builder -> builder.id(componentId));
     }
 
+    @Override
     public ActionButton withCustomId(String customId) {
         return this.create(builder -> builder.customId(customId));
     }
 
+    @Override
     public ActionButton withEmoji(Emoji emoji) {
         return this.create(builder -> builder.emoji(emoji.asEmojiData()));
     }
 
+    @Override
     public ActionButton withLabel(String label) {
         return this.create(builder -> builder.label(label));
     }
