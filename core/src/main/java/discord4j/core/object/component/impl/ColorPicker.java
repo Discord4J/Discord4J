@@ -1,8 +1,8 @@
 package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
-import discord4j.core.object.component.attribute.ICanBeRequiredComponent;
-import discord4j.core.object.component.attribute.IHasCustomIdComponent;
+import discord4j.core.object.component.attribute.ICanBeRequired;
+import discord4j.core.object.component.attribute.IHasCustomId;
 import discord4j.discordjson.json.component.ColorPickerComponentData;
 import discord4j.discordjson.json.component.ImmutableColorPickerComponentData;
 import discord4j.discordjson.possible.Possible;
@@ -13,7 +13,7 @@ import java.util.Optional;
 import java.util.function.Consumer;
 
 public class ColorPicker extends Component<ColorPickerComponentData>
-        implements IHasCustomIdComponent, ICanBeRequiredComponent {
+        implements IHasCustomId, ICanBeRequired {
 
     public static ColorPicker of(ColorPickerComponentData data) {
         return new ColorPicker(data);

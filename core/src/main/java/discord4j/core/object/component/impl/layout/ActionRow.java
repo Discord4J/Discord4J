@@ -142,7 +142,7 @@ public class ActionRow
         List<Component<?>> components = this.getChildren();
         components.removeIf(messageComponent -> {
             if (messageComponent instanceof ActionComponent) {
-                return customId.equalsIgnoreCase(((ActionComponent<?>) messageComponent).getCustomId().orElse(null));
+                return customId.equalsIgnoreCase(((ActionComponent) messageComponent).getCustomId());
             }
             return false; // Should never happen
         });

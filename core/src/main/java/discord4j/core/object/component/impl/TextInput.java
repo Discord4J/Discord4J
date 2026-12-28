@@ -16,11 +16,10 @@
  */
 package discord4j.core.object.component.impl;
 
-import discord4j.core.object.component.attribute.ICanBeRequiredComponent;
-import discord4j.core.object.component.attribute.ICanHavePlaceholderComponent;
-import discord4j.core.object.component.attribute.ICanHaveValueComponent;
+import discord4j.core.object.component.attribute.ICanBeRequired;
+import discord4j.core.object.component.attribute.ICanHavePlaceholder;
+import discord4j.core.object.component.attribute.ICanHaveValue;
 import discord4j.core.object.component.impl.data.TextInputStyle;
-import discord4j.core.object.component.kind.ActionComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.discordjson.json.component.ImmutableTextInputComponentData;
 import discord4j.discordjson.json.component.TextInputComponentData;
@@ -36,9 +35,9 @@ import java.util.function.Consumer;
  */
 public class TextInput
         extends ActionComponent<TextInputComponentData>
-        implements ICanBeUsedInLabelComponent, ICanBeRequiredComponent,
-        ICanHavePlaceholderComponent,
-        ICanHaveValueComponent {
+        implements ICanBeUsedInLabelComponent, ICanBeRequired,
+        ICanHavePlaceholder,
+        ICanHaveValue {
 
     /**
      * Creates a {@link TextInputStyle#SHORT short} text input.

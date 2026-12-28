@@ -16,9 +16,11 @@
  */
 package discord4j.core.object.component.impl.button;
 
+import discord4j.core.object.component.attribute.ICanHaveEmoji;
+import discord4j.core.object.component.attribute.ICanHaveLabel;
+import discord4j.core.object.component.attribute.ICanHaveUrl;
 import discord4j.core.object.component.impl.Button;
 import discord4j.core.object.component.impl.data.ButtonStyle;
-import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.emoji.Emoji;
 import discord4j.discordjson.json.component.ButtonComponentData;
 import discord4j.discordjson.json.component.ImmutableButtonComponentData;
@@ -28,7 +30,9 @@ import java.util.function.Consumer;
 /**
  * Represents a button with a style of LINK.
  */
-public class LinkButton extends Button {
+public class LinkButton
+        extends Button
+        implements ICanHaveLabel, ICanHaveEmoji, ICanHaveUrl {
 
     public static LinkButton of(String url) {
         return new LinkButton(url);
@@ -45,18 +49,22 @@ public class LinkButton extends Button {
         super(data);
     }
 
+    @Override
     public LinkButton withComponentId(Integer componentId) {
         return this.create(builder -> builder.id(componentId));
     }
 
+    @Override
     public LinkButton withUrl(String url) {
         return this.create(builder -> builder.url(url));
     }
 
+    @Override
     public LinkButton withEmoji(Emoji emoji) {
         return this.create(builder -> builder.emoji(emoji.asEmojiData()));
     }
 
+    @Override
     public LinkButton withLabel(String label) {
         return this.create(builder -> builder.label(label));
     }

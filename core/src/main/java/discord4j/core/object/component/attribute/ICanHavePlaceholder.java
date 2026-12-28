@@ -16,20 +16,18 @@
  */
 package discord4j.core.object.component.attribute;
 
-import discord4j.core.object.component.kind.BaseComponent;
-import discord4j.discordjson.json.component.attribute.ICanHaveCustomId;
-import org.jspecify.annotations.Nullable;
+import discord4j.discordjson.json.component.attribute.ICanHavePlaceholderData;
 
 import java.util.Optional;
 
-public interface ICanHaveCustomIdComponent {
+public interface ICanHavePlaceholder {
 
-    ICanHaveCustomId getData();
+    ICanHavePlaceholderData getData();
 
-    default Optional<String> getCustomId() {
-        return this.getData().customId().toOptional();
+    default Optional<String> getPlaceholder() {
+        return this.getData().placeholder().toOptional();
     }
 
-    BaseComponent withCustomId(@Nullable String customId);
+    Object withPlaceholder(String placeholder);
 
 }

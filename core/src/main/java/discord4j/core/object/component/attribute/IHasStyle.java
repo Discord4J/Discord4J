@@ -16,20 +16,14 @@
  */
 package discord4j.core.object.component.attribute;
 
-import discord4j.core.object.component.kind.BaseComponent;
-import discord4j.discordjson.json.component.attribute.ICanHaveDescription;
-import org.jspecify.annotations.Nullable;
+import discord4j.discordjson.json.component.attribute.IHasStyleData;
 
-import java.util.Optional;
+public interface IHasStyle<E extends Enum<?>> {
 
-public interface ICanHaveDescriptionComponent {
+    IHasStyleData getData();
 
-    ICanHaveDescription getData();
+    E getStyle();
 
-    default Optional<String> getDescription() {
-        return this.getData().description().toOptional();
-    }
-
-    BaseComponent withDescription(@Nullable String description);
+    Object withStyle(E style);
 
 }

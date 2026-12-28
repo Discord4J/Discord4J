@@ -18,7 +18,6 @@
 package discord4j.core.object.component.usage;
 
 import discord4j.core.object.component.impl.Label;
-import discord4j.core.object.component.kind.ActionComponent;
 import discord4j.core.object.component.kind.BaseComponent;
 
 /**

@@ -16,24 +16,23 @@
  */
 package discord4j.core.object.component.attribute;
 
-import discord4j.core.object.component.kind.BaseComponent;
-import discord4j.discordjson.json.component.attribute.ICanBeDisabled;
+import discord4j.core.object.emoji.Emoji;
+import discord4j.discordjson.json.component.attribute.ICanHaveEmojiData;
+import org.jspecify.annotations.Nullable;
 
-public interface ICanBeDisabledComponent {
+import java.util.Optional;
 
-    ICanBeDisabled getData();
+public interface ICanHaveEmoji {
 
-    /**
-     * Gets whether the component is disabled
-     *
-     * @return Whether the component is disabled.
-     */
-    default boolean isDisabled() {
-        return this.getData().disabled().toOptional().orElse(false);
+    ICanHaveEmojiData getData();
+
+    default Optional<Emoji> getEmoji() {
+        return this.getData()
+                .emoji()
+                .toOptional()
+                .map(Emoji::of);
     }
 
-    BaseComponent withDisabled();
-
-    BaseComponent withDisabled(boolean disabled);
+    Object withEmoji(@Nullable Emoji emoji);
 
 }

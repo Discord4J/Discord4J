@@ -16,19 +16,19 @@
  */
 package discord4j.core.object.component.attribute;
 
-import discord4j.core.object.component.kind.BaseComponent;
-import discord4j.discordjson.json.component.attribute.ICanHavePlaceholder;
+import discord4j.discordjson.json.component.attribute.ICanHaveValueData;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
-public interface ICanHavePlaceholderComponent {
+public interface ICanHaveValue {
 
-    ICanHavePlaceholder getData();
+    ICanHaveValueData getData();
 
-    default Optional<String> getPlaceholder() {
-        return this.getData().placeholder().toOptional();
+    default Optional<String> getValue() {
+        return this.getData().value().toOptional();
     }
 
-    BaseComponent withPlaceholder(String placeholder);
+    Object withValue(@Nullable String value);
 
 }

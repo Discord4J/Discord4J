@@ -16,24 +16,32 @@
  */
 package discord4j.core.object.component.attribute;
 
-import discord4j.core.object.component.kind.BaseComponent;
-import discord4j.discordjson.json.component.attribute.ICanBeRequired;
+import discord4j.discordjson.json.component.attribute.ICanHaveRangedValueCountData;
 
-public interface ICanBeRequiredComponent {
+public interface ICanHaveRangedValueCount {
 
-    ICanBeRequired getData();
+    ICanHaveRangedValueCountData getData();
 
     /**
-     * Gets whether the component input is required
+     * Gets the minimum number of options that must be chosen.
      *
-     * @return Whether the component input is required
+     * @return The minimum number of options that must be chosen.
      */
-    default boolean isRequired() {
-        return this.getData().required().toOptional().orElse(false);
+    default int getMinValues() {
+        return this.getData().minValues().toOptional().orElse(1);
     }
 
-    BaseComponent withRequired();
+    /**
+     * Gets the maximum number of options that must be chosen.
+     *
+     * @return The maximum number of options that must be chosen.
+     */
+    default int getMaxValues() {
+        return this.getData().maxValues().toOptional().orElse(1);
+    }
 
-    BaseComponent withRequired(boolean required);
+    Object withMinValues(int minValues);
+
+    Object withMaxValues(int maxValues);
 
 }

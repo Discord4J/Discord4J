@@ -16,16 +16,23 @@
  */
 package discord4j.core.object.component.attribute;
 
-import discord4j.discordjson.json.component.attribute.ICanHaveValue;
+import discord4j.discordjson.json.component.attribute.ICanBeSpoilerData;
 
-import java.util.Optional;
+public interface ICanBeSpoiler {
 
-public interface ICanHaveValueComponent {
+    ICanBeSpoilerData getData();
 
-    ICanHaveValue getData();
-
-    default Optional<String> getValue() {
-        return this.getData().value().toOptional();
+    /**
+     * Gets whether the component input is spoiler
+     *
+     * @return Whether the component input is spoiler
+     */
+    default boolean isSpoiler() {
+        return this.getData().spoiler().toOptional().orElse(false);
     }
+
+    Object withSpoiler();
+
+    Object withSpoiler(boolean spoiler);
 
 }

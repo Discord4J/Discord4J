@@ -16,17 +16,12 @@
  */
 package discord4j.core.object.component.attribute;
 
-import discord4j.core.object.component.kind.BaseComponent;
-import discord4j.discordjson.json.component.attribute.IHasLabel;
+import discord4j.discordjson.json.component.attribute.IHasCustomIdData;
 
-public interface IHasLabelComponent {
+public interface IHasCustomId {
 
-    IHasLabel getData();
+    IHasCustomIdData getData();
 
-    default String getLabel() {
-        return this.getData().label();
-    }
-
-    BaseComponent withLabel(String label);
+    Object withCustomId(String customId);
 
 }

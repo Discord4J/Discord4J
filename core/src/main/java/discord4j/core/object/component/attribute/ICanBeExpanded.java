@@ -16,17 +16,22 @@
  */
 package discord4j.core.object.component.attribute;
 
-import discord4j.discordjson.json.component.attribute.ICanHaveValues;
+import discord4j.discordjson.json.component.attribute.ICanBeExpandedData;
 
-import java.util.Collections;
-import java.util.List;
+public interface ICanBeExpanded {
 
-public interface ICanHaveValuesComponent {
+    ICanBeExpandedData getData();
 
-    ICanHaveValues getData();
-
-    default List<String> getValues() {
-        return this.getData().values().toOptional().orElse(Collections.emptyList());
+    /**
+     * Gets whether the component is expanded
+     *
+     * @return Whether the component is expanded.
+     */
+    default boolean isExpanded() {
+        return this.getData().expanded().toOptional().orElse(false);
     }
 
+    Object withExpanded();
+
+    Object withExpanded(boolean expanded);
 }

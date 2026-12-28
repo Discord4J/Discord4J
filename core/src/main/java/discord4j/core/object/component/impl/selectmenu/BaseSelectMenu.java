@@ -16,14 +16,16 @@
  */
 package discord4j.core.object.component.impl.selectmenu;
 
-import discord4j.core.object.component.attribute.ICanBeDisabledComponent;
-import discord4j.core.object.component.attribute.ICanBeRequiredComponent;
-import discord4j.core.object.component.attribute.ICanHavePlaceholderComponent;
-import discord4j.core.object.component.attribute.ICanHaveRangedValueCountComponent;
-import discord4j.core.object.component.attribute.IHaveValuesComponent;
+import discord4j.core.object.component.Component;
+import discord4j.core.object.component.attribute.ICanBeDisabled;
+import discord4j.core.object.component.attribute.ICanBeRequired;
+import discord4j.core.object.component.attribute.ICanHavePlaceholder;
+import discord4j.core.object.component.attribute.ICanHaveRangedValueCount;
+import discord4j.core.object.component.attribute.IHasCustomId;
+import discord4j.core.object.component.attribute.IHasValuesInInteractions;
+import discord4j.core.object.component.kind.ActionComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInActionRowComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
-import discord4j.core.object.component.kind.ActionComponent;
 import discord4j.discordjson.json.component.type.SelectComponentDataBase;
 
 /**
@@ -37,10 +39,10 @@ import discord4j.discordjson.json.component.type.SelectComponentDataBase;
  * @see discord4j.core.object.component.impl.selectmenu.MentionableSelectMenu
  */
 public abstract class BaseSelectMenu<D extends SelectComponentDataBase>
-        extends ActionComponent<D>
-        implements ICanBeUsedInLabelComponent, ICanBeUsedInActionRowComponent, ICanHavePlaceholderComponent,
-        ICanHaveRangedValueCountComponent, ICanBeDisabledComponent,
-        ICanBeRequiredComponent, IHaveValuesComponent {
+        extends Component<D>
+        implements ActionComponent, ICanBeUsedInLabelComponent, ICanBeUsedInActionRowComponent,
+        IHasCustomId, ICanBeDisabled, ICanHaveRangedValueCount,
+        ICanBeRequired, ICanHavePlaceholder, IHasValuesInInteractions {
 
     protected BaseSelectMenu(D data) {
         super(data);

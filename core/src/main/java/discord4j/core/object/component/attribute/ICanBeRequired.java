@@ -16,16 +16,23 @@
  */
 package discord4j.core.object.component.attribute;
 
-import discord4j.discordjson.json.component.attribute.IHaveValues;
+import discord4j.discordjson.json.component.attribute.ICanBeRequiredData;
 
-import java.util.List;
+public interface ICanBeRequired {
 
-public interface IHaveValuesComponent {
+    ICanBeRequiredData getData();
 
-    IHaveValues getData();
-
-    default List<String> getValues() {
-        return this.getData().values();
+    /**
+     * Gets whether the component input is required
+     *
+     * @return Whether the component input is required
+     */
+    default boolean isRequired() {
+        return this.getData().required().toOptional().orElse(false);
     }
+
+    Object withRequired();
+
+    Object withRequired(boolean required);
 
 }

@@ -17,13 +17,15 @@
 package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.attribute.ICanBeDefault;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.discordjson.json.component.CheckboxComponentData;
 import discord4j.discordjson.json.component.ImmutableCheckboxComponentData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
-public class Checkbox extends Component<CheckboxComponentData> implements ICanBeUsedInLabelComponent {
+public class Checkbox extends Component<CheckboxComponentData>
+        implements ICanBeUsedInLabelComponent, ICanBeDefault {
 
     /**
      * Creates a checkbox.
@@ -107,5 +109,10 @@ public class Checkbox extends Component<CheckboxComponentData> implements ICanBe
     @Override
     public Checkbox withComponentId(@Nullable Integer componentId) {
         return new Checkbox(CheckboxComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
+    }
+
+    @Override
+    public Checkbox withIsDefault(@Nullable Boolean isDefault) {
+        return new Checkbox(CheckboxComponentData.builder().from(this.getData()).isDefault(Possible.ofNullable(isDefault)).build());
     }
 }

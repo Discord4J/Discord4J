@@ -17,13 +17,12 @@
 package discord4j.core.object.component.impl;
 
 import discord4j.common.util.Snowflake;
-import discord4j.core.object.component.attribute.ICanBeDisabledComponent;
+import discord4j.core.object.component.Component;
+import discord4j.core.object.component.attribute.ICanBeDisabled;
 import discord4j.core.object.component.impl.button.ActionButton;
 import discord4j.core.object.component.impl.button.LinkButton;
 import discord4j.core.object.component.impl.button.PremiumButton;
 import discord4j.core.object.component.impl.data.ButtonStyle;
-import discord4j.core.object.component.kind.ActionComponent;
-import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.usage.ICanBeUsedAsAccessoryComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInActionRowComponent;
 import discord4j.core.object.emoji.Emoji;
@@ -41,8 +40,8 @@ import java.util.Optional;
  * @see <a href="https://discord.com/developers/docs/components/reference#button">Buttons</a>
  */
 public class Button
-        extends ActionComponent<ButtonComponentData>
-        implements ICanBeUsedInActionRowComponent, ICanBeUsedAsAccessoryComponent, ICanBeDisabledComponent {
+        extends Component<ButtonComponentData>
+        implements ICanBeUsedInActionRowComponent, ICanBeUsedAsAccessoryComponent, ICanBeDisabled {
 
     /**
      * Creates a {@link ButtonStyle#PRIMARY primary} button.

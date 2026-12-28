@@ -16,7 +16,6 @@
  */
 package discord4j.core.event.domain.interaction;
 
-import discord4j.common.annotations.Experimental;
 import discord4j.core.GatewayDiscordClient;
 import discord4j.core.object.command.Interaction;
 import discord4j.core.object.component.impl.Button;
@@ -43,7 +42,6 @@ import java.util.Collection;
  * <p>
  * <img src="doc-files/InteractionCreateEvent.png">
  */
-@Experimental
 public class ButtonInteractionEvent extends ComponentInteractionEvent {
 
     public ButtonInteractionEvent(GatewayDiscordClient gateway, ShardInfo shardInfo, Interaction interaction) {

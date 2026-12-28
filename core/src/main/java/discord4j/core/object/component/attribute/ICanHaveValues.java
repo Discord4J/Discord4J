@@ -16,17 +16,22 @@
  */
 package discord4j.core.object.component.attribute;
 
-import discord4j.core.object.component.kind.BaseComponent;
-import discord4j.discordjson.json.component.attribute.IHasCustomId;
+import discord4j.discordjson.json.component.attribute.ICanHaveValuesData;
+import org.jspecify.annotations.Nullable;
 
-public interface IHasCustomIdComponent {
+import java.util.Collections;
+import java.util.List;
 
-    IHasCustomId getData();
+public interface ICanHaveValues {
 
-    default String getCustomId() {
-        return this.getData().customId();
+    ICanHaveValuesData getData();
+
+    default List<String> getValues() {
+        return this.getData().values().toOptional().orElse(Collections.emptyList());
     }
 
-    BaseComponent withCustomId(String customId);
+    Object withValues(@Nullable List<String> values);
+
+    Object withValues(@Nullable String... values);
 
 }

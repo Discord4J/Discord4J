@@ -16,15 +16,16 @@
  */
 package discord4j.core.object.component.attribute;
 
-import discord4j.core.object.component.kind.BaseComponent;
-import discord4j.discordjson.json.component.attribute.IHasStyle;
+import discord4j.discordjson.json.component.attribute.IHasLabelData;
 
-public interface IHasStyleComponent<E extends Enum<?>> {
+public interface IHasLabel {
 
-    IHasStyle getData();
+    IHasLabelData getData();
 
-    E getStyle();
+    default String getLabel() {
+        return this.getData().label();
+    }
 
-    BaseComponent withStyle(E style);
+    Object withLabel(String label);
 
 }

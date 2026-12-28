@@ -16,20 +16,19 @@
  */
 package discord4j.core.object.component.attribute;
 
-import discord4j.core.object.component.kind.BaseComponent;
-import discord4j.discordjson.json.component.attribute.ICanHaveUrl;
+import discord4j.discordjson.json.component.attribute.ICanHaveDescriptionData;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
-public interface ICanHaveUrlComponent {
+public interface ICanHaveDescription {
 
-    ICanHaveUrl getData();
+    ICanHaveDescriptionData getData();
 
-    default Optional<String> getUrl() {
-        return this.getData().url().toOptional();
+    default Optional<String> getDescription() {
+        return this.getData().description().toOptional();
     }
 
-    BaseComponent withUrl(@Nullable String url);
+    Object withDescription(@Nullable String description);
 
 }

@@ -16,24 +16,19 @@
  */
 package discord4j.core.object.component.attribute;
 
-import discord4j.core.object.component.kind.BaseComponent;
-import discord4j.core.object.emoji.Emoji;
-import discord4j.discordjson.json.component.attribute.ICanHaveEmoji;
+import discord4j.discordjson.json.component.attribute.ICanHaveUrlData;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
-public interface ICanHaveEmojiComponent {
+public interface ICanHaveUrl {
 
-    ICanHaveEmoji getData();
+    ICanHaveUrlData getData();
 
-    default Optional<Emoji> getEmoji() {
-        return this.getData()
-                .emoji()
-                .toOptional()
-                .map(Emoji::of);
+    default Optional<String> getUrl() {
+        return this.getData().url().toOptional();
     }
 
-    BaseComponent withEmoji(@Nullable Emoji emoji);
+    Object withUrl(@Nullable String url);
 
 }

@@ -21,6 +21,7 @@ import discord4j.core.object.component.impl.Button;
 import discord4j.core.object.component.impl.data.ButtonStyle;
 import discord4j.discordjson.json.component.ButtonComponentData;
 import discord4j.discordjson.json.component.ImmutableButtonComponentData;
+import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
@@ -44,7 +45,8 @@ public class PremiumButton extends Button {
         super(data);
     }
 
-    public PremiumButton withComponentId(Integer componentId) {
+    @Override
+    public PremiumButton withComponentId(@Nullable Integer componentId) {
         return this.create(builder -> builder.id(componentId));
     }
 

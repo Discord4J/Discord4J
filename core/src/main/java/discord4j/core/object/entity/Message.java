@@ -694,7 +694,7 @@ public final class Message implements Entity {
                 .flatMap(layoutComponent -> ((LayoutComponent<?>) layoutComponent).getAllChildren().stream())
                 .filter(component -> component instanceof ActionComponent)
                 .map(ActionComponent.class::cast)
-                .filter(actionComponent -> customId.equalsIgnoreCase(((ActionComponent<?>)actionComponent).getCustomId().orElse("")))
+                .filter(actionComponent -> customId.equalsIgnoreCase(actionComponent.getCustomId()))
             .map(BaseComponent.class::cast)
                 .findFirst();
     }
