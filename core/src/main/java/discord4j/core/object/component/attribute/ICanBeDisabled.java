@@ -32,10 +32,21 @@ public interface ICanBeDisabled<C, B extends ICanBeDisabledData.Builder> extends
         return this.getData().disabled().toOptional().orElse(false);
     }
 
+    /**
+     * Return a copy of this object with the disabled field set to true
+     *
+     * @return A copy of this object
+     */
     default C withDisabled() {
         return this.mutate(b -> b.disabled(Possible.of(true)));
     }
 
+    /**
+     * Return a copy of this object with the disabled field set
+     *
+     * @param disabled the value to set for disabled
+     * @return A copy of this object
+     */
     default C withDisabled(boolean disabled) {
         return this.mutate(b -> b.disabled(Possible.of(disabled)));
     }

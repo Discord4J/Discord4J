@@ -22,10 +22,21 @@ public interface IHasLabel<C, B extends IHasLabelData.Builder> extends IMutable<
 
     IHasLabelData getData();
 
+    /**
+     * Get the label
+     *
+     * @return The label
+     */
     default String getLabel() {
         return this.getData().label();
     }
 
+    /**
+     * Return a copy of this object with the label field set
+     *
+     * @param label the value to set for label
+     * @return A copy of this object
+     */
     default C withLabel(String label) {
         return this.mutate(b -> b.label(label));
     }

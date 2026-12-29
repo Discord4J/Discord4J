@@ -27,10 +27,21 @@ public interface ICanHaveNullableDescription<C, B extends ICanHaveNullableDescri
 
     ICanHaveNullableDescriptionData getData();
 
+    /**
+     * Get the description, if present
+     *
+     * @return A {@link Optional} containing the description, if present
+     */
     default Optional<String> getDescription() {
         return Possible.flatOpt(this.getData().description());
     }
 
+    /**
+     * Return a copy of this object with the description field set
+     *
+     * @param description the value to set for description
+     * @return A copy of this object
+     */
     default C withDescription(@Nullable String description) {
         return this.mutate(b -> b.description(Possible.of(Optional.ofNullable(description))));
     }

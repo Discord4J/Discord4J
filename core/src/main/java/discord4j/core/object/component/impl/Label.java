@@ -30,6 +30,11 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
+/**
+ * Represent a label component
+ *
+ * @see <a href="https://docs.discord.com/developers/components/reference#label">Label</a>
+ */
 public class Label
         extends Component<LabelComponentData>
         implements TopLevelModalComponent,

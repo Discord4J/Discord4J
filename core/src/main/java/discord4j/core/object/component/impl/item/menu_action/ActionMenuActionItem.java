@@ -10,6 +10,9 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
+/**
+ * Represent a MenuActionItem with a style of DEFAULT or DANGER
+ */
 public class ActionMenuActionItem
         extends MenuActionItem<ActionMenuActionItem>
         implements ActionComponent,

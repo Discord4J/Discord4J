@@ -48,7 +48,10 @@ public abstract class Button
      * @return A button with the given data.
      */
     public static ActionButton primary(String customId) {
-        return ActionButton.primary(customId);
+        return ActionButton.of(ButtonComponentData.builder()
+                .style(ButtonStyle.PRIMARY.getValue())
+                .customId(customId)
+                .build());
     }
 
     /**
@@ -58,7 +61,10 @@ public abstract class Button
      * @return A button with the given data.
      */
     public static ActionButton secondary(String customId) {
-        return ActionButton.secondary(customId);
+        return ActionButton.of(ButtonComponentData.builder()
+                .style(ButtonStyle.SECONDARY.getValue())
+                .customId(customId)
+                .build());
     }
 
     /**
@@ -68,7 +74,10 @@ public abstract class Button
      * @return A button with the given data.
      */
     public static ActionButton success(String customId) {
-        return ActionButton.success(customId);
+        return ActionButton.of(ButtonComponentData.builder()
+                .style(ButtonStyle.SUCCESS.getValue())
+                .customId(customId)
+                .build());
     }
 
     /**
@@ -78,7 +87,10 @@ public abstract class Button
      * @return A button with the given data.
      */
     public static ActionButton danger(String customId) {
-        return ActionButton.danger(customId);
+        return ActionButton.of(ButtonComponentData.builder()
+                .style(ButtonStyle.DANGER.getValue())
+                .customId(customId)
+                .build());
     }
 
     /**
@@ -88,7 +100,10 @@ public abstract class Button
      * @return A button with the given data.
      */
     public static LinkButton link(String url) {
-        return LinkButton.of(url);
+        return LinkButton.of(ButtonComponentData.builder()
+                .style(ButtonStyle.LINK.getValue())
+                .url(url)
+                .build());
     }
 
     /**
@@ -98,7 +113,10 @@ public abstract class Button
      * @return A button with the given data.
      */
     public static PremiumButton premium(Snowflake skuId) {
-        return PremiumButton.of(skuId);
+        return PremiumButton.of(ButtonComponentData.builder()
+                .style(ButtonStyle.PREMIUM.getValue())
+                .skuId(skuId.asString())
+                .build());
     }
 
     public static Button of(ButtonStyle style) {

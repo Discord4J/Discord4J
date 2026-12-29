@@ -35,18 +35,11 @@ public class PremiumButton extends Button
         ICanBeDisabled<PremiumButton, ButtonComponentData.Builder>,
         IHasComponentId<PremiumButton, ButtonComponentData.Builder> {
 
-    public static PremiumButton of(Snowflake skuId) {
-        return new PremiumButton(skuId);
+    public static PremiumButton of(ButtonComponentData data) {
+        return new PremiumButton(data);
     }
 
-    private PremiumButton(Snowflake skuId) {
-        this(ButtonComponentData.builder()
-                .style(ButtonStyle.PREMIUM.getValue())
-                .skuId(skuId.asString())
-                .build());
-    }
-
-    public PremiumButton(ButtonComponentData data) {
+    protected PremiumButton(ButtonComponentData data) {
         super(data);
     }
 

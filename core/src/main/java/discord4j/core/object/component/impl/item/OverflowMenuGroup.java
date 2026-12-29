@@ -28,6 +28,11 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
+/**
+ * Represent an Overflow Menu Group
+ *
+ * @see <a href="https://docs.discord.com/developers/components/reference#overflow-menu-overflow-menu-group-structure">OverflowMenuGroup</a>
+ */
 public class OverflowMenuGroup
         implements DataHolder<OverflowMenuGroupData>,
         IMutable<OverflowMenuGroup, OverflowMenuGroupData.Builder>,
@@ -37,6 +42,13 @@ public class OverflowMenuGroup
         return new OverflowMenuGroup(data);
     }
 
+    /**
+     * Create a new OverflowMenuGroup
+     *
+     * @param label The label of the OverflowMenuGroup
+     * @param items The items contained in the OverflowMenuGroup
+     * @return A new OverflowMenuGroup
+     */
     public static OverflowMenuGroup of(String label, MenuActionItem<?>... items) {
         return new OverflowMenuGroup(OverflowMenuGroupData.builder()
                 .label(label)
@@ -44,6 +56,13 @@ public class OverflowMenuGroup
                 .build());
     }
 
+    /**
+     * Create a new OverflowMenuGroup
+     *
+     * @param label The label of the OverflowMenuGroup
+     * @param items The items contained in the OverflowMenuGroup
+     * @return A new OverflowMenuGroup
+     */
     public static OverflowMenuGroup of(String label, List<MenuActionItem<?>> items) {
         return new OverflowMenuGroup(OverflowMenuGroupData.builder()
                 .label(label)
@@ -62,6 +81,11 @@ public class OverflowMenuGroup
         return this.data;
     }
 
+    /**
+     * Get the items of this group
+     *
+     * @return A {@link List} containing the items of this group
+     */
     public List<MenuActionItem<?>> getItems() {
         return this.data.components()
                 .stream()
@@ -69,32 +93,68 @@ public class OverflowMenuGroup
                 .collect(Collectors.toList());
     }
 
+    /**
+     * Create a new OverflowMenuGroup from this one, with the given items
+     *
+     * @param items The items contained in the OverflowMenuGroup
+     * @return A new OverflowMenuGroup based on this one
+     */
     public OverflowMenuGroup withItems(List<MenuActionItem<?>> items) {
         return this.mutate(builder -> builder.components(ComponentUtil.unwrapC(items)));
     }
 
+    /**
+     * Create a new OverflowMenuGroup from this one, with the given items
+     *
+     * @param items The items contained in the OverflowMenuGroup
+     * @return A new OverflowMenuGroup based on this one
+     */
     public OverflowMenuGroup withItems(MenuActionItem<?>... items) {
         return this.mutate(builder -> builder.components(ComponentUtil.unwrapC(items)));
     }
 
+    /**
+     * Create a new OverflowMenuGroup from this one, with the given items added
+     *
+     * @param itemsToAdd The items to add in the OverflowMenuGroup
+     * @return A new OverflowMenuGroup based on this one
+     */
     public OverflowMenuGroup withAddedItems(List<MenuActionItem<?>> itemsToAdd) {
         List<MenuActionItem<?>> newItems = new ArrayList<>(this.getItems());
         newItems.addAll(itemsToAdd);
         return this.mutate(builder -> builder.components(ComponentUtil.unwrapC(newItems)));
     }
 
+    /**
+     * Create a new OverflowMenuGroup from this one, with the given items added
+     *
+     * @param itemsToAdd The items to add in the OverflowMenuGroup
+     * @return A new OverflowMenuGroup based on this one
+     */
     public OverflowMenuGroup withAddedItems(MenuActionItem<?>... itemsToAdd) {
         List<MenuActionItem<?>> newItems = new ArrayList<>(this.getItems());
         newItems.addAll(Arrays.asList(itemsToAdd));
         return this.mutate(builder -> builder.components(ComponentUtil.unwrapC(newItems)));
     }
 
+    /**
+     * Create a new OverflowMenuGroup from this one, with the given items removed
+     *
+     * @param itemsToRemove The items to remove in the OverflowMenuGroup
+     * @return A new OverflowMenuGroup based on this one
+     */
     public OverflowMenuGroup withRemovedItems(List<MenuActionItem<?>> itemsToRemove) {
         List<MenuActionItem<?>> newItems = new ArrayList<>(this.getItems());
         newItems.removeAll(itemsToRemove);
         return this.mutate(builder -> builder.components(ComponentUtil.unwrapC(newItems)));
     }
 
+    /**
+     * Create a new OverflowMenuGroup from this one, with the given items removed
+     *
+     * @param itemsToRemove The items to remove in the OverflowMenuGroup
+     * @return A new OverflowMenuGroup based on this one
+     */
     public OverflowMenuGroup withRemovedItems(MenuActionItem<?>... itemsToRemove) {
         List<MenuActionItem<?>> newItems = new ArrayList<>(this.getItems());
         newItems.removeAll(Arrays.asList(itemsToRemove));

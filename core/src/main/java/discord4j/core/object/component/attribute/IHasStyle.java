@@ -22,8 +22,19 @@ public interface IHasStyle<E extends Enum<?>> {
 
     IHasStyleData getData();
 
+    /**
+     * Get the style
+     *
+     * @return The style
+     */
     E getStyle();
 
+    /**
+     * Return a copy of this object with the style field set
+     *
+     * @param style the value to set for style
+     * @return A copy of this object
+     */
     Object withStyle(E style);
 
 }

@@ -26,10 +26,21 @@ public interface ICanHavePlaceholder<C, B extends ICanHavePlaceholderData.Builde
 
     ICanHavePlaceholderData getData();
 
+    /**
+     * Get the placeholder, if present
+     *
+     * @return A {@link Optional} containing the placeholder, if present
+     */
     default Optional<String> getPlaceholder() {
         return this.getData().placeholder().toOptional();
     }
 
+    /**
+     * Return a copy of this object with the placeholder field set
+     *
+     * @param placeholder the value to set for placeholder
+     * @return A copy of this object
+     */
     default C withPlaceholder(@Nullable String placeholder) {
         return this.mutate(b -> b.placeholder(Possible.ofNullable(placeholder)));
     }

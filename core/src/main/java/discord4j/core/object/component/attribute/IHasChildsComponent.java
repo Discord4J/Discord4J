@@ -11,6 +11,11 @@ public interface IHasChildsComponent {
 
     IHasChildsComponentData getData();
 
+    /**
+     * Get the child components of this object
+     *
+     * @return A {@link List} containing the direct child components of this object
+     */
     default List<BaseComponent> getComponents() {
         return this.getData()
                 .components()

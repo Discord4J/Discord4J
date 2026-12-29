@@ -23,10 +23,21 @@ public interface IHasMedia<C, B extends IHasMediaData.Builder> extends IMutable<
 
     IHasMediaData getData();
 
+    /**
+     * Get the media
+     *
+     * @return The media
+     */
     default UnfurledMediaItem getMedia() {
         return new UnfurledMediaItem(this.getData().media());
     }
 
+    /**
+     * Return a copy of this object with the media field set
+     *
+     * @param media the value to set for media
+     * @return A copy of this object
+     */
     default C withMedia(UnfurledMediaItem media) {
         return this.mutate(b -> b.media(media.getData()));
     }

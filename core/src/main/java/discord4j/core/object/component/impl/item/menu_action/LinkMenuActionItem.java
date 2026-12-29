@@ -8,6 +8,9 @@ import discord4j.discordjson.json.component.MenuActionItemComponentData;
 
 import java.util.function.Consumer;
 
+/**
+ * Represent a MenuActionItem with a style of DEFAULT or LINK
+ */
 public class LinkMenuActionItem
         extends MenuActionItem<LinkMenuActionItem>
         implements IMutable<LinkMenuActionItem, MenuActionItemComponentData.Builder>,

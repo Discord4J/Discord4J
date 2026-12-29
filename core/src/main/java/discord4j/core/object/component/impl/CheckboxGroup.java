@@ -34,6 +34,11 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
+/**
+ * Represent a checkbox group component
+ *
+ * @see <a href="https://docs.discord.com/developers/components/reference#checkbox-group">CheckboxGroup</a>
+ */
 public class CheckboxGroup
         extends Component<CheckboxGroupComponentData>
         implements ICanBeUsedInLabelComponent,
@@ -112,6 +117,11 @@ public class CheckboxGroup
         super(data);
     }
 
+    /**
+     * Get the options of this group
+     *
+     * @return A {@link List} containing the options
+     */
     public List<CheckboxGroupOption> getOptions() {
         return this.getData()
                 .options()
@@ -120,32 +130,68 @@ public class CheckboxGroup
                 .collect(Collectors.toList());
     }
 
+    /**
+     * Create a copy of this group with new options
+     *
+     * @param options The new options
+     * @return A copy of this group
+     */
     public CheckboxGroup withOptions(List<CheckboxGroupOption> options) {
         return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
+    /**
+     * Create a copy of this group with new options
+     *
+     * @param options The new options
+     * @return A copy of this group
+     */
     public CheckboxGroup withOptions(CheckboxGroupOption... options) {
         return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
+    /**
+     * Create a copy of this group with added options
+     *
+     * @param optionsToAdd The options to add
+     * @return A copy of this group
+     */
     public CheckboxGroup withAddedOptions(List<CheckboxGroupOption> optionsToAdd) {
         List<CheckboxGroupOption> options = new ArrayList<>(this.getOptions());
         options.addAll(optionsToAdd);
         return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
+    /**
+     * Create a copy of this group with added options
+     *
+     * @param optionsToAdd The options to add
+     * @return A copy of this group
+     */
     public CheckboxGroup withAddedOptions(CheckboxGroupOption... optionsToAdd) {
         List<CheckboxGroupOption> options = new ArrayList<>(this.getOptions());
         options.addAll(Arrays.asList(optionsToAdd));
         return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
+    /**
+     * Create a copy of this group with removed options
+     *
+     * @param optionsToRemove The options to remove
+     * @return A copy of this group
+     */
     public CheckboxGroup withRemovedOptions(List<CheckboxGroupOption> optionsToRemove) {
         List<CheckboxGroupOption> options = new ArrayList<>(this.getOptions());
         options.removeAll(optionsToRemove);
         return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
+    /**
+     * Create a copy of this group with removed options
+     *
+     * @param optionsToRemove The options to remove
+     * @return A copy of this group
+     */
     public CheckboxGroup withRemovedOptions(CheckboxGroupOption... optionsToRemove) {
         List<CheckboxGroupOption> options = new ArrayList<>(this.getOptions());
         options.removeAll(Arrays.asList(optionsToRemove));

@@ -27,6 +27,11 @@ public interface ICanHaveEmoji<C, B extends ICanHaveEmojiData.Builder> extends I
 
     ICanHaveEmojiData getData();
 
+    /**
+     * Get the emoji, if present
+     *
+     * @return A {@link Optional} containing the emoji, if present
+     */
     default Optional<Emoji> getEmoji() {
         return this.getData()
                 .emoji()
@@ -34,6 +39,12 @@ public interface ICanHaveEmoji<C, B extends ICanHaveEmojiData.Builder> extends I
                 .map(Emoji::of);
     }
 
+    /**
+     * Return a copy of this object with the emoji field set
+     *
+     * @param emoji the value to set for emoji
+     * @return A copy of this object
+     */
     default C withEmoji(@Nullable Emoji emoji) {
         return this.mutate(b -> b.emoji(Possible.ofNullable(emoji).map(Emoji::asEmojiData)));
     }

@@ -22,6 +22,12 @@ public interface IHasCustomId<C, B extends IHasCustomIdData.Builder> extends IMu
 
     IHasCustomIdData getData();
 
+    /**
+     * Return a copy of this object with the custom id field set
+     *
+     * @param customId the value to set for custom id
+     * @return A copy of this object
+     */
     default C withCustomId(String customId) {
         return this.mutate(b -> b.customId(customId));
     }

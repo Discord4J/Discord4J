@@ -32,10 +32,21 @@ public interface ICanBeSpoiler<C, B extends ICanBeSpoilerData.Builder> extends I
         return this.getData().spoiler().toOptional().orElse(false);
     }
 
+    /**
+     * Return a copy of this object with the spoiler field set to true
+     *
+     * @return A copy of this object
+     */
     default C withSpoiler() {
         return this.mutate(b -> b.spoiler(Possible.of(true)));
     }
 
+    /**
+     * Return a copy of this object with the spoiler field set
+     *
+     * @param spoiler the value to set for spoiler
+     * @return A copy of this object
+     */
     default C withSpoiler(boolean spoiler) {
         return this.mutate(b -> b.spoiler(Possible.of(spoiler)));
     }

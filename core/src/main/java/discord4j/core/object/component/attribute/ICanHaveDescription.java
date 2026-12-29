@@ -26,10 +26,21 @@ public interface ICanHaveDescription<C, B extends ICanHaveDescriptionData.Builde
 
     ICanHaveDescriptionData getData();
 
+    /**
+     * Get the description, if present
+     *
+     * @return A {@link Optional} containing the description if present
+     */
     default Optional<String> getDescription() {
         return this.getData().description().toOptional();
     }
 
+    /**
+     * Return a copy of this object with the description field set
+     *
+     * @param description the value to set for description
+     * @return A copy of this object
+     */
     default C withDescription(@Nullable String description) {
         return this.mutate(b -> b.description(Possible.ofNullable(description)));
     }

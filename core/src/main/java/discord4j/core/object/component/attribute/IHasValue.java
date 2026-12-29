@@ -22,10 +22,21 @@ public interface IHasValue<C, B extends IHasValueData.Builder> extends IMutable<
 
     IHasValueData getData();
 
+    /**
+     * Get the value
+     *
+     * @return The value
+     */
     default String getValue() {
         return this.getData().value();
     }
 
+    /**
+     * Return a copy of this object with the value field set
+     *
+     * @param value the value to set for value
+     * @return A copy of this object
+     */
     default C withValue(String value) {
         return this.mutate(b -> b.value(value));
     }

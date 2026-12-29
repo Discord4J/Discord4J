@@ -6,6 +6,9 @@ import discord4j.discordjson.json.component.MenuActionItemComponentData;
 
 import java.util.function.Consumer;
 
+/**
+ * Represent a MenuActionItem with an unknown style
+ */
 public class UnknownMenuActionItem extends MenuActionItem<UnknownMenuActionItem> {
 
     public static UnknownMenuActionItem of(MenuActionItemComponentData data) {

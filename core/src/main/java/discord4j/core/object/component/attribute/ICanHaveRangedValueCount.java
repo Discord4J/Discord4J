@@ -41,10 +41,22 @@ public interface ICanHaveRangedValueCount<C, B extends ICanHaveRangedValueCountD
         return this.getData().maxValues().toOptional().orElse(1);
     }
 
+    /**
+     * Return a copy of this object with the min values field set
+     *
+     * @param minValues the value to set for min values
+     * @return A copy of this object
+     */
     default C withMinValues(int minValues) {
         return this.mutate(b -> b.minValues(Possible.of(minValues)));
     }
 
+    /**
+     * Return a copy of this object with the max values field set
+     *
+     * @param maxValues the value to set for max values
+     * @return A copy of this object
+     */
     default C withMaxValues(int maxValues) {
         return this.mutate(b -> b.maxValues(Possible.of(maxValues)));
     }

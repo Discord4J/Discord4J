@@ -26,10 +26,21 @@ public interface ICanHaveValue<C, B extends ICanHaveValueData.Builder> extends I
 
     ICanHaveValueData getData();
 
+    /**
+     * Get the value, if present
+     *
+     * @return A {@link Optional} containing the value, if present
+     */
     default Optional<String> getValue() {
         return this.getData().value().toOptional();
     }
 
+    /**
+     * Return a copy of this object with the value field set
+     *
+     * @param value the value to set for value
+     * @return A copy of this object
+     */
     default C withValue(@Nullable String value) {
         return this.mutate(b -> b.value(Possible.ofNullable(value)));
     }

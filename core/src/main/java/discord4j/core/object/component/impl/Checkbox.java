@@ -26,6 +26,11 @@ import discord4j.discordjson.json.component.ImmutableCheckboxComponentData;
 
 import java.util.function.Consumer;
 
+/**
+ * Represent a checkbox component
+ *
+ * @see <a href="https://docs.discord.com/developers/components/reference#checkbox">Checkbox</a>
+ */
 public class Checkbox extends Component<CheckboxComponentData>
         implements IMutable<Checkbox, CheckboxComponentData.Builder>,
         ICanBeUsedInLabelComponent,

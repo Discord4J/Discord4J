@@ -23,6 +23,12 @@ public interface ICanHaveCustomId<C, B extends ICanHaveCustomIdData.Builder> ext
 
     ICanHaveCustomIdData getData();
 
+    /**
+     * Return a copy of this object with the customId field set
+     *
+     * @param customId the value to set for customId
+     * @return A copy of this object
+     */
     default C withCustomId(String customId) {
         return this.mutate(b -> b.customId(Possible.of(customId)));
     }

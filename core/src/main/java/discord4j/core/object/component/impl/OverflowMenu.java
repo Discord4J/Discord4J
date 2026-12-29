@@ -31,6 +31,11 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
+/**
+ * Represent an overflow menu component
+ *
+ * @see <a href="https://docs.discord.com/developers/components/reference#overflow-menu">OverflowMenu</a>
+ */
 public class OverflowMenu extends Component<OverflowMenuComponentData>
         implements ICanBeUsedInActionRowComponent, ICanBeUsedAsAccessoryComponent,
         IMutable<OverflowMenu, OverflowMenuComponentData.Builder>,
@@ -40,18 +45,37 @@ public class OverflowMenu extends Component<OverflowMenuComponentData>
         return new OverflowMenu(data);
     }
 
+    /**
+     * Create a new overflow menu with the given groups
+     *
+     * @param groups The groups in the new menu
+     * @return A new OverflowMenu
+     */
     public static OverflowMenu of(OverflowMenuGroup... groups) {
         return new OverflowMenu(OverflowMenuComponentData.builder()
                 .groups(ComponentUtil.unwrap(groups))
                 .build());
     }
 
+    /**
+     * Create a new overflow menu with the given groups
+     *
+     * @param groups The groups in the new menu
+     * @return A new OverflowMenu
+     */
     public static OverflowMenu of(List<OverflowMenuGroup> groups) {
         return new OverflowMenu(OverflowMenuComponentData.builder()
                 .groups(ComponentUtil.unwrap(groups))
                 .build());
     }
 
+    /**
+     * Create a new overflow menu with the given groups
+     *
+     * @param componentId The component id of the new menu
+     * @param groups The groups in the new menu
+     * @return A new OverflowMenu
+     */
     public static OverflowMenu of(int componentId, OverflowMenuGroup... groups) {
         return new OverflowMenu(OverflowMenuComponentData.builder()
                 .id(componentId)
@@ -59,6 +83,13 @@ public class OverflowMenu extends Component<OverflowMenuComponentData>
                 .build());
     }
 
+    /**
+     * Create a new overflow menu with the given groups
+     *
+     * @param componentId The component id of the new menu
+     * @param groups The groups in the new menu
+     * @return A new OverflowMenu
+     */
     public static OverflowMenu of(int componentId, List<OverflowMenuGroup> groups) {
         return new OverflowMenu(OverflowMenuComponentData.builder()
                 .id(componentId)
@@ -70,6 +101,11 @@ public class OverflowMenu extends Component<OverflowMenuComponentData>
         super(data);
     }
 
+    /**
+     * Get the groups in this overflow menu
+     *
+     * @return A {@link List} containing the groups of this overflow menu
+     */
     public List<OverflowMenuGroup> getGroups() {
         return this.getData()
                 .groups()
@@ -78,32 +114,68 @@ public class OverflowMenu extends Component<OverflowMenuComponentData>
                 .collect(Collectors.toList());
     }
 
+    /**
+     * Create a copy of this overflow menu, with new groups
+     *
+     * @param groups The new groups
+     * @return A copy of this overflow menu
+     */
     public OverflowMenu withGroups(List<OverflowMenuGroup> groups) {
         return this.mutate(builder -> builder.groups(ComponentUtil.unwrap(groups)));
     }
 
+    /**
+     * Create a copy of this overflow menu, with new groups
+     *
+     * @param groups The new groups
+     * @return A copy of this overflow menu
+     */
     public OverflowMenu withGroups(OverflowMenuGroup... groups) {
         return this.mutate(builder -> builder.groups(ComponentUtil.unwrap(groups)));
     }
 
+    /**
+     * Create a copy of this overflow menu, with added groups
+     *
+     * @param groupsToAdd The groups to add
+     * @return A copy of this overflow menu
+     */
     public OverflowMenu withAddedGroups(List<OverflowMenuGroup> groupsToAdd) {
         List<OverflowMenuGroup> newGroups = new ArrayList<>(this.getGroups());
         newGroups.addAll(groupsToAdd);
         return this.mutate(builder -> builder.groups(ComponentUtil.unwrap(newGroups)));
     }
 
+    /**
+     * Create a copy of this overflow menu, with added groups
+     *
+     * @param groupsToAdd The groups to add
+     * @return A copy of this overflow menu
+     */
     public OverflowMenu withAddedGroups(OverflowMenuGroup... groupsToAdd) {
         List<OverflowMenuGroup> newGroups = new ArrayList<>(this.getGroups());
         newGroups.addAll(Arrays.asList(groupsToAdd));
         return this.mutate(builder -> builder.groups(ComponentUtil.unwrap(newGroups)));
     }
 
+    /**
+     * Create a copy of this overflow menu, with removed groups
+     *
+     * @param groupsToRemove The groups to remove
+     * @return A copy of this overflow menu
+     */
     public OverflowMenu withRemovedGroups(List<OverflowMenuGroup> groupsToRemove) {
         List<OverflowMenuGroup> newGroups = new ArrayList<>(this.getGroups());
         newGroups.removeAll(groupsToRemove);
         return this.mutate(builder -> builder.groups(ComponentUtil.unwrap(newGroups)));
     }
 
+    /**
+     * Create a copy of this overflow menu, with removed groups
+     *
+     * @param groupsToRemove The groups to remove
+     * @return A copy of this overflow menu
+     */
     public OverflowMenu withRemovedGroups(OverflowMenuGroup... groupsToRemove) {
         List<OverflowMenuGroup> newGroups = new ArrayList<>(this.getGroups());
         newGroups.removeAll(Arrays.asList(groupsToRemove));

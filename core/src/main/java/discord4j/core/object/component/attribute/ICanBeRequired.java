@@ -32,10 +32,21 @@ public interface ICanBeRequired<C, B extends ICanBeRequiredData.Builder> extends
         return this.getData().required().toOptional().orElse(false);
     }
 
+    /**
+     * Return a copy of this object with the required field set to true
+     *
+     * @return A copy of this object
+     */
     default C withRequired() {
         return this.mutate(b -> b.required(Possible.of(true)));
     }
 
+    /**
+     * Return a copy of this object with the required field set
+     *
+     * @param required the value to set for required
+     * @return A copy of this object
+     */
     default C withRequired(boolean required) {
         return this.mutate(b -> b.required(Possible.of(required)));
     }

@@ -32,10 +32,21 @@ public interface ICanBeExpanded<C, B extends ICanBeExpandedData.Builder> extends
         return this.getData().expanded().toOptional().orElse(false);
     }
 
+    /**
+     * Return a copy of this object with the expanded field set to true
+     *
+     * @return A copy of this object
+     */
     default C withExpanded() {
         return this.mutate(b -> b.expanded(Possible.of(true)));
     }
 
+    /**
+     * Return a copy of this object with the expanded field set
+     *
+     * @param expanded the value to set for expanded
+     * @return A copy of this object
+     */
     default C withExpanded(boolean expanded) {
         return this.mutate(b -> b.expanded(Possible.of(expanded)));
     }

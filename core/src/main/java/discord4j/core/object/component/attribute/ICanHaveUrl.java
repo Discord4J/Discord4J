@@ -26,10 +26,21 @@ public interface ICanHaveUrl<C, B extends ICanHaveUrlData.Builder> extends IMuta
 
     ICanHaveUrlData getData();
 
+    /**
+     * Get the url, if present
+     *
+     * @return A {@link Optional} containing the url, if present
+     */
     default Optional<String> getUrl() {
         return this.getData().url().toOptional();
     }
 
+    /**
+     * Return a copy of this object with the url field set
+     *
+     * @param url the value to set for url
+     * @return A copy of this object
+     */
     default C withUrl(@Nullable String url) {
         return this.mutate(b -> b.url(Possible.ofNullable(url)));
     }

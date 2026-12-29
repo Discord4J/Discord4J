@@ -9,6 +9,11 @@ public interface IHasValuesInInteractions {
 
     IHasValuesInInteractionsData getData();
 
+    /**
+     * Get the values
+     *
+     * @return A {@link List} containing the values, of empty if there is none
+     */
     default List<String> getValues() {
         return this.getData()
                 .values()

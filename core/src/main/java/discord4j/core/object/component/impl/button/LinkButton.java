@@ -40,18 +40,11 @@ public class LinkButton
         ICanBeDisabled<LinkButton, ButtonComponentData.Builder>,
         IHasComponentId<LinkButton, ButtonComponentData.Builder> {
 
-    public static LinkButton of(String url) {
-        return new LinkButton(url);
+    public static LinkButton of(ButtonComponentData data) {
+        return new LinkButton(data);
     }
 
-    private LinkButton(String url) {
-        this(ButtonComponentData.builder()
-                .style(ButtonStyle.LINK.getValue())
-                .url(url)
-                .build());
-    }
-
-    public LinkButton(ButtonComponentData data) {
+    protected LinkButton(ButtonComponentData data) {
         super(data);
     }
 

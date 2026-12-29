@@ -45,31 +45,8 @@ public class ActionButton
         IHasComponentId<ActionButton, ButtonComponentData.Builder>,
         ICanBeDisabled<ActionButton, ButtonComponentData.Builder> {
 
-    public static ActionButton primary(String customId) {
-        return new ActionButton(ButtonStyle.PRIMARY, customId);
-    }
-
-    public static ActionButton secondary(String customId) {
-        return new ActionButton(ButtonStyle.SECONDARY, customId);
-    }
-
-    public static ActionButton success(String customId) {
-        return new ActionButton(ButtonStyle.SUCCESS, customId);
-    }
-
-    public static ActionButton danger(String customId) {
-        return new ActionButton(ButtonStyle.DANGER, customId);
-    }
-
     public static ActionButton of(ButtonComponentData data) {
         return new ActionButton(data);
-    }
-
-    private ActionButton(ButtonStyle style, String customId) {
-        this(ButtonComponentData.builder()
-                .style(style.getValue())
-                .customId(customId)
-                .build());
     }
 
     protected ActionButton(ButtonComponentData data) {

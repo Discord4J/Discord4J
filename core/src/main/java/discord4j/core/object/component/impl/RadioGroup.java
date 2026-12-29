@@ -26,8 +26,6 @@ import discord4j.core.object.component.impl.option.RadioGroupOption;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.core.object.component.util.ComponentUtil;
 import discord4j.discordjson.json.component.RadioGroupComponentData;
-import discord4j.discordjson.possible.Possible;
-import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -35,6 +33,11 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
+/**
+ * Represent a radio group component
+ *
+ * @see <a href="https://docs.discord.com/developers/components/reference#radio-group">RadioGroup</a>
+ */
 public class RadioGroup
         extends Component<RadioGroupComponentData>
         implements ICanBeUsedInLabelComponent,
@@ -112,6 +115,11 @@ public class RadioGroup
         super(data);
     }
 
+    /**
+     * Get the options in this radio group
+     *
+     * @return A {@link List} containing the options of this radio group
+     */
     public List<RadioGroupOption> getOptions() {
         return this.getData()
                 .options()
@@ -120,64 +128,68 @@ public class RadioGroup
                 .collect(Collectors.toList());
     }
 
-    @Override
-    public RadioGroup withComponentId(@Nullable Integer componentId) {
-        return this.mutate(builder -> builder.id(Possible.ofNullable(componentId)));
-    }
-
     /**
-     * Creates a new radio group with the same data as this one, but with required set to true
+     * Create a copy of this radio group, with new options
      *
-     * @return A new required radio group with the same data as this one.
+     * @param options The new options
+     * @return A copy of this radio group
      */
-    @Override
-    public RadioGroup withRequired() {
-        return this.mutate(builder -> builder.required(true));
-    }
-
-    /**
-     * Creates a new radio group with the same data as this one, but depending on the value param it may be
-     * required or not.
-     *
-     * @param required True if the radio group should be required otherwise False.
-     * @return A new possibly required radio group with the same data as this one.
-     */
-    @Override
-    public RadioGroup withRequired(boolean required) {
-        return this.mutate(builder -> builder.required(required));
-    }
-
-    @Override
-    public RadioGroup withCustomId(String customId) {
-        return this.mutate(builder -> builder.customId(customId));
-    }
-
     public RadioGroup withOptions(List<RadioGroupOption> options) {
         return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
+    /**
+     * Create a copy of this radio group, with new options
+     *
+     * @param options The new options
+     * @return A copy of this radio group
+     */
     public RadioGroup withOptions(RadioGroupOption... options) {
         return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
+    /**
+     * Create a copy of this radio group, with added options
+     *
+     * @param optionsToAdd The options to add
+     * @return A copy of this radio group
+     */
     public RadioGroup withAddedOptions(List<RadioGroupOption> optionsToAdd) {
         List<RadioGroupOption> options = new ArrayList<>(this.getOptions());
         options.addAll(optionsToAdd);
         return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
+    /**
+     * Create a copy of this radio group, with added options
+     *
+     * @param optionsToAdd The options to add
+     * @return A copy of this radio group
+     */
     public RadioGroup withAddedOptions(RadioGroupOption... optionsToAdd) {
         List<RadioGroupOption> options = new ArrayList<>(this.getOptions());
         options.addAll(Arrays.asList(optionsToAdd));
         return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
+    /**
+     * Create a copy of this radio group, with removed options
+     *
+     * @param optionsToRemove The options to remove
+     * @return A copy of this radio group
+     */
     public RadioGroup withRemovedOptions(List<RadioGroupOption> optionsToRemove) {
         List<RadioGroupOption> options = new ArrayList<>(this.getOptions());
         options.removeAll(optionsToRemove);
         return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
+    /**
+     * Create a copy of this radio group, with removed options
+     *
+     * @param optionsToRemove The options to remove
+     * @return A copy of this radio group
+     */
     public RadioGroup withRemovedOptions(RadioGroupOption... optionsToRemove) {
         List<RadioGroupOption> options = new ArrayList<>(this.getOptions());
         options.removeAll(Arrays.asList(optionsToRemove));

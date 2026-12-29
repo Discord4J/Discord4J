@@ -26,10 +26,21 @@ public interface ICanHaveLabel<C, B extends ICanHaveLabelData.Builder> extends I
 
     ICanHaveLabelData getData();
 
+    /**
+     * Get the label, if present
+     *
+     * @return A {@link Optional} containing the label, if present
+     */
     default Optional<String> getLabel() {
         return this.getData().label().toOptional();
     }
 
+    /**
+     * Return a copy of this object with the label field set
+     *
+     * @param label the value to set for label
+     * @return A copy of this object
+     */
     default C withLabel(@Nullable String label) {
         return this.mutate(b -> b.label(Possible.ofNullable(label)));
     }

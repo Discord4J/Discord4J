@@ -8,6 +8,11 @@ public interface IHasValueInInteractions {
 
     IHasValueInInteractionsData getData();
 
+    /**
+     * Get the value, if present
+     *
+     * @return A {@link Optional} containing the value, if present
+     */
     default Optional<String> getValue() {
         return this.getData()
                 .value()

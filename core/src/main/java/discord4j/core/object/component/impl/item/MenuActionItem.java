@@ -32,6 +32,11 @@ import discord4j.discordjson.json.component.MenuActionItemComponentData;
 import reactor.util.Logger;
 import reactor.util.Loggers;
 
+/**
+ * Represent a MenuActionItem component
+ *
+ * @see <a href="https://docs.discord.com/developers/components/reference#menu-action-item">MenuActionItem</a>
+ */
 public abstract class MenuActionItem<I extends MenuActionItem<I>>
         extends Component<MenuActionItemComponentData>
         implements IHasStyle<MenuActionItemStyle>,
@@ -60,6 +65,13 @@ public abstract class MenuActionItem<I extends MenuActionItem<I>>
         }
     }
 
+    /**
+     * Create a new MenuActionItem with a default style
+     *
+     * @param customId The custom id of the MenuActionItem
+     * @param label The label of the MenuActionItem
+     * @return A new MenuActionItem
+     */
     public static ActionMenuActionItem ofDefault(String customId, String label) {
         return ActionMenuActionItem.of(MenuActionItemComponentData.builder()
                 .style(MenuActionItemStyle.DEFAULT.getValue())
@@ -68,6 +80,13 @@ public abstract class MenuActionItem<I extends MenuActionItem<I>>
                 .build());
     }
 
+    /**
+     * Create a new MenuActionItem with a danger style
+     *
+     * @param customId The custom id of the MenuActionItem
+     * @param label The label of the MenuActionItem
+     * @return A new MenuActionItem
+     */
     public static ActionMenuActionItem ofDanger(String customId, String label) {
         return ActionMenuActionItem.of(MenuActionItemComponentData.builder()
                 .style(MenuActionItemStyle.DANGER.getValue())
@@ -76,6 +95,13 @@ public abstract class MenuActionItem<I extends MenuActionItem<I>>
                 .build());
     }
 
+    /**
+     * Create a new MenuActionItem with a link style
+     *
+     * @param label The label of the MenuActionItem
+     * @param url The url of the MenuActionItem
+     * @return A new MenuActionItem
+     */
     public static LinkMenuActionItem ofLink(String label, String url) {
         return LinkMenuActionItem.of(MenuActionItemComponentData.builder()
                 .style(MenuActionItemStyle.LINK.getValue())
@@ -84,6 +110,14 @@ public abstract class MenuActionItem<I extends MenuActionItem<I>>
                 .build());
     }
 
+    /**
+     * Create a new MenuActionItem with a default style
+     *
+     * @param componentId The component id of the MenuActionItem
+     * @param customId The custom id of the MenuActionItem
+     * @param label The label of the MenuActionItem
+     * @return A new MenuActionItem
+     */
     public static ActionMenuActionItem ofDefault(int componentId, String customId, String label) {
         return ActionMenuActionItem.of(MenuActionItemComponentData.builder()
                 .id(componentId)
@@ -93,6 +127,14 @@ public abstract class MenuActionItem<I extends MenuActionItem<I>>
                 .build());
     }
 
+    /**
+     * Create a new MenuActionItem with a danger style
+     *
+     * @param componentId The component id of the MenuActionItem
+     * @param customId The custom id of the MenuActionItem
+     * @param label The label of the MenuActionItem
+     * @return A new MenuActionItem
+     */
     public static ActionMenuActionItem ofDanger(int componentId, String customId, String label) {
         return ActionMenuActionItem.of(MenuActionItemComponentData.builder()
                 .id(componentId)
@@ -102,6 +144,14 @@ public abstract class MenuActionItem<I extends MenuActionItem<I>>
                 .build());
     }
 
+    /**
+     * Create a new MenuActionItem with a link style
+     *
+     * @param componentId The component id of the MenuActionItem
+     * @param label The label of the MenuActionItem
+     * @param url The url of the MenuActionItem
+     * @return A new MenuActionItem
+     */
     public static LinkMenuActionItem ofLink(int componentId, String label, String url) {
         return LinkMenuActionItem.of(MenuActionItemComponentData.builder()
                 .id(componentId)
