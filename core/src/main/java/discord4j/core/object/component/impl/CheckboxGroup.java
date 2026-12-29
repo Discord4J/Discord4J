@@ -19,15 +19,14 @@ package discord4j.core.object.component.impl;
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.attribute.ICanBeRequired;
 import discord4j.core.object.component.attribute.ICanHaveRangedValueCount;
+import discord4j.core.object.component.attribute.IHasComponentId;
 import discord4j.core.object.component.attribute.IHasCustomId;
 import discord4j.core.object.component.attribute.IHasValuesInInteractions;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.option.CheckboxGroupOption;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.core.object.component.util.ComponentUtil;
 import discord4j.discordjson.json.component.CheckboxGroupComponentData;
-import discord4j.discordjson.json.component.ImmutableCheckboxGroupComponentData;
-import discord4j.discordjson.possible.Possible;
-import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -37,7 +36,12 @@ import java.util.stream.Collectors;
 
 public class CheckboxGroup
         extends Component<CheckboxGroupComponentData>
-        implements ICanBeUsedInLabelComponent, IHasCustomId, ICanBeRequired, ICanHaveRangedValueCount,
+        implements ICanBeUsedInLabelComponent,
+        IMutable<CheckboxGroup, CheckboxGroupComponentData.Builder>,
+        IHasCustomId<CheckboxGroup, CheckboxGroupComponentData.Builder>,
+        ICanBeRequired<CheckboxGroup, CheckboxGroupComponentData.Builder>,
+        ICanHaveRangedValueCount<CheckboxGroup, CheckboxGroupComponentData.Builder>,
+        IHasComponentId<CheckboxGroup, CheckboxGroupComponentData.Builder>,
         IHasValuesInInteractions {
 
     /**
@@ -116,95 +120,41 @@ public class CheckboxGroup
                 .collect(Collectors.toList());
     }
 
-    /**
-     * Creates a new checkbox group with the same data as this one, but with the given minimum values.
-     *
-     * @param minValues The new minimum values (0-10)
-     * @return A new checkbox group with the given minimum values.
-     */
-    @Override
-    public CheckboxGroup withMinValues(int minValues) {
-        return this.create(builder -> builder.minValues(minValues));
-    }
-
-    /**
-     * Creates a new checkbox group with the same data as this one, but with the given maximum values.
-     *
-     * @param maxValues The new maximum values (1-10)
-     * @return A new checkbox group with the given maximum values.
-     */
-    @Override
-    public CheckboxGroup withMaxValues(int maxValues) {
-        return this.create(builder -> builder.maxValues(maxValues));
-    }
-
-    @Override
-    public CheckboxGroup withComponentId(@Nullable Integer componentId) {
-        return this.create(builder -> builder.id(Possible.ofNullable(componentId)));
-    }
-
-    @Override
-    public CheckboxGroup withCustomId(String customId) {
-        return this.create(builder -> builder.customId(customId));
-    }
-
-    /**
-     * Creates a new checkbox group with the same data as this one, but with required set to true
-     *
-     * @return A new required checkbox group with the same data as this one.
-     */
-    @Override
-    public CheckboxGroup withRequired() {
-        return this.create(builder -> builder.required(true));
-    }
-
-    /**
-     * Creates a new checkbox group with the same data as this one, but depending on the value param it may be
-     * required or not.
-     *
-     * @param required True if the checkbox group should be required otherwise False.
-     * @return A new possibly required checkbox group with the same data as this one.
-     */
-    @Override
-    public CheckboxGroup withRequired(boolean required) {
-        return this.create(builder -> builder.required(required));
-    }
-
     public CheckboxGroup withOptions(List<CheckboxGroupOption> options) {
-        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+        return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
     public CheckboxGroup withOptions(CheckboxGroupOption... options) {
-        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+        return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
     public CheckboxGroup withAddedOptions(List<CheckboxGroupOption> optionsToAdd) {
         List<CheckboxGroupOption> options = new ArrayList<>(this.getOptions());
         options.addAll(optionsToAdd);
-        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+        return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
     public CheckboxGroup withAddedOptions(CheckboxGroupOption... optionsToAdd) {
         List<CheckboxGroupOption> options = new ArrayList<>(this.getOptions());
         options.addAll(Arrays.asList(optionsToAdd));
-        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+        return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
     public CheckboxGroup withRemovedOptions(List<CheckboxGroupOption> optionsToRemove) {
         List<CheckboxGroupOption> options = new ArrayList<>(this.getOptions());
         options.removeAll(optionsToRemove);
-        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+        return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
     public CheckboxGroup withRemovedOptions(CheckboxGroupOption... optionsToRemove) {
         List<CheckboxGroupOption> options = new ArrayList<>(this.getOptions());
         options.removeAll(Arrays.asList(optionsToRemove));
-        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+        return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
-    private CheckboxGroup create(Consumer<ImmutableCheckboxGroupComponentData.Builder> builderConsumer) {
-        ImmutableCheckboxGroupComponentData.Builder dataBuilder =
-                CheckboxGroupComponentData.builder().from(this.getData());
+    @Override
+    public CheckboxGroup mutate(Consumer<CheckboxGroupComponentData.Builder> builderConsumer) {
+        CheckboxGroupComponentData.Builder dataBuilder = CheckboxGroupComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new CheckboxGroup(dataBuilder.build());
     }

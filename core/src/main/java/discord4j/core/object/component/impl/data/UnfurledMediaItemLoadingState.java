@@ -1,7 +1,5 @@
 package discord4j.core.object.component.impl.data;
 
-import discord4j.core.object.component.impl.item.UnfurledMediaItem;
-
 public enum UnfurledMediaItemLoadingState {
     UNKNOWN(0),
     LOADING(1),

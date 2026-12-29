@@ -19,6 +19,7 @@ package discord4j.core.object.component.impl.layout;
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.attribute.ICanBeSpoiler;
 import discord4j.core.object.component.attribute.IHasChildsComponent;
+import discord4j.core.object.component.attribute.IHasComponentId;
 import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.File;
 import discord4j.core.object.component.impl.MediaGallery;
@@ -29,7 +30,6 @@ import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.util.ComponentUtil;
 import discord4j.discordjson.json.component.ContainerComponentData;
-import discord4j.discordjson.json.component.ImmutableContainerComponentData;
 import discord4j.discordjson.possible.Possible;
 import discord4j.rest.util.Color;
 import org.jspecify.annotations.Nullable;
@@ -59,8 +59,11 @@ import java.util.function.Consumer;
  */
 public class Container
         extends LayoutComponent<ContainerComponentData>
-        implements TopLevelMessageComponent, IHasChildsComponent, ICanBeSpoiler,
-        IMutable<Container, ContainerComponentData.Builder> {
+        implements TopLevelMessageComponent,
+        IMutable<Container, ContainerComponentData.Builder>,
+        IHasChildsComponent,
+        ICanBeSpoiler<Container, ContainerComponentData.Builder>,
+        IHasComponentId<Container, ContainerComponentData.Builder> {
 
     /**
      * Creates a {@link Container} with the given components.
@@ -279,7 +282,7 @@ public class Container
     public Container withAddedComponent(ICanBeUsedInContainerComponent component) {
         List<BaseComponent> components = new ArrayList<>(this.getChildren());
         components.add(component);
-        return this.create(builder -> builder.components(ComponentUtil.unwrap(components)));
+        return this.mutate(builder -> builder.components(ComponentUtil.unwrap(components)));
     }
 
     /**
@@ -291,7 +294,7 @@ public class Container
     public final Container withAddedComponents(ICanBeUsedInContainerComponent... components) {
         List<BaseComponent> newComponents = new ArrayList<>(this.getChildren());
         newComponents.addAll(Arrays.asList(components));
-        return this.create(builder -> builder.components(ComponentUtil.unwrap(newComponents)));
+        return this.mutate(builder -> builder.components(ComponentUtil.unwrap(newComponents)));
     }
 
     /**
@@ -303,7 +306,7 @@ public class Container
     public Container withAddedComponents(List<? extends ICanBeUsedInContainerComponent> components) {
         List<BaseComponent> newComponents = new ArrayList<>(this.getChildren());
         newComponents.addAll(components);
-        return this.create(builder -> builder.components(ComponentUtil.unwrap(newComponents)));
+        return this.mutate(builder -> builder.components(ComponentUtil.unwrap(newComponents)));
     }
 
     /**
@@ -315,7 +318,7 @@ public class Container
     public Container withRemovedComponent(int componentId) {
         List<Component<?>> components = new ArrayList<>(this.getChildren());
         components.removeIf(messageComponent -> Objects.equals(componentId, messageComponent.getComponentId()));
-        return this.create(builder -> builder.components(ComponentUtil.unwrap(components)));
+        return this.mutate(builder -> builder.components(ComponentUtil.unwrap(components)));
     }
 
     /**
@@ -325,7 +328,7 @@ public class Container
      * @return The newly created {@link Container}
      */
     public Container withColor(@Nullable Color color) {
-        return this.create(builder -> builder.accentColor(Possible.of(Optional.ofNullable(color).map(Color::getRGB))));
+        return this.mutate(builder -> builder.accentColor(Possible.of(Optional.ofNullable(color).map(Color::getRGB))));
     }
 
     /**
@@ -335,21 +338,6 @@ public class Container
      */
     public Optional<Color> getColor() {
         return Possible.flatOpt(this.getData().accentColor()).map(Color::of);
-    }
-
-    @Override
-    public Container withSpoiler() {
-        return this.create(builder -> builder.spoiler(true));
-    }
-
-    @Override
-    public Container withSpoiler(boolean spoiler) {
-        return this.create(builder -> builder.spoiler(spoiler));
-    }
-
-    @Override
-    public Container withComponentId(@Nullable Integer componentId) {
-        return this.create(builder -> builder.id(Possible.ofNullable(componentId)));
     }
 
     @Override

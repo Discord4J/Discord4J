@@ -16,17 +16,17 @@
  */
 package discord4j.core.object.component.impl.button;
 
+import discord4j.core.object.component.attribute.ICanBeDisabled;
 import discord4j.core.object.component.attribute.ICanHaveCustomId;
 import discord4j.core.object.component.attribute.ICanHaveEmoji;
 import discord4j.core.object.component.attribute.ICanHaveLabel;
+import discord4j.core.object.component.attribute.IHasComponentId;
 import discord4j.core.object.component.attribute.IHasStyle;
 import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.Button;
 import discord4j.core.object.component.impl.data.ButtonStyle;
 import discord4j.core.object.component.kind.ActionComponent;
-import discord4j.core.object.emoji.Emoji;
 import discord4j.discordjson.json.component.ButtonComponentData;
-import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
@@ -36,7 +36,14 @@ import java.util.function.Consumer;
  */
 public class ActionButton
         extends Button
-        implements IMutable<ActionButton, ButtonComponentData.Builder>, ActionComponent, ICanHaveCustomId, IHasStyle<ButtonStyle>, ICanHaveLabel, ICanHaveEmoji {
+        implements ActionComponent,
+        IMutable<ActionButton, ButtonComponentData.Builder>,
+        ICanHaveCustomId<ActionButton, ButtonComponentData.Builder>,
+        IHasStyle<ButtonStyle>,
+        ICanHaveLabel<ActionButton, ButtonComponentData.Builder>,
+        ICanHaveEmoji<ActionButton, ButtonComponentData.Builder>,
+        IHasComponentId<ActionButton, ButtonComponentData.Builder>,
+        ICanBeDisabled<ActionButton, ButtonComponentData.Builder> {
 
     public static ActionButton primary(String customId) {
         return new ActionButton(ButtonStyle.PRIMARY, customId);
@@ -71,37 +78,7 @@ public class ActionButton
 
     @Override
     public ActionButton withStyle(ButtonStyle style) {
-        return this.create(builder -> builder.style(style.getValue()));
-    }
-
-    @Override
-    public ActionButton withComponentId(@Nullable Integer componentId) {
-        return this.create(builder -> builder.id(componentId));
-    }
-
-    @Override
-    public ActionButton withCustomId(String customId) {
-        return this.create(builder -> builder.customId(customId));
-    }
-
-    @Override
-    public ActionButton withEmoji(Emoji emoji) {
-        return this.create(builder -> builder.emoji(emoji.asEmojiData()));
-    }
-
-    @Override
-    public ActionButton withLabel(String label) {
-        return this.create(builder -> builder.label(label));
-    }
-
-    @Override
-    public ActionButton withDisabled() {
-        return this.withDisabled(true);
-    }
-
-    @Override
-    public ActionButton withDisabled(boolean disabled) {
-        return this.create(builder -> builder.disabled(disabled));
+        return this.mutate(builder -> builder.style(style.getValue()));
     }
 
     @Override

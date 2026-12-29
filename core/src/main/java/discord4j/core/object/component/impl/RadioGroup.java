@@ -18,13 +18,13 @@ package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.attribute.ICanBeRequired;
+import discord4j.core.object.component.attribute.IHasComponentId;
 import discord4j.core.object.component.attribute.IHasCustomId;
 import discord4j.core.object.component.attribute.IHasValueInInteractions;
 import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.option.RadioGroupOption;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.core.object.component.util.ComponentUtil;
-import discord4j.discordjson.json.component.ImmutableRadioGroupComponentData;
 import discord4j.discordjson.json.component.RadioGroupComponentData;
 import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
@@ -37,8 +37,12 @@ import java.util.stream.Collectors;
 
 public class RadioGroup
         extends Component<RadioGroupComponentData>
-        implements IMutable<RadioGroup, RadioGroupComponentData.Builder>,
-        ICanBeUsedInLabelComponent, IHasCustomId, ICanBeRequired, IHasValueInInteractions {
+        implements ICanBeUsedInLabelComponent,
+        IMutable<RadioGroup, RadioGroupComponentData.Builder>,
+        IHasCustomId<RadioGroup, RadioGroupComponentData.Builder>,
+        ICanBeRequired<RadioGroup, RadioGroupComponentData.Builder>,
+        IHasComponentId<RadioGroup, RadioGroupComponentData.Builder>,
+        IHasValueInInteractions {
 
     /**
      * Creates a radio group.
@@ -118,7 +122,7 @@ public class RadioGroup
 
     @Override
     public RadioGroup withComponentId(@Nullable Integer componentId) {
-        return this.create(builder -> builder.id(Possible.ofNullable(componentId)));
+        return this.mutate(builder -> builder.id(Possible.ofNullable(componentId)));
     }
 
     /**
@@ -128,7 +132,7 @@ public class RadioGroup
      */
     @Override
     public RadioGroup withRequired() {
-        return this.create(builder -> builder.required(true));
+        return this.mutate(builder -> builder.required(true));
     }
 
     /**
@@ -140,44 +144,44 @@ public class RadioGroup
      */
     @Override
     public RadioGroup withRequired(boolean required) {
-        return this.create(builder -> builder.required(required));
+        return this.mutate(builder -> builder.required(required));
     }
 
     @Override
     public RadioGroup withCustomId(String customId) {
-        return this.create(builder -> builder.customId(customId));
+        return this.mutate(builder -> builder.customId(customId));
     }
 
     public RadioGroup withOptions(List<RadioGroupOption> options) {
-        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+        return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
     public RadioGroup withOptions(RadioGroupOption... options) {
-        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+        return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
     public RadioGroup withAddedOptions(List<RadioGroupOption> optionsToAdd) {
         List<RadioGroupOption> options = new ArrayList<>(this.getOptions());
         options.addAll(optionsToAdd);
-        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+        return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
     public RadioGroup withAddedOptions(RadioGroupOption... optionsToAdd) {
         List<RadioGroupOption> options = new ArrayList<>(this.getOptions());
         options.addAll(Arrays.asList(optionsToAdd));
-        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+        return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
     public RadioGroup withRemovedOptions(List<RadioGroupOption> optionsToRemove) {
         List<RadioGroupOption> options = new ArrayList<>(this.getOptions());
         options.removeAll(optionsToRemove);
-        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+        return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
     public RadioGroup withRemovedOptions(RadioGroupOption... optionsToRemove) {
         List<RadioGroupOption> options = new ArrayList<>(this.getOptions());
         options.removeAll(Arrays.asList(optionsToRemove));
-        return this.create(builder -> builder.options(ComponentUtil.unwrap(options)));
+        return this.mutate(builder -> builder.options(ComponentUtil.unwrap(options)));
     }
 
     @Override

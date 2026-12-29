@@ -18,7 +18,6 @@ package discord4j.core.object.component.impl;
 
 import discord4j.common.util.Snowflake;
 import discord4j.core.object.component.Component;
-import discord4j.core.object.component.attribute.ICanBeDisabled;
 import discord4j.core.object.component.attribute.IHasStyle;
 import discord4j.core.object.component.impl.button.ActionButton;
 import discord4j.core.object.component.impl.button.LinkButton;
@@ -40,8 +39,7 @@ import org.jspecify.annotations.Nullable;
  */
 public abstract class Button
         extends Component<ButtonComponentData>
-        implements ICanBeUsedInActionRowComponent, ICanBeUsedAsAccessoryComponent,
-        IHasStyle<ButtonStyle>, ICanBeDisabled {
+        implements ICanBeUsedInActionRowComponent, ICanBeUsedAsAccessoryComponent, IHasStyle<ButtonStyle> {
 
     /**
      * Creates a {@link ButtonStyle#PRIMARY primary} button.

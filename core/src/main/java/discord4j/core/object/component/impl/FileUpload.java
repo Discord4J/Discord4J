@@ -20,12 +20,11 @@ import discord4j.common.util.Snowflake;
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.attribute.ICanBeRequired;
 import discord4j.core.object.component.attribute.ICanHaveRangedValueCount;
+import discord4j.core.object.component.attribute.IHasComponentId;
 import discord4j.core.object.component.attribute.IHasCustomId;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.discordjson.json.component.FileUploadComponentData;
-import discord4j.discordjson.json.component.ImmutableFileUploadComponentData;
-import discord4j.discordjson.possible.Possible;
-import org.jspecify.annotations.Nullable;
 
 import java.util.Collections;
 import java.util.List;
@@ -40,7 +39,12 @@ import java.util.stream.Collectors;
  */
 public class FileUpload
         extends Component<FileUploadComponentData>
-        implements ICanBeUsedInLabelComponent, IHasCustomId, ICanHaveRangedValueCount, ICanBeRequired {
+        implements ICanBeUsedInLabelComponent,
+        IMutable<FileUpload, FileUploadComponentData.Builder>,
+        IHasCustomId<FileUpload, FileUploadComponentData.Builder>,
+        ICanHaveRangedValueCount<FileUpload, FileUploadComponentData.Builder>,
+        ICanBeRequired<FileUpload, FileUploadComponentData.Builder>,
+        IHasComponentId<FileUpload, FileUploadComponentData.Builder> {
 
     /**
      * Creates a {@link FileUpload}.
@@ -106,7 +110,7 @@ public class FileUpload
      */
     @Override
     public FileUpload withMinValues(int minValues) {
-        return this.create(builder -> builder.minValues(minValues));
+        return this.mutate(builder -> builder.minValues(minValues));
     }
 
     /**
@@ -117,7 +121,7 @@ public class FileUpload
      */
     @Override
     public FileUpload withMaxValues(int maxValues) {
-        return this.create(builder -> builder.maxValues(maxValues));
+        return this.mutate(builder -> builder.maxValues(maxValues));
     }
 
     /**
@@ -127,31 +131,12 @@ public class FileUpload
      * @return A new file upload with the given allowed file types.
      */
     public FileUpload withFileTypes(final List<String> fileTypes) {
-        return this.create(builder -> builder.fileTypes(fileTypes));
+        return this.mutate(builder -> builder.fileTypes(fileTypes));
     }
 
     @Override
-    public FileUpload withComponentId(@Nullable Integer componentId) {
-        return this.create(builder -> builder.id(Possible.ofNullable(componentId)));
-    }
-
-    @Override
-    public FileUpload withRequired() {
-        return this.create(builder -> builder.required(true));
-    }
-
-    @Override
-    public FileUpload withRequired(boolean required) {
-        return this.create(builder -> builder.required(required));
-    }
-
-    @Override
-    public FileUpload withCustomId(String customId) {
-        return this.create(builder -> builder.customId(customId));
-    }
-
-    private FileUpload create(Consumer<ImmutableFileUploadComponentData.Builder> builderConsumer) {
-        ImmutableFileUploadComponentData.Builder dataBuilder = FileUploadComponentData.builder().from(this.getData());
+    public FileUpload mutate(Consumer<FileUploadComponentData.Builder> builderConsumer) {
+        FileUploadComponentData.Builder dataBuilder = FileUploadComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new FileUpload(dataBuilder.build());
     }

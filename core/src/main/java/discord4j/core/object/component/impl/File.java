@@ -18,14 +18,14 @@ package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.attribute.ICanBeSpoiler;
+import discord4j.core.object.component.attribute.IHasComponentId;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.item.UnfurledMediaItem;
 import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.discordjson.json.component.FileComponentData;
-import discord4j.discordjson.json.component.ImmutableFileComponentData;
 import discord4j.discordjson.possible.Possible;
-import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
@@ -37,7 +37,9 @@ import java.util.function.Consumer;
  */
 public class File extends Component<FileComponentData>
         implements TopLevelMessageComponent, ICanBeUsedInContainerComponent, ICanBeUsedInCollapsibleComponent,
-        ICanBeSpoiler {
+        IMutable<File, FileComponentData.Builder>,
+        ICanBeSpoiler<File, FileComponentData.Builder>,
+        IHasComponentId<File, FileComponentData.Builder> {
 
     /**
      * Creates an {@code File} with the given {@code UnfurledMediaItem}.
@@ -122,22 +124,8 @@ public class File extends Component<FileComponentData>
     }
 
     @Override
-    public File withComponentId(@Nullable Integer componentId) {
-        return this.create(builder -> builder.id(Possible.ofNullable(componentId)));
-    }
-
-    @Override
-    public File withSpoiler() {
-        return this.create(builder -> builder.spoiler(true));
-    }
-
-    @Override
-    public File withSpoiler(boolean spoiler) {
-        return this.create(builder -> builder.spoiler(spoiler));
-    }
-
-    private File create(Consumer<ImmutableFileComponentData.Builder> builderConsumer) {
-        ImmutableFileComponentData.Builder dataBuilder = FileComponentData.builder().from(this.getData());
+    public File mutate(Consumer<FileComponentData.Builder> builderConsumer) {
+        FileComponentData.Builder dataBuilder = FileComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new File(dataBuilder.build());
     }

@@ -21,6 +21,7 @@ import discord4j.core.object.component.attribute.ICanBeDisabled;
 import discord4j.core.object.component.attribute.ICanHaveDescription;
 import discord4j.core.object.component.attribute.ICanHaveEmoji;
 import discord4j.core.object.component.attribute.ICanHaveUrl;
+import discord4j.core.object.component.attribute.IHasComponentId;
 import discord4j.core.object.component.attribute.IHasLabel;
 import discord4j.core.object.component.attribute.IHasStyle;
 import discord4j.core.object.component.impl.data.MenuActionItemStyle;
@@ -31,13 +32,19 @@ import discord4j.discordjson.json.component.MenuActionItemComponentData;
 import reactor.util.Logger;
 import reactor.util.Loggers;
 
-public abstract class MenuActionItem extends Component<MenuActionItemComponentData>
-        implements IHasStyle<MenuActionItemStyle>, IHasLabel, ICanHaveDescription, ICanHaveEmoji, ICanHaveUrl,
-        ICanBeDisabled {
+public abstract class MenuActionItem<I extends MenuActionItem<I>>
+        extends Component<MenuActionItemComponentData>
+        implements IHasStyle<MenuActionItemStyle>,
+        IHasLabel<I, MenuActionItemComponentData.Builder>,
+        ICanHaveDescription<I, MenuActionItemComponentData.Builder>,
+        ICanHaveEmoji<I, MenuActionItemComponentData.Builder>,
+        ICanHaveUrl<I, MenuActionItemComponentData.Builder>,
+        ICanBeDisabled<I, MenuActionItemComponentData.Builder>,
+        IHasComponentId<I, MenuActionItemComponentData.Builder> {
 
     private static final Logger LOGGER = Loggers.getLogger(MenuActionItem.class);
 
-    public static MenuActionItem of(MenuActionItemComponentData data) {
+    public static MenuActionItem<?> of(MenuActionItemComponentData data) {
         int style = data.style();
         switch (MenuActionItemStyle.of(style)) {
             case DEFAULT:

@@ -21,8 +21,6 @@ import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.kind.DataHolder;
 import discord4j.core.object.component.util.ComponentUtil;
 import discord4j.discordjson.json.component.OverflowMenuGroupData;
-import discord4j.discordjson.possible.Possible;
-import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -30,21 +28,23 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
-public class OverflowMenuGroup implements DataHolder<OverflowMenuGroupData>,
-        IMutable<OverflowMenuGroup, OverflowMenuGroupData.Builder>, ICanHaveLabel {
+public class OverflowMenuGroup
+        implements DataHolder<OverflowMenuGroupData>,
+        IMutable<OverflowMenuGroup, OverflowMenuGroupData.Builder>,
+        ICanHaveLabel<OverflowMenuGroup, OverflowMenuGroupData.Builder> {
 
     public static OverflowMenuGroup of(OverflowMenuGroupData data) {
         return new OverflowMenuGroup(data);
     }
 
-    public static OverflowMenuGroup of(String label, MenuActionItem... items) {
+    public static OverflowMenuGroup of(String label, MenuActionItem<?>... items) {
         return new OverflowMenuGroup(OverflowMenuGroupData.builder()
                 .label(label)
                 .components(ComponentUtil.unwrapC(items))
                 .build());
     }
 
-    public static OverflowMenuGroup of(String label, List<MenuActionItem> items) {
+    public static OverflowMenuGroup of(String label, List<MenuActionItem<?>> items) {
         return new OverflowMenuGroup(OverflowMenuGroupData.builder()
                 .label(label)
                 .components(ComponentUtil.unwrapC(items))
@@ -62,48 +62,43 @@ public class OverflowMenuGroup implements DataHolder<OverflowMenuGroupData>,
         return this.data;
     }
 
-    public List<MenuActionItem> getItems() {
+    public List<MenuActionItem<?>> getItems() {
         return this.data.components()
                 .stream()
                 .map(MenuActionItem::of)
                 .collect(Collectors.toList());
     }
 
-    @Override
-    public OverflowMenuGroup withLabel(@Nullable String label) {
-        return this.create(builder -> builder.label(Possible.ofNullable(label)));
+    public OverflowMenuGroup withItems(List<MenuActionItem<?>> items) {
+        return this.mutate(builder -> builder.components(ComponentUtil.unwrapC(items)));
     }
 
-    public OverflowMenuGroup withItems(List<MenuActionItem> items) {
-        return this.create(builder -> builder.components(ComponentUtil.unwrapC(items)));
+    public OverflowMenuGroup withItems(MenuActionItem<?>... items) {
+        return this.mutate(builder -> builder.components(ComponentUtil.unwrapC(items)));
     }
 
-    public OverflowMenuGroup withItems(MenuActionItem... items) {
-        return this.create(builder -> builder.components(ComponentUtil.unwrapC(items)));
-    }
-
-    public OverflowMenuGroup withAddedItems(List<MenuActionItem> itemsToAdd) {
-        List<MenuActionItem> newItems = new ArrayList<>(this.getItems());
+    public OverflowMenuGroup withAddedItems(List<MenuActionItem<?>> itemsToAdd) {
+        List<MenuActionItem<?>> newItems = new ArrayList<>(this.getItems());
         newItems.addAll(itemsToAdd);
-        return this.create(builder -> builder.components(ComponentUtil.unwrapC(newItems)));
+        return this.mutate(builder -> builder.components(ComponentUtil.unwrapC(newItems)));
     }
 
-    public OverflowMenuGroup withAddedItems(MenuActionItem... itemsToAdd) {
-        List<MenuActionItem> newItems = new ArrayList<>(this.getItems());
+    public OverflowMenuGroup withAddedItems(MenuActionItem<?>... itemsToAdd) {
+        List<MenuActionItem<?>> newItems = new ArrayList<>(this.getItems());
         newItems.addAll(Arrays.asList(itemsToAdd));
-        return this.create(builder -> builder.components(ComponentUtil.unwrapC(newItems)));
+        return this.mutate(builder -> builder.components(ComponentUtil.unwrapC(newItems)));
     }
 
-    public OverflowMenuGroup withRemovedItems(List<MenuActionItem> itemsToRemove) {
-        List<MenuActionItem> newItems = new ArrayList<>(this.getItems());
+    public OverflowMenuGroup withRemovedItems(List<MenuActionItem<?>> itemsToRemove) {
+        List<MenuActionItem<?>> newItems = new ArrayList<>(this.getItems());
         newItems.removeAll(itemsToRemove);
-        return this.create(builder -> builder.components(ComponentUtil.unwrapC(newItems)));
+        return this.mutate(builder -> builder.components(ComponentUtil.unwrapC(newItems)));
     }
 
-    public OverflowMenuGroup withRemovedItems(MenuActionItem... itemsToRemove) {
-        List<MenuActionItem> newItems = new ArrayList<>(this.getItems());
+    public OverflowMenuGroup withRemovedItems(MenuActionItem<?>... itemsToRemove) {
+        List<MenuActionItem<?>> newItems = new ArrayList<>(this.getItems());
         newItems.removeAll(Arrays.asList(itemsToRemove));
-        return this.create(builder -> builder.components(ComponentUtil.unwrapC(newItems)));
+        return this.mutate(builder -> builder.components(ComponentUtil.unwrapC(newItems)));
     }
 
     @Override

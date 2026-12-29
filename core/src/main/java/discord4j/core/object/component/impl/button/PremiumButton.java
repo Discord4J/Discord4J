@@ -17,11 +17,12 @@
 package discord4j.core.object.component.impl.button;
 
 import discord4j.common.util.Snowflake;
+import discord4j.core.object.component.attribute.ICanBeDisabled;
+import discord4j.core.object.component.attribute.IHasComponentId;
 import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.Button;
 import discord4j.core.object.component.impl.data.ButtonStyle;
 import discord4j.discordjson.json.component.ButtonComponentData;
-import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -29,7 +30,10 @@ import java.util.function.Consumer;
 /**
  * Represents a button with a style of PREMIUM.
  */
-public class PremiumButton extends Button implements IMutable<PremiumButton, ButtonComponentData.Builder> {
+public class PremiumButton extends Button
+        implements IMutable<PremiumButton, ButtonComponentData.Builder>,
+        ICanBeDisabled<PremiumButton, ButtonComponentData.Builder>,
+        IHasComponentId<PremiumButton, ButtonComponentData.Builder> {
 
     public static PremiumButton of(Snowflake skuId) {
         return new PremiumButton(skuId);
@@ -50,23 +54,8 @@ public class PremiumButton extends Button implements IMutable<PremiumButton, But
         return this.getData().skuId().toOptional().map(Snowflake::of);
     }
 
-    @Override
-    public PremiumButton withComponentId(@Nullable Integer componentId) {
-        return this.create(builder -> builder.id(componentId));
-    }
-
     public PremiumButton withSkuId(String skuId) {
-        return this.create(builder -> builder.skuId(skuId));
-    }
-
-    @Override
-    public PremiumButton withDisabled() {
-        return this.withDisabled(true);
-    }
-
-    @Override
-    public PremiumButton withDisabled(boolean disabled) {
-        return this.create(builder -> builder.disabled(disabled));
+        return this.mutate(builder -> builder.skuId(skuId));
     }
 
     @Override

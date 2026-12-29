@@ -17,9 +17,9 @@
 
 package discord4j.core.object.component.usage;
 
-import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.impl.layout.Section;
+import discord4j.core.object.component.kind.BaseComponent;
 
 /**
  * A special type of {@link Component} that can be used as accessory for {@link Section}

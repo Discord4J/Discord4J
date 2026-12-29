@@ -19,14 +19,13 @@ package discord4j.core.object.component.impl;
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.attribute.ICanBeSpoiler;
 import discord4j.core.object.component.attribute.ICanHaveDescription;
+import discord4j.core.object.component.attribute.IHasComponentId;
 import discord4j.core.object.component.attribute.IHasMedia;
 import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.item.UnfurledMediaItem;
 import discord4j.core.object.component.usage.ICanBeUsedAsAccessoryComponent;
-import discord4j.discordjson.json.component.ImmutableThumbnailComponentData;
 import discord4j.discordjson.json.component.ThumbnailComponentData;
 import discord4j.discordjson.possible.Possible;
-import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
@@ -38,8 +37,12 @@ import java.util.function.Consumer;
  */
 public class Thumbnail
         extends Component<ThumbnailComponentData>
-        implements ICanBeUsedAsAccessoryComponent, ICanHaveDescription, ICanBeSpoiler, IHasMedia,
-        IMutable<Thumbnail, ThumbnailComponentData.Builder> {
+        implements ICanBeUsedAsAccessoryComponent,
+        IMutable<Thumbnail, ThumbnailComponentData.Builder>,
+        ICanHaveDescription<Thumbnail, ThumbnailComponentData.Builder>,
+        ICanBeSpoiler<Thumbnail, ThumbnailComponentData.Builder>,
+        IHasMedia<Thumbnail, ThumbnailComponentData.Builder>,
+        IHasComponentId<Thumbnail, ThumbnailComponentData.Builder> {
 
     /**
      * Creates a {@link Thumbnail}.
@@ -176,31 +179,6 @@ public class Thumbnail
 
     private Thumbnail(ThumbnailComponentData data) {
         super(data);
-    }
-
-    @Override
-    public Thumbnail withMedia(UnfurledMediaItem media) {
-        return this.create(builder -> builder.media(media.getData()));
-    }
-
-    @Override
-    public Thumbnail withDescription(@Nullable String description) {
-        return this.create(builder -> builder.description(Possible.ofNullable(description)));
-    }
-
-    @Override
-    public Thumbnail withSpoiler() {
-        return this.create(builder -> builder.spoiler(true));
-    }
-
-    @Override
-    public Thumbnail withSpoiler(boolean spoiler) {
-        return this.create(builder -> builder.spoiler(spoiler));
-    }
-
-    @Override
-    public Thumbnail withComponentId(@Nullable Integer componentId) {
-        return this.create(builder -> builder.id(Possible.ofNullable(componentId)));
     }
 
     @Override

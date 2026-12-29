@@ -16,6 +16,12 @@
  */
 package discord4j.core.object.component.impl.selectmenu;
 
+import discord4j.core.object.component.attribute.ICanBeDisabled;
+import discord4j.core.object.component.attribute.ICanBeRequired;
+import discord4j.core.object.component.attribute.ICanHavePlaceholder;
+import discord4j.core.object.component.attribute.ICanHaveRangedValueCount;
+import discord4j.core.object.component.attribute.IHasComponentId;
+import discord4j.core.object.component.attribute.IHasCustomId;
 import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.option.StringSelectOption;
 import discord4j.discordjson.json.component.StringSelectComponentData;
@@ -31,7 +37,13 @@ import java.util.stream.Collectors;
  * @see <a href="https://docs.discord.com/developers/components/reference#string-select">Discord documentation</a>
  */
 public class StringSelectMenu extends BaseSelectMenu<StringSelectComponentData>
-        implements IMutable<StringSelectMenu, StringSelectComponentData.Builder> {
+        implements IMutable<StringSelectMenu, StringSelectComponentData.Builder>,
+        IHasCustomId<StringSelectMenu, StringSelectComponentData.Builder>,
+        ICanBeDisabled<StringSelectMenu, StringSelectComponentData.Builder>,
+        ICanHaveRangedValueCount<StringSelectMenu, StringSelectComponentData.Builder>,
+        ICanBeRequired<StringSelectMenu, StringSelectComponentData.Builder>,
+        ICanHavePlaceholder<StringSelectMenu, StringSelectComponentData.Builder>,
+        IHasComponentId<StringSelectMenu, StringSelectComponentData.Builder> {
 
     /**
      * Construct a new {@link StringSelectMenu} with the provided custom id
@@ -73,8 +85,6 @@ public class StringSelectMenu extends BaseSelectMenu<StringSelectComponentData>
         super(data);
     }
 
-    //region StringSelectMenu-specific
-
     /**
      * Return the options for this {@link StringSelectMenu}
      *
@@ -84,7 +94,7 @@ public class StringSelectMenu extends BaseSelectMenu<StringSelectComponentData>
         return this.getData()
                 .options()
                 .stream()
-                .map(StringSelectOption::fromData)
+                .map(StringSelectOption::of)
                 .collect(Collectors.toList());
     }
 
@@ -95,7 +105,7 @@ public class StringSelectMenu extends BaseSelectMenu<StringSelectComponentData>
      * @return A new {@link StringSelectMenu} with the added {@link StringSelectOption}
      */
     public StringSelectMenu addOption(StringSelectOption option) {
-        return this.create(builder -> builder.addOption(option.getData()));
+        return this.mutate(builder -> builder.addOption(option.getData()));
     }
 
     /**
@@ -105,7 +115,7 @@ public class StringSelectMenu extends BaseSelectMenu<StringSelectComponentData>
      * @return A new {@link StringSelectMenu} with the added {@link StringSelectOption}
      */
     public StringSelectMenu addOptions(StringSelectOption... options) {
-        return this.create(builder -> builder.addAllOptions(Arrays.stream(options).map(StringSelectOption::getData).collect(Collectors.toList())));
+        return this.mutate(builder -> builder.addAllOptions(Arrays.stream(options).map(StringSelectOption::getData).collect(Collectors.toList())));
     }
 
     /**
@@ -115,7 +125,7 @@ public class StringSelectMenu extends BaseSelectMenu<StringSelectComponentData>
      * @return A new {@link StringSelectMenu} with the added {@link StringSelectOption}
      */
     public StringSelectMenu addOptions(List<StringSelectOption> options) {
-        return this.create(builder -> builder.addAllOptions(options.stream().map(StringSelectOption::getData).collect(Collectors.toList())));
+        return this.mutate(builder -> builder.addAllOptions(options.stream().map(StringSelectOption::getData).collect(Collectors.toList())));
     }
 
     /**
@@ -125,7 +135,7 @@ public class StringSelectMenu extends BaseSelectMenu<StringSelectComponentData>
      * @return A new {@link StringSelectMenu} with the set {@link StringSelectOption}
      */
     public StringSelectMenu withOptions(StringSelectOption... options) {
-        return this.create(builder -> builder.options(Arrays.stream(options).map(StringSelectOption::getData).collect(Collectors.toList())));
+        return this.mutate(builder -> builder.options(Arrays.stream(options).map(StringSelectOption::getData).collect(Collectors.toList())));
     }
 
     /**
@@ -135,97 +145,8 @@ public class StringSelectMenu extends BaseSelectMenu<StringSelectComponentData>
      * @return A new {@link StringSelectMenu} with the set {@link StringSelectOption}
      */
     public StringSelectMenu withOptions(List<StringSelectOption> options) {
-        return this.create(builder -> builder.options(options.stream().map(StringSelectOption::getData).collect(Collectors.toList())));
+        return this.mutate(builder -> builder.options(options.stream().map(StringSelectOption::getData).collect(Collectors.toList())));
     }
-    //endregion
-
-    //region Attributes
-
-    /**
-     * Create a new {@link StringSelectMenu} with the provided component id
-     *
-     * @param componentId The new component id
-     * @return A new {@link StringSelectMenu} with the provided component id
-     */
-    public StringSelectMenu withComponentId(Integer componentId) {
-        return this.create(builder -> builder.id(componentId));
-    }
-
-    /**
-     * Create a new {@link StringSelectMenu} with the provided custom id
-     *
-     * @param customId The new custom id
-     * @return A new {@link StringSelectMenu} with the provided custom id
-     */
-    public StringSelectMenu withCustomId(String customId) {
-        return this.create(builder -> builder.customId(customId));
-    }
-
-    @Override
-    public StringSelectMenu withDisabled() {
-        return this.withDisabled(true);
-    }
-
-    /**
-     * Create a new {@link StringSelectMenu} with the provided disabled state
-     *
-     * @param disabled The new disabled state
-     * @return A new {@link StringSelectMenu} with the provided disabled state
-     */
-    @Override
-    public StringSelectMenu withDisabled(boolean disabled) {
-        return this.create(builder -> builder.disabled(disabled));
-    }
-
-    /**
-     * Create a new {@link StringSelectMenu} with the provided placeholder
-     *
-     * @param placeholder The new placeholder
-     * @return A new {@link StringSelectMenu} with the provided placeholder
-     */
-    @Override
-    public StringSelectMenu withPlaceholder(String placeholder) {
-        return this.create(builder -> builder.placeholder(placeholder));
-    }
-
-    /**
-     * Create a new {@link StringSelectMenu} with the provided min values count
-     *
-     * @param minValues The new min values count
-     * @return A new {@link StringSelectMenu} with the provided min values count
-     */
-    @Override
-    public StringSelectMenu withMinValues(int minValues) {
-        return this.create(builder -> builder.minValues(minValues));
-    }
-
-    /**
-     * Create a new {@link StringSelectMenu} with the provided max values count
-     *
-     * @param maxValues The new max values count
-     * @return A new {@link StringSelectMenu} with the provided max values count
-     */
-    @Override
-    public StringSelectMenu withMaxValues(int maxValues) {
-        return this.create(builder -> builder.maxValues(maxValues));
-    }
-
-    @Override
-    public StringSelectMenu withRequired() {
-        return this.withRequired(true);
-    }
-
-    /**
-     * Create a new {@link StringSelectMenu} with the provided required state
-     *
-     * @param required The new required state
-     * @return A new {@link StringSelectMenu} with the provided required state
-     */
-    @Override
-    public StringSelectMenu withRequired(boolean required) {
-        return this.create(builder -> builder.required(required));
-    }
-    //endregion
 
     @Override
     public StringSelectMenu mutate(Consumer<StringSelectComponentData.Builder> builderConsumer) {

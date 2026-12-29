@@ -17,15 +17,15 @@
 package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.attribute.IHasComponentId;
+import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.item.MediaGalleryItem;
 import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
 import discord4j.core.object.component.util.ComponentUtil;
-import discord4j.discordjson.json.component.ImmutableMediaGalleryComponentData;
 import discord4j.discordjson.json.component.MediaGalleryComponentData;
 import discord4j.discordjson.possible.Possible;
-import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -40,7 +40,9 @@ import java.util.stream.Collectors;
  * @see <a href="https://discord.com/developers/docs/components/reference#media-gallery">Media Gallery</a>
  */
 public class MediaGallery extends Component<MediaGalleryComponentData>
-        implements TopLevelMessageComponent, ICanBeUsedInContainerComponent, ICanBeUsedInCollapsibleComponent {
+        implements TopLevelMessageComponent, ICanBeUsedInContainerComponent, ICanBeUsedInCollapsibleComponent,
+        IMutable<MediaGallery, MediaGalleryComponentData.Builder>,
+        IHasComponentId<MediaGallery, MediaGalleryComponentData.Builder> {
 
     /**
      * Creates an {@link MediaGallery} with the given {@link MediaGalleryItem}.
@@ -117,46 +119,41 @@ public class MediaGallery extends Component<MediaGalleryComponentData>
                 .collect(Collectors.toList());
     }
 
-    @Override
-    public MediaGallery withComponentId(@Nullable Integer componentId) {
-        return this.create(builder -> builder.id(Possible.ofNullable(componentId)));
-    }
-
     public MediaGallery withItems(List<MediaGalleryItem> items) {
-        return this.create(builder -> builder.items(ComponentUtil.unwrap(items)));
+        return this.mutate(builder -> builder.items(ComponentUtil.unwrap(items)));
     }
 
     public MediaGallery withItems(MediaGalleryItem... items) {
-        return this.create(builder -> builder.items(ComponentUtil.unwrap(items)));
+        return this.mutate(builder -> builder.items(ComponentUtil.unwrap(items)));
     }
 
     public MediaGallery withAddedItems(List<MediaGalleryItem> itemsToAdd) {
         List<MediaGalleryItem> items = new ArrayList<>(this.getItems());
         items.addAll(itemsToAdd);
-        return this.create(builder -> builder.items(ComponentUtil.unwrap(items)));
+        return this.mutate(builder -> builder.items(ComponentUtil.unwrap(items)));
     }
 
     public MediaGallery withAddedItems(MediaGalleryItem... itemsToAdd) {
         List<MediaGalleryItem> items = new ArrayList<>(this.getItems());
         items.addAll(Arrays.asList(itemsToAdd));
-        return this.create(builder -> builder.items(ComponentUtil.unwrap(items)));
+        return this.mutate(builder -> builder.items(ComponentUtil.unwrap(items)));
     }
 
     public MediaGallery withRemovedItems(List<MediaGalleryItem> itemsToRemove) {
         List<MediaGalleryItem> items = new ArrayList<>(this.getItems());
         items.removeAll(itemsToRemove);
-        return this.create(builder -> builder.items(ComponentUtil.unwrap(items)));
+        return this.mutate(builder -> builder.items(ComponentUtil.unwrap(items)));
     }
 
     public MediaGallery withRemovedItems(MediaGalleryItem... itemsToRemove) {
         List<MediaGalleryItem> items = new ArrayList<>(this.getItems());
         items.removeAll(Arrays.asList(itemsToRemove));
-        return this.create(builder -> builder.items(ComponentUtil.unwrap(items)));
+        return this.mutate(builder -> builder.items(ComponentUtil.unwrap(items)));
     }
 
-    private MediaGallery create(Consumer<ImmutableMediaGalleryComponentData.Builder> builderConsumer) {
-        ImmutableMediaGalleryComponentData.Builder dataBuilder =
-                MediaGalleryComponentData.builder().from(this.getData());
+    @Override
+    public MediaGallery mutate(Consumer<MediaGalleryComponentData.Builder> builderConsumer) {
+        MediaGalleryComponentData.Builder dataBuilder = MediaGalleryComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new MediaGallery(dataBuilder.build());
     }

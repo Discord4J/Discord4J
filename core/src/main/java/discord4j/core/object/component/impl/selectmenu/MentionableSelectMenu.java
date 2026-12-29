@@ -17,6 +17,12 @@
 package discord4j.core.object.component.impl.selectmenu;
 
 import discord4j.common.util.Snowflake;
+import discord4j.core.object.component.attribute.ICanBeDisabled;
+import discord4j.core.object.component.attribute.ICanBeRequired;
+import discord4j.core.object.component.attribute.ICanHavePlaceholder;
+import discord4j.core.object.component.attribute.ICanHaveRangedValueCount;
+import discord4j.core.object.component.attribute.IHasComponentId;
+import discord4j.core.object.component.attribute.IHasCustomId;
 import discord4j.core.object.component.attribute.IMutable;
 import discord4j.discordjson.Id;
 import discord4j.discordjson.json.SelectDefaultValueData;
@@ -34,7 +40,13 @@ import java.util.stream.Collectors;
  * @see <a href="https://docs.discord.com/developers/components/reference#mentionable-select">Discord documentation</a>
  */
 public class MentionableSelectMenu extends BaseSelectMenu<MentionableSelectComponentData>
-        implements IMutable<MentionableSelectMenu, MentionableSelectComponentData.Builder> {
+        implements IMutable<MentionableSelectMenu, MentionableSelectComponentData.Builder>,
+        IHasCustomId<MentionableSelectMenu, MentionableSelectComponentData.Builder>,
+        ICanBeDisabled<MentionableSelectMenu, MentionableSelectComponentData.Builder>,
+        ICanHaveRangedValueCount<MentionableSelectMenu, MentionableSelectComponentData.Builder>,
+        ICanBeRequired<MentionableSelectMenu, MentionableSelectComponentData.Builder>,
+        ICanHavePlaceholder<MentionableSelectMenu, MentionableSelectComponentData.Builder>,
+        IHasComponentId<MentionableSelectMenu, MentionableSelectComponentData.Builder> {
 
     /**
      * Construct a new {@link MentionableSelectMenu} with the provided custom id
@@ -75,8 +87,6 @@ public class MentionableSelectMenu extends BaseSelectMenu<MentionableSelectCompo
     protected MentionableSelectMenu(MentionableSelectComponentData data) {
         super(data);
     }
-
-    //region MentionableSelectMenu-specific
 
     /**
      * Create a new {@link MentionableSelectMenu} with the added default user value
@@ -176,7 +186,7 @@ public class MentionableSelectMenu extends BaseSelectMenu<MentionableSelectCompo
      * @return A new {@link MentionableSelectMenu} with the added default value
      */
     public MentionableSelectMenu addDefaultValue(String type, Snowflake id) {
-        return this.create(builder -> builder.addDefaultValue(
+        return this.mutate(builder -> builder.addDefaultValue(
                 SelectDefaultValueData.builder()
                         .id(Id.of(id.asString()))
                         .type(type)
@@ -192,7 +202,7 @@ public class MentionableSelectMenu extends BaseSelectMenu<MentionableSelectCompo
      * @return A new {@link MentionableSelectMenu} with the added default values
      */
     public MentionableSelectMenu addDefaultValues(String type, Snowflake... ids) {
-        return this.create(builder -> builder.addAllDefaultValues(
+        return this.mutate(builder -> builder.addAllDefaultValues(
                 Arrays.stream(ids)
                         .map(id -> {
                             return SelectDefaultValueData.builder()
@@ -213,7 +223,7 @@ public class MentionableSelectMenu extends BaseSelectMenu<MentionableSelectCompo
      * @return A new {@link MentionableSelectMenu} with the added default values
      */
     public MentionableSelectMenu addDefaultValues(String type, List<Snowflake> ids) {
-        return this.create(builder -> builder.addAllDefaultValues(
+        return this.mutate(builder -> builder.addAllDefaultValues(
                 ids.stream()
                         .map(id -> {
                             return SelectDefaultValueData.builder()
@@ -324,7 +334,7 @@ public class MentionableSelectMenu extends BaseSelectMenu<MentionableSelectCompo
      * @return A new {@link MentionableSelectMenu} with the provided default value
      */
     public MentionableSelectMenu withDefaultValue(String type, Snowflake id) {
-        return this.create(builder -> builder.defaultValues(
+        return this.mutate(builder -> builder.defaultValues(
                 SelectDefaultValueData.builder()
                         .id(Id.of(id.asString()))
                         .type(type)
@@ -340,7 +350,7 @@ public class MentionableSelectMenu extends BaseSelectMenu<MentionableSelectCompo
      * @return A new {@link MentionableSelectMenu} with the provided default values
      */
     public MentionableSelectMenu withDefaultValues(String type, Snowflake... ids) {
-        return this.create(builder -> builder.defaultValues(
+        return this.mutate(builder -> builder.defaultValues(
                 Arrays.stream(ids)
                         .map(id -> {
                             return SelectDefaultValueData.builder()
@@ -361,7 +371,7 @@ public class MentionableSelectMenu extends BaseSelectMenu<MentionableSelectCompo
      * @return A new {@link MentionableSelectMenu} with the provided default values
      */
     public MentionableSelectMenu withDefaultValues(String type, List<Snowflake> ids) {
-        return this.create(builder -> builder.defaultValues(
+        return this.mutate(builder -> builder.defaultValues(
                 ids.stream()
                         .map(id -> {
                             return SelectDefaultValueData.builder()
@@ -389,95 +399,6 @@ public class MentionableSelectMenu extends BaseSelectMenu<MentionableSelectCompo
                 .map(Snowflake::of)
                 .collect(Collectors.toList());
     }
-    //endregion
-
-    //region Attributes
-
-    /**
-     * Create a new {@link MentionableSelectMenu} with the provided component id
-     *
-     * @param componentId The new component id
-     * @return A new {@link MentionableSelectMenu} with the provided component id
-     */
-    public MentionableSelectMenu withComponentId(Integer componentId) {
-        return this.create(builder -> builder.id(componentId));
-    }
-
-    /**
-     * Create a new {@link MentionableSelectMenu} with the provided custom id
-     *
-     * @param customId The new custom id
-     * @return A new {@link MentionableSelectMenu} with the provided custom id
-     */
-    public MentionableSelectMenu withCustomId(String customId) {
-        return this.create(builder -> builder.customId(customId));
-    }
-
-    @Override
-    public MentionableSelectMenu withDisabled() {
-        return this.withDisabled(true);
-    }
-
-    /**
-     * Create a new {@link MentionableSelectMenu} with the provided disabled state
-     *
-     * @param disabled The new disabled state
-     * @return A new {@link MentionableSelectMenu} with the provided disabled state
-     */
-    @Override
-    public MentionableSelectMenu withDisabled(boolean disabled) {
-        return this.create(builder -> builder.disabled(disabled));
-    }
-
-    /**
-     * Create a new {@link MentionableSelectMenu} with the provided placeholder
-     *
-     * @param placeholder The new placeholder
-     * @return A new {@link MentionableSelectMenu} with the provided placeholder
-     */
-    @Override
-    public MentionableSelectMenu withPlaceholder(String placeholder) {
-        return this.create(builder -> builder.placeholder(placeholder));
-    }
-
-    /**
-     * Create a new {@link MentionableSelectMenu} with the provided min values count
-     *
-     * @param minValues The new min values count
-     * @return A new {@link MentionableSelectMenu} with the provided min values count
-     */
-    @Override
-    public MentionableSelectMenu withMinValues(int minValues) {
-        return this.create(builder -> builder.minValues(minValues));
-    }
-
-    /**
-     * Create a new {@link MentionableSelectMenu} with the provided max values count
-     *
-     * @param maxValues The new max values count
-     * @return A new {@link MentionableSelectMenu} with the provided max values count
-     */
-    @Override
-    public MentionableSelectMenu withMaxValues(int maxValues) {
-        return this.create(builder -> builder.maxValues(maxValues));
-    }
-
-    @Override
-    public MentionableSelectMenu withRequired() {
-        return this.withRequired(true);
-    }
-
-    /**
-     * Create a new {@link MentionableSelectMenu} with the provided required state
-     *
-     * @param required The new required state
-     * @return A new {@link MentionableSelectMenu} with the provided required state
-     */
-    @Override
-    public MentionableSelectMenu withRequired(boolean required) {
-        return this.create(builder -> builder.required(required));
-    }
-    //endregion
 
     @Override
     public MentionableSelectMenu mutate(Consumer<MentionableSelectComponentData.Builder> builderConsumer) {

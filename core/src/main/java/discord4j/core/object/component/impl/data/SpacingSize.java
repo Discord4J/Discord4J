@@ -1,7 +1,5 @@
 package discord4j.core.object.component.impl.data;
 
-import discord4j.core.object.component.impl.layout.Separator;
-
 public enum SpacingSize {
     SMALL(1),
     LARGE(2),

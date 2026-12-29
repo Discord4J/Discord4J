@@ -16,13 +16,14 @@
  */
 package discord4j.core.object.component.impl.button;
 
+import discord4j.core.object.component.attribute.ICanBeDisabled;
 import discord4j.core.object.component.attribute.ICanHaveEmoji;
 import discord4j.core.object.component.attribute.ICanHaveLabel;
 import discord4j.core.object.component.attribute.ICanHaveUrl;
+import discord4j.core.object.component.attribute.IHasComponentId;
 import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.Button;
 import discord4j.core.object.component.impl.data.ButtonStyle;
-import discord4j.core.object.emoji.Emoji;
 import discord4j.discordjson.json.component.ButtonComponentData;
 
 import java.util.function.Consumer;
@@ -32,7 +33,12 @@ import java.util.function.Consumer;
  */
 public class LinkButton
         extends Button
-        implements IMutable<LinkButton, ButtonComponentData.Builder>, ICanHaveLabel, ICanHaveEmoji, ICanHaveUrl {
+        implements IMutable<LinkButton, ButtonComponentData.Builder>,
+        ICanHaveLabel<LinkButton, ButtonComponentData.Builder>,
+        ICanHaveEmoji<LinkButton, ButtonComponentData.Builder>,
+        ICanHaveUrl<LinkButton, ButtonComponentData.Builder>,
+        ICanBeDisabled<LinkButton, ButtonComponentData.Builder>,
+        IHasComponentId<LinkButton, ButtonComponentData.Builder> {
 
     public static LinkButton of(String url) {
         return new LinkButton(url);
@@ -47,36 +53,6 @@ public class LinkButton
 
     public LinkButton(ButtonComponentData data) {
         super(data);
-    }
-
-    @Override
-    public LinkButton withComponentId(Integer componentId) {
-        return this.create(builder -> builder.id(componentId));
-    }
-
-    @Override
-    public LinkButton withUrl(String url) {
-        return this.create(builder -> builder.url(url));
-    }
-
-    @Override
-    public LinkButton withEmoji(Emoji emoji) {
-        return this.create(builder -> builder.emoji(emoji.asEmojiData()));
-    }
-
-    @Override
-    public LinkButton withLabel(String label) {
-        return this.create(builder -> builder.label(label));
-    }
-
-    @Override
-    public LinkButton withDisabled() {
-        return this.withDisabled(true);
-    }
-
-    @Override
-    public LinkButton withDisabled(boolean disabled) {
-        return this.create(builder -> builder.disabled(disabled));
     }
 
     @Override

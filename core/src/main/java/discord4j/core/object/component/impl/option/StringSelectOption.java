@@ -23,10 +23,7 @@ import discord4j.core.object.component.attribute.IHasLabel;
 import discord4j.core.object.component.attribute.IHasValue;
 import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.kind.DataHolder;
-import discord4j.core.object.emoji.Emoji;
 import discord4j.discordjson.json.component.StringSelectComponentData;
-import discord4j.discordjson.possible.Possible;
-import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
@@ -37,7 +34,11 @@ import java.util.function.Consumer;
  */
 public class StringSelectOption implements DataHolder<StringSelectComponentData.StringSelectOptionData>,
         IMutable<StringSelectOption, StringSelectComponentData.StringSelectOptionData.Builder>,
-        IHasValue, IHasLabel, ICanHaveEmoji, ICanHaveDescription, ICanBeDefault {
+        IHasValue<StringSelectOption, StringSelectComponentData.StringSelectOptionData.Builder>,
+        IHasLabel<StringSelectOption, StringSelectComponentData.StringSelectOptionData.Builder>,
+        ICanHaveEmoji<StringSelectOption, StringSelectComponentData.StringSelectOptionData.Builder>,
+        ICanHaveDescription<StringSelectOption, StringSelectComponentData.StringSelectOptionData.Builder>,
+        ICanBeDefault<StringSelectOption, StringSelectComponentData.StringSelectOptionData.Builder> {
 
     private final StringSelectComponentData.StringSelectOptionData optionData;
 
@@ -71,82 +72,12 @@ public class StringSelectOption implements DataHolder<StringSelectComponentData.
     }
 
     /**
-     * Create a new {@link StringSelectOption} with the provided label
-     *
-     * @param label The new label
-     * @return A new {@link StringSelectOption} with the provided label
-     */
-    @Override
-    public StringSelectOption withLabel(String label) {
-        return new StringSelectOption(StringSelectComponentData.StringSelectOptionData.builder()
-                .from(this.optionData)
-                .label(label)
-                .build());
-    }
-
-    /**
-     * Create a new {@link StringSelectOption} with the provided value
-     *
-     * @param value The new value
-     * @return A new {@link StringSelectOption} with the provided value
-     */
-    @Override
-    public StringSelectOption withValue(String value) {
-        return new StringSelectOption(StringSelectComponentData.StringSelectOptionData.builder()
-                .from(this.optionData)
-                .value(value)
-                .build());
-    }
-
-    /**
-     * Create a new {@link StringSelectOption} with the provided default value
-     *
-     * @param defaultValue The new default value
-     * @return A new {@link StringSelectOption} with the provided default value
-     */
-    @Override
-    public StringSelectOption withIsDefault(@Nullable Boolean defaultValue) {
-        return new StringSelectOption(StringSelectComponentData.StringSelectOptionData.builder()
-                .from(this.optionData)
-                .isDefault(Possible.ofNullable(defaultValue))
-                .build());
-    }
-
-    /**
-     * Create a new {@link StringSelectOption} with the provided emoji
-     *
-     * @param emoji The emoji to set
-     * @return A new {@link StringSelectOption} with the provided emoji
-     */
-    @Override
-    public StringSelectOption withEmoji(Emoji emoji) {
-        return new StringSelectOption(StringSelectComponentData.StringSelectOptionData.builder()
-                .from(this.optionData)
-                .emoji(emoji.asEmojiData())
-                .build());
-    }
-
-    /**
-     * Set the description of this option
-     *
-     * @param description The description to set
-     * @return A new {@link StringSelectOption} with the provided description
-     */
-    @Override
-    public StringSelectOption withDescription(@Nullable String description) {
-        return new StringSelectOption(StringSelectComponentData.StringSelectOptionData.builder()
-                .from(this.optionData)
-                .description(description)
-                .build());
-    }
-
-    /**
      * Create a new {@link StringSelectOption} from the provided data
      *
      * @param optionData The data to create the option from
      * @return A new {@link StringSelectOption} from the provided data
      */
-    public static StringSelectOption fromData(StringSelectComponentData.StringSelectOptionData optionData) {
+    public static StringSelectOption of(StringSelectComponentData.StringSelectOptionData optionData) {
         return new StringSelectOption(optionData);
     }
 

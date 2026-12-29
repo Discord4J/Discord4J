@@ -18,18 +18,19 @@ package discord4j.core.object.component.impl;
 
 import discord4j.core.object.component.Component;
 import discord4j.core.object.component.attribute.ICanBeDefault;
+import discord4j.core.object.component.attribute.IHasComponentId;
 import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.discordjson.json.component.CheckboxComponentData;
-import discord4j.discordjson.json.component.CheckboxGroupComponentData;
 import discord4j.discordjson.json.component.ImmutableCheckboxComponentData;
-import discord4j.discordjson.possible.Possible;
-import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
 public class Checkbox extends Component<CheckboxComponentData>
-        implements IMutable<Checkbox, CheckboxComponentData.Builder>, ICanBeUsedInLabelComponent, ICanBeDefault {
+        implements IMutable<Checkbox, CheckboxComponentData.Builder>,
+        ICanBeUsedInLabelComponent,
+        ICanBeDefault<Checkbox, CheckboxComponentData.Builder>,
+        IHasComponentId<Checkbox, CheckboxComponentData.Builder> {
 
     /**
      * Creates a checkbox.
@@ -103,21 +104,11 @@ public class Checkbox extends Component<CheckboxComponentData>
      * @return the checkbox's value
      */
     public boolean getValue() {
-        return getData()
+        return this.getData()
                 .value()
                 .toOptional()
                 .map(Boolean::parseBoolean)
                 .orElse(false);
-    }
-
-    @Override
-    public Checkbox withComponentId(@Nullable Integer componentId) {
-        return new Checkbox(CheckboxComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
-    }
-
-    @Override
-    public Checkbox withIsDefault(@Nullable Boolean isDefault) {
-        return new Checkbox(CheckboxComponentData.builder().from(this.getData()).isDefault(Possible.ofNullable(isDefault)).build());
     }
 
     @Override

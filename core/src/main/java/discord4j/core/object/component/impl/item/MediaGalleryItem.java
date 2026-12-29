@@ -21,10 +21,8 @@ import discord4j.core.object.component.attribute.ICanHaveNullableDescription;
 import discord4j.core.object.component.attribute.IHasMedia;
 import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.kind.DataHolder;
-import discord4j.discordjson.json.ImmutableMediaGalleryItemData;
 import discord4j.discordjson.json.MediaGalleryItemData;
 import discord4j.discordjson.possible.Possible;
-import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -32,9 +30,12 @@ import java.util.function.Consumer;
 /**
  * Represents a Media Gallery item.
  */
-public class MediaGalleryItem implements DataHolder<MediaGalleryItemData>,
-        IMutable<MediaGalleryItem, ImmutableMediaGalleryItemData.Builder>,
-        IHasMedia, ICanHaveNullableDescription, ICanBeSpoiler {
+public class MediaGalleryItem
+        implements DataHolder<MediaGalleryItemData>,
+        IMutable<MediaGalleryItem, MediaGalleryItemData.Builder>,
+        IHasMedia<MediaGalleryItem, MediaGalleryItemData.Builder>,
+        ICanHaveNullableDescription<MediaGalleryItem, MediaGalleryItemData.Builder>,
+        ICanBeSpoiler<MediaGalleryItem, MediaGalleryItemData.Builder> {
 
     /**
      * Creates an {@code MediaGalleryItem}.
@@ -114,28 +115,8 @@ public class MediaGalleryItem implements DataHolder<MediaGalleryItemData>,
     }
 
     @Override
-    public MediaGalleryItem withMedia(UnfurledMediaItem media) {
-        return this.create(builder -> builder.media(media.getData()));
-    }
-
-    @Override
-    public MediaGalleryItem withDescription(@Nullable String description) {
-        return this.create(builder -> builder.description(Possible.of(Optional.ofNullable(description))));
-    }
-
-    @Override
-    public MediaGalleryItem withSpoiler() {
-        return this.create(builder -> builder.spoiler(true));
-    }
-
-    @Override
-    public MediaGalleryItem withSpoiler(boolean spoiler) {
-        return this.create(builder -> builder.spoiler(spoiler));
-    }
-
-    @Override
-    public MediaGalleryItem mutate(Consumer<ImmutableMediaGalleryItemData.Builder> builderConsumer) {
-        ImmutableMediaGalleryItemData.Builder dataBuilder = MediaGalleryItemData.builder().from(this.getData());
+    public MediaGalleryItem mutate(Consumer<MediaGalleryItemData.Builder> builderConsumer) {
+        MediaGalleryItemData.Builder dataBuilder = MediaGalleryItemData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new MediaGalleryItem(dataBuilder.build());
     }

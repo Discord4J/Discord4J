@@ -23,8 +23,6 @@ import discord4j.core.object.component.attribute.IHasValue;
 import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.kind.DataHolder;
 import discord4j.discordjson.json.component.CheckboxGroupComponentData;
-import discord4j.discordjson.possible.Possible;
-import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
@@ -34,7 +32,10 @@ import java.util.function.Consumer;
  */
 public class CheckboxGroupOption implements DataHolder<CheckboxGroupComponentData.CheckboxGroupOptionData>,
         IMutable<CheckboxGroupOption, CheckboxGroupComponentData.CheckboxGroupOptionData.Builder>,
-        IHasValue, IHasLabel, ICanHaveDescription, ICanBeDefault {
+        IHasValue<CheckboxGroupOption, CheckboxGroupComponentData.CheckboxGroupOptionData.Builder>,
+        IHasLabel<CheckboxGroupOption, CheckboxGroupComponentData.CheckboxGroupOptionData.Builder>,
+        ICanHaveDescription<CheckboxGroupOption, CheckboxGroupComponentData.CheckboxGroupOptionData.Builder>,
+        ICanBeDefault<CheckboxGroupOption, CheckboxGroupComponentData.CheckboxGroupOptionData.Builder> {
 
     /**
      * Creates a checkbox group option.
@@ -81,37 +82,6 @@ public class CheckboxGroupOption implements DataHolder<CheckboxGroupComponentDat
     @Override
     public CheckboxGroupComponentData.CheckboxGroupOptionData getData() {
         return this.data;
-    }
-
-    /**
-     * Creates a new possibly-selected-by-default option with the same data as this one.
-     *
-     * @param isDefault Whether the option should be selected by default.
-     * @return A new option with the given default state.
-     */
-    @Override
-    public CheckboxGroupOption withIsDefault(@Nullable Boolean isDefault) {
-        return this.create(builder -> builder.isDefault(Possible.ofNullable(isDefault)));
-    }
-
-    @Override
-    public CheckboxGroupOption withLabel(String label) {
-        return this.create(builder -> builder.label(label));
-    }
-
-    @Override
-    public CheckboxGroupOption withValue(String value) {
-        return this.create(builder -> builder.value(value));
-    }
-
-    /**
-     * Creates a new option with the same data as this one, but with the given description.
-     *
-     * @param description The additional description of the option.
-     * @return A new option with the given description.
-     */
-    public CheckboxGroupOption withDescription(@Nullable String description) {
-        return this.create(builder -> builder.description(Possible.ofNullable(description)));
     }
 
     @Override

@@ -20,6 +20,7 @@ import discord4j.core.object.component.Component;
 import discord4j.core.object.component.attribute.ICanBeRequired;
 import discord4j.core.object.component.attribute.ICanHavePlaceholder;
 import discord4j.core.object.component.attribute.ICanHaveValue;
+import discord4j.core.object.component.attribute.IHasComponentId;
 import discord4j.core.object.component.attribute.IHasCustomId;
 import discord4j.core.object.component.attribute.IHasStyle;
 import discord4j.core.object.component.attribute.IMutable;
@@ -27,7 +28,6 @@ import discord4j.core.object.component.impl.data.TextInputStyle;
 import discord4j.core.object.component.usage.ICanBeUsedInLabelComponent;
 import discord4j.discordjson.json.component.ImmutableTextInputComponentData;
 import discord4j.discordjson.json.component.TextInputComponentData;
-import discord4j.discordjson.possible.Possible;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
@@ -39,9 +39,14 @@ import java.util.function.Consumer;
  */
 public class TextInput
         extends Component<TextInputComponentData>
-        implements ICanBeUsedInLabelComponent, IHasCustomId, ICanHaveValue, ICanBeRequired,
-        ICanHavePlaceholder, IHasStyle<TextInputStyle>,
-        IMutable<TextInput, TextInputComponentData.Builder> {
+        implements ICanBeUsedInLabelComponent,
+        IMutable<TextInput, TextInputComponentData.Builder>,
+        IHasCustomId<TextInput, TextInputComponentData.Builder>,
+        ICanHaveValue<TextInput, TextInputComponentData.Builder>,
+        ICanBeRequired<TextInput, TextInputComponentData.Builder>,
+        ICanHavePlaceholder<TextInput, TextInputComponentData.Builder>,
+        IHasComponentId<TextInput, TextInputComponentData.Builder>,
+        IHasStyle<TextInputStyle> {
 
     /**
      * Creates a {@link TextInputStyle#SHORT short} text input.
@@ -203,51 +208,15 @@ public class TextInput
 
     @Override
     public TextInput withStyle(TextInputStyle style) {
-        return this.create(builder -> builder.style(style.getValue()));
+        return this.mutate(builder -> builder.style(style.getValue()));
     }
 
     public TextInput withMinLength(int minLength) {
-        return this.create(builder -> builder.minLength(minLength));
+        return this.mutate(builder -> builder.minLength(minLength));
     }
 
     public TextInput withMaxLength(int maxLength) {
-        return this.create(builder -> builder.maxLength(maxLength));
-    }
-
-    @Override
-    public TextInput withPlaceholder(String placeholder) {
-        return this.create(builder -> builder.placeholder(placeholder));
-    }
-
-    @Override
-    public TextInput withRequired() {
-        return this.withRequired(true);
-    }
-
-    @Override
-    public TextInput withRequired(boolean required) {
-        return this.create(builder -> builder.required(required));
-    }
-
-    /**
-     * Creates a new text input with the same data as this, but with a pre-filled value.
-     *
-     * @param value The pre-filled text value
-     * @return A new text input with the same data as this one.
-     */
-    @Override
-    public TextInput withValue(String value) {
-        return this.create(builder -> builder.value(value));
-    }
-
-    @Override
-    public TextInput withComponentId(@Nullable Integer componentId) {
-        return this.create(builder -> builder.id(Possible.ofNullable(componentId)));
-    }
-
-    @Override
-    public TextInput withCustomId(String customId) {
-        return this.create(builder -> builder.customId(customId));
+        return this.mutate(builder -> builder.maxLength(maxLength));
     }
 
     @Override

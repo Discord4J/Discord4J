@@ -16,9 +16,7 @@
  */
 package discord4j.core.object.component;
 
-import discord4j.core.object.component.kind.BaseComponent;
 import discord4j.discordjson.json.ComponentData;
-import org.jspecify.annotations.Nullable;
 
 /**
  * Represents a component not currently handled by this Discord4J's version
@@ -29,8 +27,4 @@ public class UnknownComponent extends Component<ComponentData> {
         super(data);
     }
 
-    @Override
-    public BaseComponent withComponentId(@Nullable Integer componentId) {
-        throw new UnsupportedOperationException();
-    }
 }

@@ -17,6 +17,12 @@
 package discord4j.core.object.component.impl.selectmenu;
 
 import discord4j.common.util.Snowflake;
+import discord4j.core.object.component.attribute.ICanBeDisabled;
+import discord4j.core.object.component.attribute.ICanBeRequired;
+import discord4j.core.object.component.attribute.ICanHavePlaceholder;
+import discord4j.core.object.component.attribute.ICanHaveRangedValueCount;
+import discord4j.core.object.component.attribute.IHasComponentId;
+import discord4j.core.object.component.attribute.IHasCustomId;
 import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.entity.channel.Channel;
 import discord4j.discordjson.Id;
@@ -35,7 +41,13 @@ import java.util.stream.Collectors;
  * @see <a href="https://docs.discord.com/developers/components/reference#channel-select">Discord documentation</a>
  */
 public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData>
-        implements IMutable<ChannelSelectMenu, ChannelSelectComponentData.Builder> {
+        implements IMutable<ChannelSelectMenu, ChannelSelectComponentData.Builder>,
+        IHasCustomId<ChannelSelectMenu, ChannelSelectComponentData.Builder>,
+        ICanBeDisabled<ChannelSelectMenu, ChannelSelectComponentData.Builder>,
+        ICanHaveRangedValueCount<ChannelSelectMenu, ChannelSelectComponentData.Builder>,
+        ICanBeRequired<ChannelSelectMenu, ChannelSelectComponentData.Builder>,
+        ICanHavePlaceholder<ChannelSelectMenu, ChannelSelectComponentData.Builder>,
+        IHasComponentId<ChannelSelectMenu, ChannelSelectComponentData.Builder> {
 
     public static final String DEFAULT_VALUE_DATA_TYPE = "channel";
 
@@ -79,8 +91,6 @@ public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData
         super(data);
     }
 
-    //region ChannelSelectMenu-specific
-
     /**
      * Create a new {@link ChannelSelectMenu} with the added {@link Channel.Type}
      *
@@ -88,7 +98,7 @@ public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData
      * @return A new {@link ChannelSelectMenu} with the added {@link Channel.Type}
      */
     public ChannelSelectMenu addChannelType(Channel.Type channelType) {
-        return this.create(builder -> builder.addChannelType(channelType.getValue()));
+        return this.mutate(builder -> builder.addChannelType(channelType.getValue()));
     }
 
     /**
@@ -98,7 +108,7 @@ public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData
      * @return A new {@link ChannelSelectMenu} with the added {@link Channel.Type}s
      */
     public ChannelSelectMenu addChannelTypes(Channel.Type... channelTypes) {
-        return this.create(builder -> builder.addAllChannelTypes(
+        return this.mutate(builder -> builder.addAllChannelTypes(
                 Arrays.stream(channelTypes)
                         .map(Channel.Type::getValue)
                         .collect(Collectors.toList()))
@@ -112,7 +122,7 @@ public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData
      * @return A new {@link ChannelSelectMenu} with the added {@link Channel.Type}s
      */
     public ChannelSelectMenu addChannelTypes(List<Channel.Type> channelTypes) {
-        return this.create(builder -> builder.addAllChannelTypes(
+        return this.mutate(builder -> builder.addAllChannelTypes(
                 channelTypes.stream()
                         .map(Channel.Type::getValue)
                         .collect(Collectors.toList()))
@@ -126,7 +136,7 @@ public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData
      * @return A new {@link ChannelSelectMenu} with the set {@link Channel.Type}s
      */
     public ChannelSelectMenu withChannelTypes(Channel.Type... channelTypes) {
-        return this.create(builder -> builder.channelTypes(
+        return this.mutate(builder -> builder.channelTypes(
                 Arrays.stream(channelTypes)
                         .map(Channel.Type::getValue)
                         .collect(Collectors.toList()))
@@ -140,7 +150,7 @@ public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData
      * @return A new {@link ChannelSelectMenu} with the set {@link Channel.Type}s
      */
     public ChannelSelectMenu withChannelTypes(List<Channel.Type> channelTypes) {
-        return this.create(builder -> builder.channelTypes(
+        return this.mutate(builder -> builder.channelTypes(
                 channelTypes.stream()
                         .map(Channel.Type::getValue)
                         .collect(Collectors.toList()))
@@ -154,7 +164,7 @@ public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData
      * @return A new {@link ChannelSelectMenu} with the added default value
      */
     public ChannelSelectMenu addDefaultValue(Snowflake id) {
-        return this.create(builder -> builder.addDefaultValue(
+        return this.mutate(builder -> builder.addDefaultValue(
                 SelectDefaultValueData.builder()
                         .id(Id.of(id.asString()))
                         .type(ChannelSelectMenu.DEFAULT_VALUE_DATA_TYPE)
@@ -169,7 +179,7 @@ public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData
      * @return A new {@link ChannelSelectMenu} with the added default values
      */
     public ChannelSelectMenu addDefaultValues(Snowflake... ids) {
-        return this.create(builder -> builder.addAllDefaultValues(
+        return this.mutate(builder -> builder.addAllDefaultValues(
                 Arrays.stream(ids)
                         .map(id -> {
                             return SelectDefaultValueData.builder()
@@ -189,7 +199,7 @@ public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData
      * @return A new {@link ChannelSelectMenu} with the added default values
      */
     public ChannelSelectMenu addDefaultValues(List<Snowflake> ids) {
-        return this.create(builder -> builder.addAllDefaultValues(
+        return this.mutate(builder -> builder.addAllDefaultValues(
                 ids.stream()
                         .map(id -> {
                             return SelectDefaultValueData.builder()
@@ -209,7 +219,7 @@ public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData
      * @return A new {@link ChannelSelectMenu} with the provided default value
      */
     public ChannelSelectMenu withDefaultValue(Snowflake id) {
-        return this.create(builder -> builder.defaultValues(
+        return this.mutate(builder -> builder.defaultValues(
                 SelectDefaultValueData.builder()
                         .id(Id.of(id.asString()))
                         .type(ChannelSelectMenu.DEFAULT_VALUE_DATA_TYPE)
@@ -224,7 +234,7 @@ public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData
      * @return A new {@link ChannelSelectMenu} with the provided default values
      */
     public ChannelSelectMenu withDefaultValues(Snowflake... ids) {
-        return this.create(builder -> builder.defaultValues(
+        return this.mutate(builder -> builder.defaultValues(
                 Arrays.stream(ids)
                         .map(id -> {
                             return SelectDefaultValueData.builder()
@@ -244,7 +254,7 @@ public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData
      * @return A new {@link ChannelSelectMenu} with the provided default values
      */
     public ChannelSelectMenu withDefaultValues(List<Snowflake> ids) {
-        return this.create(builder -> builder.defaultValues(
+        return this.mutate(builder -> builder.defaultValues(
                 ids.stream()
                         .map(id -> {
                             return SelectDefaultValueData.builder()
@@ -272,95 +282,6 @@ public class ChannelSelectMenu extends BaseSelectMenu<ChannelSelectComponentData
                 .map(Snowflake::of)
                 .collect(Collectors.toList());
     }
-    //endregion
-
-    //region Attributes
-
-    /**
-     * Create a new {@link ChannelSelectMenu} with the provided component id
-     *
-     * @param componentId The new component id
-     * @return A new {@link ChannelSelectMenu} with the provided component id
-     */
-    public ChannelSelectMenu withComponentId(Integer componentId) {
-        return this.create(builder -> builder.id(componentId));
-    }
-
-    /**
-     * Create a new {@link ChannelSelectMenu} with the provided custom id
-     *
-     * @param customId The new custom id
-     * @return A new {@link ChannelSelectMenu} with the provided custom id
-     */
-    public ChannelSelectMenu withCustomId(String customId) {
-        return this.create(builder -> builder.customId(customId));
-    }
-
-    @Override
-    public ChannelSelectMenu withDisabled() {
-        return this.withDisabled(true);
-    }
-
-    /**
-     * Create a new {@link ChannelSelectMenu} with the provided disabled state
-     *
-     * @param disabled The new disabled state
-     * @return A new {@link ChannelSelectMenu} with the provided disabled state
-     */
-    @Override
-    public ChannelSelectMenu withDisabled(boolean disabled) {
-        return this.create(builder -> builder.disabled(disabled));
-    }
-
-    /**
-     * Create a new {@link ChannelSelectMenu} with the provided placeholder
-     *
-     * @param placeholder The new placeholder
-     * @return A new {@link ChannelSelectMenu} with the provided placeholder
-     */
-    @Override
-    public ChannelSelectMenu withPlaceholder(String placeholder) {
-        return this.create(builder -> builder.placeholder(placeholder));
-    }
-
-    /**
-     * Create a new {@link ChannelSelectMenu} with the provided min values count
-     *
-     * @param minValues The new min values count
-     * @return A new {@link ChannelSelectMenu} with the provided min values count
-     */
-    @Override
-    public ChannelSelectMenu withMinValues(int minValues) {
-        return this.create(builder -> builder.minValues(minValues));
-    }
-
-    /**
-     * Create a new {@link ChannelSelectMenu} with the provided max values count
-     *
-     * @param maxValues The new max values count
-     * @return A new {@link ChannelSelectMenu} with the provided max values count
-     */
-    @Override
-    public ChannelSelectMenu withMaxValues(int maxValues) {
-        return this.create(builder -> builder.maxValues(maxValues));
-    }
-
-    @Override
-    public ChannelSelectMenu withRequired() {
-        return this.withRequired(true);
-    }
-
-    /**
-     * Create a new {@link ChannelSelectMenu} with the provided required state
-     *
-     * @param required The new required state
-     * @return A new {@link ChannelSelectMenu} with the provided required state
-     */
-    @Override
-    public ChannelSelectMenu withRequired(boolean required) {
-        return this.create(builder -> builder.required(required));
-    }
-    //endregion
 
     @Override
     public ChannelSelectMenu mutate(Consumer<ChannelSelectComponentData.Builder> builderConsumer) {

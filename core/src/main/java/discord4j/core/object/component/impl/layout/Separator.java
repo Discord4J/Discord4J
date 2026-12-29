@@ -17,15 +17,14 @@
 package discord4j.core.object.component.impl.layout;
 
 import discord4j.core.object.component.Component;
+import discord4j.core.object.component.attribute.IHasComponentId;
 import discord4j.core.object.component.attribute.IMutable;
 import discord4j.core.object.component.impl.data.SpacingSize;
 import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInCollapsibleComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInContainerComponent;
-import discord4j.discordjson.json.component.ImmutableSeparatorComponentData;
 import discord4j.discordjson.json.component.SeparatorComponentData;
 import discord4j.discordjson.possible.Possible;
-import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
 
@@ -37,7 +36,8 @@ import java.util.function.Consumer;
  */
 public class Separator extends Component<SeparatorComponentData> implements TopLevelMessageComponent,
         ICanBeUsedInContainerComponent, ICanBeUsedInCollapsibleComponent,
-        IMutable<Separator, ImmutableSeparatorComponentData.Builder> {
+        IMutable<Separator, SeparatorComponentData.Builder>,
+        IHasComponentId<Separator, SeparatorComponentData.Builder> {
 
     /**
      * Creates a {@link Separator}.
@@ -167,6 +167,10 @@ public class Separator extends Component<SeparatorComponentData> implements TopL
         return this.getData().divider().toOptional().orElse(true);
     }
 
+    public Separator withIsDivider(boolean isDivider) {
+        return this.mutate(builder -> builder.divider(isDivider));
+    }
+
     /**
      * Gets if the separator is visible
      *
@@ -185,14 +189,13 @@ public class Separator extends Component<SeparatorComponentData> implements TopL
         return SpacingSize.of(this.getData().spacing().toOptional().orElse(1));
     }
 
-    @Override
-    public Separator withComponentId(@Nullable Integer componentId) {
-        return new Separator(SeparatorComponentData.builder().from(this.getData()).id(Possible.ofNullable(componentId)).build());
+    public Separator withSpacingSize(SpacingSize spacingSize) {
+        return this.mutate(builder -> builder.spacing(spacingSize.getValue()));
     }
 
     @Override
-    public Separator mutate(Consumer<ImmutableSeparatorComponentData.Builder> builderConsumer) {
-        ImmutableSeparatorComponentData.Builder dataBuilder = SeparatorComponentData.builder().from(this.getData());
+    public Separator mutate(Consumer<SeparatorComponentData.Builder> builderConsumer) {
+        SeparatorComponentData.Builder dataBuilder = SeparatorComponentData.builder().from(this.getData());
         builderConsumer.accept(dataBuilder);
         return new Separator(dataBuilder.build());
     }

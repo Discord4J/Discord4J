@@ -17,6 +17,12 @@
 package discord4j.core.object.component.impl.selectmenu;
 
 import discord4j.common.util.Snowflake;
+import discord4j.core.object.component.attribute.ICanBeDisabled;
+import discord4j.core.object.component.attribute.ICanBeRequired;
+import discord4j.core.object.component.attribute.ICanHavePlaceholder;
+import discord4j.core.object.component.attribute.ICanHaveRangedValueCount;
+import discord4j.core.object.component.attribute.IHasComponentId;
+import discord4j.core.object.component.attribute.IHasCustomId;
 import discord4j.core.object.component.attribute.IMutable;
 import discord4j.discordjson.Id;
 import discord4j.discordjson.json.SelectDefaultValueData;
@@ -34,7 +40,13 @@ import java.util.stream.Collectors;
  * @see <a href="https://docs.discord.com/developers/components/reference#role-select">Discord documentation</a>
  */
 public class RoleSelectMenu extends BaseSelectMenu<RoleSelectComponentData>
-        implements IMutable<RoleSelectMenu, RoleSelectComponentData.Builder> {
+        implements IMutable<RoleSelectMenu, RoleSelectComponentData.Builder>,
+        IHasCustomId<RoleSelectMenu, RoleSelectComponentData.Builder>,
+        ICanBeDisabled<RoleSelectMenu, RoleSelectComponentData.Builder>,
+        ICanHaveRangedValueCount<RoleSelectMenu, RoleSelectComponentData.Builder>,
+        ICanBeRequired<RoleSelectMenu, RoleSelectComponentData.Builder>,
+        ICanHavePlaceholder<RoleSelectMenu, RoleSelectComponentData.Builder>,
+        IHasComponentId<RoleSelectMenu, RoleSelectComponentData.Builder> {
 
     public static final String DEFAULT_VALUE_DATA_TYPE = "role";
 
@@ -78,8 +90,6 @@ public class RoleSelectMenu extends BaseSelectMenu<RoleSelectComponentData>
         super(data);
     }
 
-    //region RoleSelectMenu-specific
-
     /**
      * Create a new {@link RoleSelectMenu} with the added default value
      *
@@ -87,7 +97,7 @@ public class RoleSelectMenu extends BaseSelectMenu<RoleSelectComponentData>
      * @return A new {@link RoleSelectMenu} with the added default value
      */
     public RoleSelectMenu addDefaultValue(Snowflake id) {
-        return this.create(builder -> builder.addDefaultValue(
+        return this.mutate(builder -> builder.addDefaultValue(
                 SelectDefaultValueData.builder()
                         .id(Id.of(id.asString()))
                         .type(RoleSelectMenu.DEFAULT_VALUE_DATA_TYPE)
@@ -102,7 +112,7 @@ public class RoleSelectMenu extends BaseSelectMenu<RoleSelectComponentData>
      * @return A new {@link RoleSelectMenu} with the added default values
      */
     public RoleSelectMenu addDefaultValues(Snowflake... ids) {
-        return this.create(builder -> builder.addAllDefaultValues(
+        return this.mutate(builder -> builder.addAllDefaultValues(
                 Arrays.stream(ids)
                         .map(id -> {
                             return SelectDefaultValueData.builder()
@@ -122,7 +132,7 @@ public class RoleSelectMenu extends BaseSelectMenu<RoleSelectComponentData>
      * @return A new {@link RoleSelectMenu} with the added default values
      */
     public RoleSelectMenu addDefaultValues(List<Snowflake> ids) {
-        return this.create(builder -> builder.addAllDefaultValues(
+        return this.mutate(builder -> builder.addAllDefaultValues(
                 ids.stream()
                         .map(id -> {
                             return SelectDefaultValueData.builder()
@@ -142,7 +152,7 @@ public class RoleSelectMenu extends BaseSelectMenu<RoleSelectComponentData>
      * @return A new {@link RoleSelectMenu} with the provided default values
      */
     public RoleSelectMenu withDefaultValues(Snowflake... ids) {
-        return this.create(builder -> builder.defaultValues(
+        return this.mutate(builder -> builder.defaultValues(
                 Arrays.stream(ids)
                         .map(id -> {
                             return SelectDefaultValueData.builder()
@@ -162,7 +172,7 @@ public class RoleSelectMenu extends BaseSelectMenu<RoleSelectComponentData>
      * @return A new {@link RoleSelectMenu} with the provided default values
      */
     public RoleSelectMenu withDefaultValues(List<Snowflake> ids) {
-        return this.create(builder -> builder.defaultValues(
+        return this.mutate(builder -> builder.defaultValues(
                 ids.stream()
                         .map(id -> {
                             return SelectDefaultValueData.builder()
@@ -190,95 +200,6 @@ public class RoleSelectMenu extends BaseSelectMenu<RoleSelectComponentData>
                 .map(Snowflake::of)
                 .collect(Collectors.toList());
     }
-    //endregion
-
-    //region Attributes
-
-    /**
-     * Create a new {@link RoleSelectMenu} with the provided component id
-     *
-     * @param componentId The new component id
-     * @return A new {@link RoleSelectMenu} with the provided component id
-     */
-    public RoleSelectMenu withComponentId(Integer componentId) {
-        return this.create(builder -> builder.id(componentId));
-    }
-
-    /**
-     * Create a new {@link RoleSelectMenu} with the provided custom id
-     *
-     * @param customId The new custom id
-     * @return A new {@link RoleSelectMenu} with the provided custom id
-     */
-    public RoleSelectMenu withCustomId(String customId) {
-        return this.create(builder -> builder.customId(customId));
-    }
-
-    @Override
-    public RoleSelectMenu withDisabled() {
-        return this.withDisabled(true);
-    }
-
-    /**
-     * Create a new {@link RoleSelectMenu} with the provided disabled state
-     *
-     * @param disabled The new disabled state
-     * @return A new {@link RoleSelectMenu} with the provided disabled state
-     */
-    @Override
-    public RoleSelectMenu withDisabled(boolean disabled) {
-        return this.create(builder -> builder.disabled(disabled));
-    }
-
-    /**
-     * Create a new {@link RoleSelectMenu} with the provided placeholder
-     *
-     * @param placeholder The new placeholder
-     * @return A new {@link RoleSelectMenu} with the provided placeholder
-     */
-    @Override
-    public RoleSelectMenu withPlaceholder(String placeholder) {
-        return this.create(builder -> builder.placeholder(placeholder));
-    }
-
-    /**
-     * Create a new {@link RoleSelectMenu} with the provided min values count
-     *
-     * @param minValues The new min values count
-     * @return A new {@link RoleSelectMenu} with the provided min values count
-     */
-    @Override
-    public RoleSelectMenu withMinValues(int minValues) {
-        return this.create(builder -> builder.minValues(minValues));
-    }
-
-    /**
-     * Create a new {@link RoleSelectMenu} with the provided max values count
-     *
-     * @param maxValues The new max values count
-     * @return A new {@link RoleSelectMenu} with the provided max values count
-     */
-    @Override
-    public RoleSelectMenu withMaxValues(int maxValues) {
-        return this.create(builder -> builder.maxValues(maxValues));
-    }
-
-    @Override
-    public RoleSelectMenu withRequired() {
-        return this.withRequired(true);
-    }
-
-    /**
-     * Create a new {@link RoleSelectMenu} with the provided required state
-     *
-     * @param required The new required state
-     * @return A new {@link RoleSelectMenu} with the provided required state
-     */
-    @Override
-    public RoleSelectMenu withRequired(boolean required) {
-        return this.create(builder -> builder.required(required));
-    }
-    //endregion
 
     @Override
     public RoleSelectMenu mutate(Consumer<RoleSelectComponentData.Builder> builderConsumer) {

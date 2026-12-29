@@ -19,7 +19,6 @@ package discord4j.core.object.component.impl.button;
 import discord4j.core.object.component.impl.Button;
 import discord4j.core.object.component.impl.data.ButtonStyle;
 import discord4j.discordjson.json.component.ButtonComponentData;
-import org.jspecify.annotations.Nullable;
 
 /**
  * Represents a button with an unknown style
@@ -32,21 +31,6 @@ public class UnknownButton extends Button {
 
     protected UnknownButton(ButtonComponentData data) {
         super(data);
-    }
-
-    @Override
-    public UnknownButton withComponentId(@Nullable Integer componentId) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public UnknownButton withDisabled() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public UnknownButton withDisabled(boolean disabled) {
-        throw new UnsupportedOperationException();
     }
 
     @Override

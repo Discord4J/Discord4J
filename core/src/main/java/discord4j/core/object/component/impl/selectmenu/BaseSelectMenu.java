@@ -17,11 +17,6 @@
 package discord4j.core.object.component.impl.selectmenu;
 
 import discord4j.core.object.component.Component;
-import discord4j.core.object.component.attribute.ICanBeDisabled;
-import discord4j.core.object.component.attribute.ICanBeRequired;
-import discord4j.core.object.component.attribute.ICanHavePlaceholder;
-import discord4j.core.object.component.attribute.ICanHaveRangedValueCount;
-import discord4j.core.object.component.attribute.IHasCustomId;
 import discord4j.core.object.component.attribute.IHasValuesInInteractions;
 import discord4j.core.object.component.kind.ActionComponent;
 import discord4j.core.object.component.usage.ICanBeUsedInActionRowComponent;
@@ -40,9 +35,7 @@ import discord4j.discordjson.json.component.type.SelectComponentDataBase;
  */
 public abstract class BaseSelectMenu<D extends SelectComponentDataBase>
         extends Component<D>
-        implements ActionComponent, ICanBeUsedInLabelComponent, ICanBeUsedInActionRowComponent,
-        IHasCustomId, ICanBeDisabled, ICanHaveRangedValueCount,
-        ICanBeRequired, ICanHavePlaceholder, IHasValuesInInteractions {
+        implements ActionComponent, ICanBeUsedInLabelComponent, ICanBeUsedInActionRowComponent, IHasValuesInInteractions {
 
     protected BaseSelectMenu(D data) {
         super(data);

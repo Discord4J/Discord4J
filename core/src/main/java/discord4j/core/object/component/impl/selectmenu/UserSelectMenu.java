@@ -17,6 +17,12 @@
 package discord4j.core.object.component.impl.selectmenu;
 
 import discord4j.common.util.Snowflake;
+import discord4j.core.object.component.attribute.ICanBeDisabled;
+import discord4j.core.object.component.attribute.ICanBeRequired;
+import discord4j.core.object.component.attribute.ICanHavePlaceholder;
+import discord4j.core.object.component.attribute.ICanHaveRangedValueCount;
+import discord4j.core.object.component.attribute.IHasComponentId;
+import discord4j.core.object.component.attribute.IHasCustomId;
 import discord4j.core.object.component.attribute.IMutable;
 import discord4j.discordjson.Id;
 import discord4j.discordjson.json.SelectDefaultValueData;
@@ -34,7 +40,13 @@ import java.util.stream.Collectors;
  * @see <a href="https://docs.discord.com/developers/components/reference#user-select">Discord documentation</a>
  */
 public class UserSelectMenu extends BaseSelectMenu<UserSelectComponentData>
-        implements IMutable<UserSelectMenu, UserSelectComponentData.Builder> {
+        implements IMutable<UserSelectMenu, UserSelectComponentData.Builder>,
+        IHasCustomId<UserSelectMenu, UserSelectComponentData.Builder>,
+        ICanBeDisabled<UserSelectMenu, UserSelectComponentData.Builder>,
+        ICanHaveRangedValueCount<UserSelectMenu, UserSelectComponentData.Builder>,
+        ICanBeRequired<UserSelectMenu, UserSelectComponentData.Builder>,
+        ICanHavePlaceholder<UserSelectMenu, UserSelectComponentData.Builder>,
+        IHasComponentId<UserSelectMenu, UserSelectComponentData.Builder> {
 
     public static final String DEFAULT_VALUE_DATA_TYPE = "user";
 
@@ -78,8 +90,6 @@ public class UserSelectMenu extends BaseSelectMenu<UserSelectComponentData>
         super(data);
     }
 
-    //region UserSelectMenu-specific
-
     /**
      * Create a new {@link UserSelectMenu} with the added default value
      *
@@ -87,7 +97,7 @@ public class UserSelectMenu extends BaseSelectMenu<UserSelectComponentData>
      * @return A new {@link UserSelectMenu} with the added default value
      */
     public UserSelectMenu addDefaultValue(Snowflake id) {
-        return this.create(builder -> builder.addDefaultValue(
+        return this.mutate(builder -> builder.addDefaultValue(
                 SelectDefaultValueData.builder()
                         .id(Id.of(id.asString()))
                         .type(UserSelectMenu.DEFAULT_VALUE_DATA_TYPE)
@@ -102,7 +112,7 @@ public class UserSelectMenu extends BaseSelectMenu<UserSelectComponentData>
      * @return A new {@link UserSelectMenu} with the added default values
      */
     public UserSelectMenu addDefaultValues(Snowflake... ids) {
-        return this.create(builder -> builder.addAllDefaultValues(
+        return this.mutate(builder -> builder.addAllDefaultValues(
                 Arrays.stream(ids)
                         .map(id -> {
                             return SelectDefaultValueData.builder()
@@ -122,7 +132,7 @@ public class UserSelectMenu extends BaseSelectMenu<UserSelectComponentData>
      * @return A new {@link UserSelectMenu} with the added default values
      */
     public UserSelectMenu addDefaultValues(List<Snowflake> ids) {
-        return this.create(builder -> builder.addAllDefaultValues(
+        return this.mutate(builder -> builder.addAllDefaultValues(
                 ids.stream()
                         .map(id -> {
                             return SelectDefaultValueData.builder()
@@ -142,7 +152,7 @@ public class UserSelectMenu extends BaseSelectMenu<UserSelectComponentData>
      * @return A new {@link UserSelectMenu} with the provided default values
      */
     public UserSelectMenu withDefaultValues(Snowflake... ids) {
-        return this.create(builder -> builder.defaultValues(
+        return this.mutate(builder -> builder.defaultValues(
                 Arrays.stream(ids)
                         .map(id -> {
                             return SelectDefaultValueData.builder()
@@ -162,7 +172,7 @@ public class UserSelectMenu extends BaseSelectMenu<UserSelectComponentData>
      * @return A new {@link UserSelectMenu} with the provided default values
      */
     public UserSelectMenu withDefaultValues(List<Snowflake> ids) {
-        return this.create(builder -> builder.defaultValues(
+        return this.mutate(builder -> builder.defaultValues(
                 ids.stream()
                         .map(id -> {
                             return SelectDefaultValueData.builder()
@@ -190,95 +200,6 @@ public class UserSelectMenu extends BaseSelectMenu<UserSelectComponentData>
                 .map(Snowflake::of)
                 .collect(Collectors.toList());
     }
-    //endregion
-
-    //region Attributes
-
-    /**
-     * Create a new {@link UserSelectMenu} with the provided component id
-     *
-     * @param componentId The new component id
-     * @return A new {@link UserSelectMenu} with the provided component id
-     */
-    public UserSelectMenu withComponentId(Integer componentId) {
-        return this.create(builder -> builder.id(componentId));
-    }
-
-    /**
-     * Create a new {@link UserSelectMenu} with the provided custom id
-     *
-     * @param customId The new custom id
-     * @return A new {@link UserSelectMenu} with the provided custom id
-     */
-    public UserSelectMenu withCustomId(String customId) {
-        return this.create(builder -> builder.customId(customId));
-    }
-
-    @Override
-    public UserSelectMenu withDisabled() {
-        return this.withDisabled(true);
-    }
-
-    /**
-     * Create a new {@link UserSelectMenu} with the provided disabled state
-     *
-     * @param disabled The new disabled state
-     * @return A new {@link UserSelectMenu} with the provided disabled state
-     */
-    @Override
-    public UserSelectMenu withDisabled(boolean disabled) {
-        return this.create(builder -> builder.disabled(disabled));
-    }
-
-    /**
-     * Create a new {@link UserSelectMenu} with the provided placeholder
-     *
-     * @param placeholder The new placeholder
-     * @return A new {@link UserSelectMenu} with the provided placeholder
-     */
-    @Override
-    public UserSelectMenu withPlaceholder(String placeholder) {
-        return this.create(builder -> builder.placeholder(placeholder));
-    }
-
-    /**
-     * Create a new {@link UserSelectMenu} with the provided min values count
-     *
-     * @param minValues The new min values count
-     * @return A new {@link UserSelectMenu} with the provided min values count
-     */
-    @Override
-    public UserSelectMenu withMinValues(int minValues) {
-        return this.create(builder -> builder.minValues(minValues));
-    }
-
-    /**
-     * Create a new {@link UserSelectMenu} with the provided max values count
-     *
-     * @param maxValues The new max values count
-     * @return A new {@link UserSelectMenu} with the provided max values count
-     */
-    @Override
-    public UserSelectMenu withMaxValues(int maxValues) {
-        return this.create(builder -> builder.maxValues(maxValues));
-    }
-
-    @Override
-    public UserSelectMenu withRequired() {
-        return this.withRequired(true);
-    }
-
-    /**
-     * Create a new {@link UserSelectMenu} with the provided required state
-     *
-     * @param required The new required state
-     * @return A new {@link UserSelectMenu} with the provided required state
-     */
-    @Override
-    public UserSelectMenu withRequired(boolean required) {
-        return this.create(builder -> builder.required(required));
-    }
-    //endregion
 
     @Override
     public UserSelectMenu mutate(Consumer<UserSelectComponentData.Builder> builderConsumer) {
