@@ -368,7 +368,7 @@ public final class Embed implements DiscordObject {
          * @return The data of the image.
          */
         public EmbedImageData getData() {
-            return data;
+            return this.data;
         }
 
         /**
@@ -377,7 +377,7 @@ public final class Embed implements DiscordObject {
          * @return The source URL of the image (only supports http(s) and attachments).
          */
         public String getUrl() {
-            return data.url().toOptional()
+            return this.getData().url().toOptional()
                     .orElseThrow(IllegalStateException::new); // image url should always be present on received embeds
         }
 
@@ -387,7 +387,7 @@ public final class Embed implements DiscordObject {
          * @return A proxied URL of the image.
          */
         public String getProxyUrl() {
-            return data.proxyUrl().toOptional()
+            return this.getData().proxyUrl().toOptional()
                     .orElseThrow(IllegalStateException::new); // image url should always be present on received embeds
         }
 
@@ -397,7 +397,7 @@ public final class Embed implements DiscordObject {
          * @return The height of the image.
          */
         public int getHeight() {
-            return data.height().toOptional()
+            return this.getData().height().toOptional()
                     .orElseThrow(IllegalStateException::new);
         }
 
@@ -407,8 +407,17 @@ public final class Embed implements DiscordObject {
          * @return The width of the image.
          */
         public int getWidth() {
-            return data.width().toOptional()
+            return this.getData().width().toOptional()
                     .orElseThrow(IllegalStateException::new);
+        }
+
+        /**
+         * Gets the description (alt text) of the image.
+         *
+         * @return The description of the image.
+         */
+        public Optional<String> getDescription() {
+            return Possible.flatOpt(this.getData().description());
         }
     }
 
