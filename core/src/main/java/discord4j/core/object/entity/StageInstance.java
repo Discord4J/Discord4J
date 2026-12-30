@@ -11,6 +11,7 @@ import org.jspecify.annotations.Nullable;
 import reactor.core.publisher.Mono;
 
 import java.util.Objects;
+import java.util.Optional;
 
 /** A Discord stage instance. */
 public final class StageInstance implements Entity {
@@ -96,6 +97,16 @@ public final class StageInstance implements Entity {
     @Override
     public Snowflake getId() {
         return Snowflake.of(this.getData().id());
+    }
+
+    /**
+     * Gets the ID of the scheduled event for this Stage instance.
+     *
+     * @return The ID of the scheduled event for this Stage instance, or an empty {@link Optional}
+     * if there is no scheduled event associated with this Stage instance.
+     */
+    public Optional<Snowflake> getGuildScheduledEventId() {
+        return this.getData().guildScheduledEventId().map(Snowflake::of);
     }
 
     /**
