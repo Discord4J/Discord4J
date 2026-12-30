@@ -38,10 +38,10 @@ public final class StageInstance implements Entity {
      * @return A {@link Mono} where, upon successful completion, emits the edited {@link StageInstance}. If an error is received,
      * it is emitted through the {@code Mono}.
      */
-    public Mono<StageInstance> edit(StageInstanceEditSpec spec) {
+    public Mono<StageInstance> edit(final StageInstanceEditSpec spec) {
         Objects.requireNonNull(spec);
-        return Mono.defer(() -> rest.edit(spec.asRequest(), spec.reason())
-                .map(bean -> new StageInstance(gateway, bean)));
+        return Mono.defer(() -> this.rest.edit(spec.asRequest(), spec.reason())
+                .map(bean -> new StageInstance(this.getClient(), bean)));
     }
 
     /**
@@ -53,8 +53,8 @@ public final class StageInstance implements Entity {
      * {@code member} has been invited to the speakers of the stage channel associated with this stage instance.
      * If an error is received, it is emitted through the {@code Mono}.
      */
-    public Mono<Void> inviteMemberToStageSpeakers(Member member) {
-        return Mono.defer(() -> gateway.getRestClient().getGuildService()
+    public Mono<Void> inviteMemberToStageSpeakers(final Member member) {
+        return Mono.defer(() -> this.getClient().getRestClient().getGuildService()
                 .modifyOthersVoiceState(member.getGuildId().asLong(), member.getId().asLong(),
                         UpdateUserVoiceStateRequest.builder().suppress(false).build()));
     }
@@ -68,8 +68,8 @@ public final class StageInstance implements Entity {
      * {@code member} has been moved to the audience of the stage channel associated with this stage instance.
      * If an error is received, it is emitted through the {@code Mono}.
      */
-    public Mono<Void> moveMemberToStageAudience(Member member) {
-        return Mono.defer(() -> gateway.getRestClient().getGuildService()
+    public Mono<Void> moveMemberToStageAudience(final Member member) {
+        return Mono.defer(() -> this.getClient().getRestClient().getGuildService()
                 .modifyOthersVoiceState(member.getGuildId().asLong(), member.getId().asLong(),
                         UpdateUserVoiceStateRequest.builder().suppress(true).build()));
     }
@@ -95,7 +95,7 @@ public final class StageInstance implements Entity {
      */
     @Override
     public Snowflake getId() {
-        return Snowflake.of(data.id());
+        return Snowflake.of(this.getData().id());
     }
 
     /**
@@ -104,7 +104,16 @@ public final class StageInstance implements Entity {
      * @return The channel ID associated to this stage instance.
      */
     public Snowflake getChannelId() {
-        return Snowflake.of(data.channelId());
+        return Snowflake.of(this.getData().channelId());
+    }
+
+    /**
+     * Gets the privacy level of the stage instance.
+     *
+     * @return The privacy level of the stage instance
+     */
+    public PrivacyLevel getPrivacyLevel() {
+        return PrivacyLevel.of(this.getData().privacyLevel());
     }
 
     @Override
@@ -120,7 +129,48 @@ public final class StageInstance implements Entity {
     @Override
     public String toString() {
         return "StageInstance{" +
-            "data=" + data +
+            "data=" + this.data +
             '}';
+    }
+
+    public enum PrivacyLevel {
+        UNKNOWN(-1),
+        /**
+         * The stage instance is visible publicly, such as in Stage Discovery.
+         */
+        PUBLIC(1),
+        /**
+         * The stage instance is visible only to guild members.
+         */
+        GUILD_ONLY(2);
+
+        private final int value;
+
+        PrivacyLevel(final int value) {
+            this.value = value;
+        }
+
+        /**
+         * Gets the underlying value as represented by Discord.
+         *
+         * @return The underlying value as represented by Discord.
+         */
+        public int getValue() {
+            return this.value;
+        }
+
+        /**
+         * Gets the {@link PrivacyLevel} corresponding to the given value.
+         *
+         * @param value The underlying value as represented by Discord
+         * @return The {@link PrivacyLevel} corresponding to the given value, or {@link PrivacyLevel#UNKNOWN} if the value is not recognized
+         */
+        public static PrivacyLevel of(final int value) {
+            switch (value) {
+                case 1: return PrivacyLevel.PUBLIC;
+                case 2: return PrivacyLevel.GUILD_ONLY;
+                default: return PrivacyLevel.UNKNOWN;
+            }
+        }
     }
 }
