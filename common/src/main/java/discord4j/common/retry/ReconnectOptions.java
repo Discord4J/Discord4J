@@ -43,6 +43,9 @@ public class ReconnectOptions {
     protected ReconnectOptions(final Builder builder) {
         this.firstBackoff = Objects.requireNonNull(builder.firstBackoff, "firstBackoff");
         this.maxBackoffInterval = Objects.requireNonNull(builder.maxBackoffInterval, "maxBackoffInterval");
+        if (this.maxBackoffInterval.compareTo(this.firstBackoff) < 0) {
+            throw new IllegalArgumentException("maxBackoffInterval must be at least the same as firstBackoff");
+        }
         this.maxRetries = builder.maxRetries;
         this.backoffScheduler = builder.backoffScheduler == null
                 ? DEFAULT_BACKOFF_SCHEDULER.get()
@@ -50,10 +53,20 @@ public class ReconnectOptions {
         this.jitterFactor = builder.jitterFactor;
     }
 
+    /**
+     * Create a default {@link ReconnectOptions}.
+     *
+     * @return a new reconnect options configured with all defaults
+     */
     public static ReconnectOptions create() {
         return new Builder().build();
     }
 
+    /**
+     * Create a new builder for {@link ReconnectOptions}.
+     *
+     * @return a new builder
+     */
     public static ReconnectOptions.Builder builder() {
         return new Builder();
     }
@@ -100,9 +113,6 @@ public class ReconnectOptions {
          * @return this builder
          */
         public Builder setMaxBackoffInterval(final Duration maxBackoffInterval) {
-            if (maxBackoffInterval.minus(this.firstBackoff).isNegative()) {
-                throw new IllegalArgumentException("maxBackoffInterval must be at least the same as firstBackoff");
-            }
             this.maxBackoffInterval = maxBackoffInterval;
             return this;
         }
