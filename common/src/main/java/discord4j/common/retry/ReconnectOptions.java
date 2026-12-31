@@ -73,12 +73,20 @@ public class ReconnectOptions {
 
     /**
      * Converts this configuration directly into a reactor-core {@link RetryBackoffSpec}.
+     * <p>
+     * The retry count resets whenever the source emits an element. When retries are exhausted, the last source error
+     * is propagated. Every error is retried: callers must add a {@code filter} to exclude fatal ones.
+     * Note that calling {@code filter} replaces any filter previously set on the returned spec.
+     *
+     * @return a new retry spec
      */
     public RetryBackoffSpec toRetrySpec() {
         return Retry.backoff(this.getMaxRetries(), this.getFirstBackoff())
                 .maxBackoff(this.getMaxBackoffInterval())
                 .jitter(this.getJitterFactor())
-                .scheduler(this.getBackoffScheduler());
+                .scheduler(this.getBackoffScheduler())
+                .transientErrors(true)
+                .onRetryExhaustedThrow((spec, signal) -> signal.failure());
     }
 
     public static class Builder {
