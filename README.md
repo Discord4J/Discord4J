@@ -3,15 +3,15 @@
 <a href="https://discord4j.com"><img align="right" src="https://raw.githubusercontent.com/Discord4J/discord4j-web/master/public/logo.svg?sanitize=true" width=27%></a>
 
 [![Support Server Invite](https://img.shields.io/discord/208023865127862272.svg?color=7289da&label=Discord4J&logo=discord&style=flat-square)](https://discord.gg/d4j)
-[![Maven Central](https://img.shields.io/maven-central/v/com.discord4j/discord4j-core/3.3.svg?style=flat-square)](https://search.maven.org/artifact/com.discord4j/discord4j-core)
-[![Javadocs](https://javadoc.io/badge2/com.discord4j/discord4j-core/3.3.1/javadoc.svg?color=blue&style=flat-square)](https://javadoc.io/doc/com.discord4j/discord4j-core/3.3.1)
-[![GitHub Workflow Status (branch)](https://img.shields.io/github/actions/workflow/status/Discord4J/Discord4J/gradle.yml?branch=3.3.x&logo=github&style=flat-square)](https://github.com/Discord4J/Discord4J/actions)
+[![Maven Central](https://img.shields.io/maven-central/v/com.discord4j/discord4j-core/3.4.svg?style=flat-square)](https://search.maven.org/artifact/com.discord4j/discord4j-core)
+[![Javadocs](https://javadoc.io/badge2/com.discord4j/discord4j-core/3.4.x/javadoc.svg?color=blue&style=flat-square)](https://javadoc.io/versions/com.discord4j/discord4j-core)
+[![GitHub Workflow Status (branch)](https://img.shields.io/github/actions/workflow/status/Discord4J/Discord4J/gradle.yml?branch=master&logo=github&style=flat-square)](https://github.com/Discord4J/Discord4J/actions)
 
 Discord4J is a fast, powerful, unopinionated, reactive library to enable quick and easy development of Discord bots for Java, Kotlin, and other JVM languages using the official [Discord Bot API](https://discord.com/developers/docs/intro).
 
 ## 🏃 Quick Example
 
-In this example for v3.3, whenever a user sends a `!ping` message the bot will immediately respond with `Pong!`.
+In this example for v3.4, whenever a user sends a `!ping` message the bot will immediately respond with `Pong!`.
 
 Make sure your bot has the **Message Content** intent enabled in your [developer portal](https://discord.com/developers/applications).
 
@@ -74,7 +74,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.discord4j:discord4j-core:3.3.0'
+    implementation 'com.discord4j:discord4j-core:3.4.0'
 }
 ```
 
@@ -86,7 +86,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.discord4j:discord4j-core:3.3.0")
+    implementation("com.discord4j:discord4j-core:3.4.0")
 }
 ```
 
@@ -98,7 +98,7 @@ dependencies {
     <dependency>
         <groupId>com.discord4j</groupId>
         <artifactId>discord4j-core</artifactId>
-        <version>3.3.0</version>
+        <version>3.4.0</version>
     </dependency>
 </dependencies>
 ```
@@ -107,15 +107,15 @@ dependencies {
 
 ```scala
 libraryDependencies ++= Seq(
-  "com.discord4j" % "discord4j-core" % "3.3.0"
+  "com.discord4j" % "discord4j-core" % "3.4.0"
 )
 ```
 
 ## 🔀 Discord4J Versions
 
-Discord4J 3.3.x includes simpler and more powerful APIs to build requests, a new entity cache and performance
+Discord4J 3.4.x includes simpler and more powerful APIs to build requests, a new entity cache and performance
 improvements from dependency upgrades. Check
-our [Migration Guide](https://docs.discord4j.com/migrating-from-v3-2-to-v3-3) for more details.
+our [Migration Guide](https://docs.discord4j.com/migrating-from-v3-3-to-v3-4) for more details.
 
 | Discord4J                                                    | Support          | Gateway/API | Intents                           | Interactions     |
 |--------------------------------------------------------------|------------------|-------------|-----------------------------------|------------------|
