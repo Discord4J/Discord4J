@@ -22,6 +22,7 @@ import discord4j.core.object.component.attribute.ICanHaveDescription;
 import discord4j.core.object.component.attribute.IHasComponentId;
 import discord4j.core.object.component.attribute.IHasMedia;
 import discord4j.core.object.component.attribute.IMutable;
+import discord4j.core.object.component.impl.data.ThumbnailSize;
 import discord4j.core.object.component.impl.item.UnfurledMediaItem;
 import discord4j.core.object.component.usage.ICanBeUsedAsAccessoryComponent;
 import discord4j.discordjson.json.component.ThumbnailComponentData;
@@ -179,6 +180,25 @@ public class Thumbnail
 
     private Thumbnail(ThumbnailComponentData data) {
         super(data);
+    }
+
+    /**
+     * Get the size of this thumbnail. Defaults to {@code LARGE_RESPONSIVE} if not provided.
+     *
+     * @return The size of this thumbnail
+     */
+    public ThumbnailSize getSize() {
+        return ThumbnailSize.of(this.getData().size().toOptional().orElse(0));
+    }
+
+    /**
+     * Construct a new thumbnail from this one with a given new size
+     *
+     * @param size The size of the new thumbnail
+     * @return A copy of this thumbnail
+     */
+    public Thumbnail withSize(ThumbnailSize size) {
+        return this.mutate(b -> b.size(size.getValue()));
     }
 
     @Override
