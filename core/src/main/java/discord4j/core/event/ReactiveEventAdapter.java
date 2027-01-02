@@ -947,6 +947,17 @@ public abstract class ReactiveEventAdapter {
     }
 
     /**
+     * Invoked when a user interacts with an action menu item component.
+     *
+     * @param event the event instance
+     * @return a {@link Publisher} that completes when this listener has done processing the event, for example,
+     * returning any {@link Mono}, {@link Flux} or synchronous code using {@link Mono#fromRunnable(Runnable)}.
+     */
+    public Publisher<?> onActionMenuItemInteraction(ActionMenuItemInteractionEvent event) {
+        return Mono.empty();
+    }
+
+    /**
      * Invoked when a user starts an auto-complete interaction.
      *
      * @param event the event instance
@@ -1291,6 +1302,7 @@ public abstract class ReactiveEventAdapter {
         if (event instanceof UserInteractionEvent) compatibleHooks.add(onUserInteraction((UserInteractionEvent) event));
         if (event instanceof ButtonInteractionEvent) compatibleHooks.add(onButtonInteraction((ButtonInteractionEvent) event));
         if (event instanceof SelectMenuInteractionEvent) compatibleHooks.add(onSelectMenuInteraction((SelectMenuInteractionEvent) event));
+        if (event instanceof ActionMenuItemInteractionEvent) compatibleHooks.add(onActionMenuItemInteraction((ActionMenuItemInteractionEvent) event));
         if (event instanceof ComponentInteractionEvent) compatibleHooks.add(onComponentInteraction((ComponentInteractionEvent) event));
         if (event instanceof AutoCompleteInteractionEvent) compatibleHooks.add(onAutoCompleteInteraction((AutoCompleteInteractionEvent) event));
         if (event instanceof ChatInputAutoCompleteEvent) compatibleHooks.add(onChatInputAutoCompleteInteraction((ChatInputAutoCompleteEvent) event));

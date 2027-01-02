@@ -19,10 +19,10 @@ package discord4j.core;
 
 import discord4j.common.util.Snowflake;
 import discord4j.core.event.domain.interaction.ButtonInteractionEvent;
-import discord4j.core.object.component.ActionRow;
-import discord4j.core.object.component.Button;
-import discord4j.core.object.component.LayoutComponent;
-import discord4j.core.object.component.TopLevelMessageComponent;
+import discord4j.core.object.component.impl.layout.ActionRow;
+import discord4j.core.object.component.impl.Button;
+import discord4j.core.object.component.kind.LayoutComponent;
+import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.entity.Message;
 import discord4j.core.object.entity.channel.TextChannel;
 import discord4j.core.spec.InteractionApplicationCommandCallbackSpec;
@@ -56,8 +56,8 @@ public class ExampleModifyButtons {
                             .flatMap(it -> it.createMessage(MessageCreateSpec.builder()
                                     .content("Press a button")
                                     .addComponent(ActionRow.of(
-                                            Button.primary(add, "Add"),
-                                            Button.danger(rem, "Remove")))
+                                            Button.primary(add).withLabel("Add"),
+                                            Button.danger(rem).withLabel("Remove")))
                                     .build()));
 
                     Publisher<?> listener = gateway.on(ButtonInteractionEvent.class, event -> {
@@ -91,11 +91,11 @@ public class ExampleModifyButtons {
 
                                     if (row.getChildren().size() < 5) {
                                         ActionRow editedLastRow = row.withAddedComponent(
-                                                Button.secondary(id + "-" + current, current));
+                                                Button.secondary(id + "-" + current).withLabel(current));
                                         edited.set(lastIndex, editedLastRow);
                                     } else {
                                         ActionRow editedNewRow = ActionRow.of(
-                                                Button.secondary(id + "-" + current, current));
+                                                Button.secondary(id + "-" + current).withLabel(current));
                                         edited.add(editedNewRow);
                                     }
 

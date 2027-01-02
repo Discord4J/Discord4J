@@ -1,7 +1,7 @@
 package discord4j.core.spec;
 
 import discord4j.common.util.Snowflake;
-import discord4j.core.object.component.TopLevelMessageComponent;
+import discord4j.core.object.component.kind.TopLevelMessageComponent;
 import discord4j.core.object.entity.Message;
 import discord4j.discordjson.Id;
 import discord4j.discordjson.json.ForumThreadMessageParamsData;

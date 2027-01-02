@@ -66,6 +66,7 @@ import discord4j.gateway.intent.Intent;
  *     <li>{@link ApplicationCommandInteractionEvent}: user interacted with an application command</li>
  *     <li>{@link SelectMenuInteractionEvent}: user interacted with a select menu component</li>
  *     <li>{@link ButtonInteractionEvent}: user interacted with a button component</li>
+ *     <li>{@link ActionMenuItemInteractionEvent}: user interacted with an action menu item component</li>
  *     <li>{@link ComponentInteractionEvent}: user interacted with a component</li>
  *     <li>{@link InteractionCreateEvent}: base for all Gateway interaction events</li>
  * </ul>
