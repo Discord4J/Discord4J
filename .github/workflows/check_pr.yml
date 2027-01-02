@@ -4,17 +4,21 @@ on:
   pull_request_target:
     types: [ opened ]
 
+permissions:
+  pull-requests: write
+
 jobs:
   run:
     if: |
       github.repository != github.event.pull_request.head.repo.full_name &&
       (
-        (github.head_ref == 'master' || github.head_ref == '3.2.x' || github.head_ref == '3.1.x' || github.head_ref == '3.0.x' || github.head_ref == '2.x') ||
+        (github.head_ref == 'master' || github.head_ref == '3.3.x' || github.head_ref == '3.2.x' || github.head_ref == '3.1.x' || github.head_ref == '3.0.x' || github.head_ref == '2.x') ||
         github.event.pull_request.head.repo.owner.type != 'User'
       )
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_URL: ${{ github.event.pull_request.html_url }}
     steps:
-      - uses: superbrothers/close-pull-request@v3
-        id: "master_branch"
-        with:
-          comment: "This Pull Request is created from a restricted branch name. This can cause issues in the maintenance of the Pull Request; please create a new branch instead."
+      - name: Close PR from restricted branch
+        run: gh pr close "$PR_URL" --comment 'This Pull Request is created from a restricted branch name. This can cause issues in the maintenance of the Pull Request; please create a new branch instead.'
